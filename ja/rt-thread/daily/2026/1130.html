@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Shanghai Kubuds Technology Co., LTD">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/ja/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread" href="/rss/ja/rt-thread.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread · 日报" href="/rss/ja/rt-thread/daily.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ja/index.html">Kubuds</a></h2> -->
+      <a class="navbar-brand" href="/ja/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ja/">ホーム</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">サービス <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ja/service/simulator.html">シミュレータ</a></li>
+              <li><a class="dropdown-item" href="/ja/service/os.html">オペレーティングシステム</a></li>
+              <li><a class="dropdown-item" href="/ja/service/toolchain.html">ツールチェーン</a></li>
+              <li><a class="dropdown-item" href="/ja/service/chip.html">組み込みチップ</a></li>
+
+              <li><a class="dropdown-item" href="/ja/service/ide.html">IDE</a></li>
+              <li><a class="dropdown-item" href="/ja/service/aisys.html">AI システム</a></li>
+              <li><a class="dropdown-item" href="/ja/service/consultation.html">コンサルティング</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">ソリューション <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ja/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ja/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ja/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ja/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">コミュニティ <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ja/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ja/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ja/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ja/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ja/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ja/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ja/post.html" style="white-space: nowrap;">ニュースとイベント</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ja/about.html" style="white-space: nowrap;">会社概要</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ja/career.html">採用情報</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              日本語 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/rt-thread/daily/2026/1130.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/rt-thread/daily/2026/1130.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/rt-thread/daily/2026/1130.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ko/rt-thread/daily/2026/1130.html">
+                  한국어</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/rt-thread/daily/2026/1130.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RT-Thread デイリーレポート (2026-11-30) - Kubuds</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ja/">ホーム</a></li>
+                                <li class="breadcrumb-item"><a href="/ja/post.html#news-list" class="news-list-link">ニュースとイベント</a>
+                                </li>
+                                <li class="breadcrumb-item active">RT-Thread デイリーレポート (2026-11-30)</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RT-Thread デイリーレポート (2026-11-30)</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-11-30</span>
+                                    <span class="post-author">Kubuds</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>調査期間</strong>：2026-11-27 08:00 ～ 2026-11-30 08:00（北京時間、72 時間、週末を含む）。</p>
+
+<p><strong>情報源</strong>：公式ニュースインターフェース、メインリポジトリのコミットと提案レビュー、releases と tags、org 全リポジトリプッシュ、イシュートラッキング、Google News（プロキシ経由）、HN、コミュニティフォーラムと業界メディア。</p>
+
+<hr />
+
+<h2 id="本期インデックス">本期インデックス</h2>
+
+<ul>
+  <li>
+    <ol>
+      <li>主线：三日で一笔のマージ
+        <ul>
+          <li>#12042 マージ：RT-Smart tty 登録を workqueue 準備完了後に変更（11-29）</li>
+          <li>前回のマージは 11-25 18:17、間隔は 101 時間（11-29）</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>レビュー推進：4 件が承認済み・未マージ
+        <ul>
+          <li>#11842 devtmpfs の範囲外書き込みが最終承認を取得、119 項のチェックが全てグリーン（11-28）</li>
+          <li>#12085 Windows 長コマンドライン修正が承認、説明と実装に一箇所の不一致（11-30）</li>
+          <li>#12089 CAN フィルタマスクを識別子のビット幅に絞り込み、承認（11-30）</li>
+          <li>承認済みキューが 4 件に増加、マージ段階がボトルネックに（11-30）</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>CAN リファクタリング：作者が 2 件の意見を拒否、メンテナが UAF を提起
+        <ul>
+          <li>#12090 作者返信：2 箇所を現状維持（11-27）</li>
+          <li>メンテナの追加レビュー：エラーパスで RX use-after-free が発生する可能性（11-30）</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>セキュリティ：RT-Smart の脆弱性 2 件と修正提案 2 件
+        <ul>
+          <li>AF_UNIX FIONREAD で任意のカーネルアドレスに書き込み可能、v5.3.0 以降に影響（11-27）</li>
+          <li>lwp シグナルキャッシュのスレッドポインタが未クリア、v5.0.2 以降に影響（11-27）</li>
+          <li>メンテナが修正 2 件をコミット：#12094 と #12095（11-28）</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>全志 V861：作者がボードテストを補足、メンテナがさらに 2 件の制約を提起
+        <ul>
+          <li>4 件の提案をレビューに基づき再作業、異種リンクと SMP ボードテストが通過（11-28）</li>
+          <li>MMC カード認識：CMD8 フォールバックが有効、ACMD41 は依然失敗（11-28）</li>
+          <li>メンテナがさらに 2 件の制約を提起：SMP コア数と PLIC 割り込みソース上限（11-29）</li>
+          <li>SPIF と NOR bitbang の新提案 #12093 がシリーズ上に重なる（11-28）</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>ソフトウェアパッケージとツール
+        <ul>
+          <li>packages リポジトリ 4 件：wayz_iotkit 1.1.1、siot MQTT、ai/agent の削減、赤外線バージョン選択（11-27）</li>
+          <li>Env Pilot 0.1.3 が Env SDK プラグインとしてリリース（11-27）</li>
+          <li>scons グローバルマクロ解析の修正が外部コントリビュータにより提出 #12096（11-30）</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>公式とコミュニティ：ニュース側は第 4 週も静穏
+        <ul>
+          <li>公式インターフェースの 5 件は依然 11-06 バッチ（11-30）</li>
+          <li>フォーラムのトップページがセキュリティチャレンジを発動、本期はリストを読めず（11-30）</li>
+          <li>gnews の 3 日間窓では RT-Thread チュートリアル 1 件のみ（11-29）</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>まとめとトレンド観察</li>
+    </ol>
+  </li>
+  <li>付録：情報源検証表</li>
+</ul>
+
+<hr />
+
+<h2 id="1-主线三日で一笔のマージ">1. 主线：三日で一笔のマージ</h2>
+
+<h3 id="11-12042-マージrt-smart-tty-登録を-workqueue-準備完了後に変更11-29">1.1 #12042 マージ：RT-Smart tty 登録を workqueue 準備完了後に変更（11-29）</h3>
+
+<p><strong>日付</strong>：2026-11-29 23:16（マージ）。
+<strong>ソース</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12042">#12042</a>、<a href="https://github.com/RT-Thread/rt-thread/issues/11718">イシュー #11718</a>。</p>
+
+<p>提案は Rbb666 により 23 時 16 分に承認され、同じ分にマージされた。3 ファイルを変更、190 行追加・29 行削除、コミットは 1 件のみ。作者は cms19859230182-lang。</p>
+
+<p>これは #11718 を修正するもの。#11718 は 8 月 18 日に loongson-gz により提出された。現象は LoongArch LS2K0300 で RT-Smart を有効化した後、tty 登録段階でハングし、マシン全体から何も出力されないというもの。</p>
+
+<p>原因は初期化段階の逆転。board 段階のシリアル登録が tty も併せて登録するが、tty 登録が依存する workqueue は INIT_PREV まで作成されない。</p>
+
+<p>修正は 2 段階。serial_tty.c は workqueue 未準備時にシリアルを pending キューに積む。INIT_COMPONENT_EXPORT フックが workqueue 準備完了後に登録を補完する。遅延登録パスの動作は変わらない。</p>
+
+<p>イシューはマージ後に自動クローズされた。提出からクローズまで 103 日、その間ずっと open 状態だった。</p>
+
+<p><strong>判断</strong>：これはタイミング修正であり、方向は明確。根拠は問題の連鎖、変更箇所、クローズされたイシューが一対一で対応していること。検証は静的な照合のみで、作者はボードへの書き込み未実施と明記している。</p>
+
+<h3 id="12-前回のマージは-11-25-1817間隔は-101-時間11-29">1.2 前回のマージは 11-25 18:17、間隔は 101 時間（11-29）</h3>
+
+<p><strong>日付</strong>：2026-11-25 18:17 ～ 11-29 23:16（間隔）。
+<strong>ソース</strong>：<a href="https://github.com/RT-Thread/rt-thread/commits/master">コミット一覧</a>。</p>
+
+<p>金曜のレポート以降、master には丸 4 日間新規コミットがなかった。前回は b3e0697c、11 月 25 日 18 時 17 分、内容は ulog 出力が関数・ファイル・行番号を呼び出すもの。</p>
+
+<p>新規コミット 332ac026 が 11 月 29 日 23 時 16 分にマージされた。2 件の間隔は 101 時間で、週末をまるまる挟んでいる。</p>
+
+<p>同一調査期間内で、org 側でプッシュがあったリポジトリは 3 つのみ。メインリポジトリが 1 回、packages が 4 コミット、sdk が 1 マージ。env、env-windows、pkgs-test はいずれもゼロ。</p>
+
+<p><strong>判断</strong>：メインラインは低頻度マージ段階に入った。根拠は 4 日間で 1 件のみである一方、レビュー側は同期間中も产出を続けていること。</p>
+
+<h2 id="2-レビュー進捗4-件が承認済み未マージ">2. レビュー進捗：4 件が承認済み・未マージ</h2>
+
+<h3 id="21-11842-devtmpfs-境界外書き込みが最終承認を取得119-項目のチェックが全緑11-28">2.1 #11842 devtmpfs 境界外書き込みが最終承認を取得、119 項目のチェックが全緑（11-28）</h3>
+
+<p><strong>日付</strong>：2026-11-28 03:04（承認）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/11842">#11842</a>。</p>
+
+<p>Bernard Xiong が head ebbaae39 を再確認した上で APPROVE を提示。結論は明確に示されている：従来の静的審査の結論は引き続き有効であり、CI はすべて通過し、utest 実行証拠のギャップは解消済みである。</p>
+
+<p>新 head は合計 119 項目の check-runs で、116 項目成功、3 項目スキップ、失敗なし。うち A9 の dfs.cfg が成功しており、devtmpfs のテストケースが CI 内で実際にコンパイル・実行され、ログ監視で FAILED が捕捉されなかったことを示す。</p>
+
+<p>変更は引き続き 5 ファイル。557c58de と比較して、master とのマージコミット 1 件と、dfs.cfg に追記された設定項目および最終行の改行のみが増えている。</p>
+
+<p>承認後、即座にはマージされていない。本期の締め時点で、依然としてマージ待ちキューにある。</p>
+
+<h3 id="22-12085-windows-長コマンドライン修正が承認記述と実装に-1-箇所の不一致11-30">2.2 #12085 Windows 長コマンドライン修正が承認、記述と実装に 1 箇所の不一致（11-30）</h3>
+
+<p><strong>日付</strong>：2026-11-30 03:02（承認）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12085">#12085</a>。</p>
+
+<p>本件は Windows 下でコマンドラインが 32000 文字を超えた際に SCons が WinError 206 を報告する問題を修正する。方法は GCC かつコマンドラインが上限超過の場合にのみ @response ファイルを生成し、パスには mkstemp が返す絶対パスを用い、正常・異常いずれのパスでも finally でクリーンアップする。</p>
+
+<p>@file 内のバックスラッシュは GCC buildargv の規則に従って二重書きし、空白を含む引数には引用符を補う。SCons がすでに参照した引数はそのまま維持。armcc と IAR の挙動は変わらない。</p>
+
+<p>レビューでは非ブロッキングの意見が 1 件残された。PR 記述はバックスラッシュをスラッシュに変換するとあるが、実際の実装はバックスラッシュの二重書きであり、後続で記述を同期することを提案。CI は 97 項目成功、3 項目スキップ。</p>
+
+<h3 id="23-12089-can-フィルタマスクを識別子ビット幅に狭め承認11-30">2.3 #12089 CAN フィルタマスクを識別子ビット幅に狭め、承認（11-30）</h3>
+
+<p><strong>日付</strong>：2026-11-30 03:03（承認）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12089">#12089</a>。</p>
+
+<p>元の実装はフィルタマスクを 0xFFFFFFFF で初期化していた。標準フレームの識別子は 11 ビットのみ、拡張フレームは 29 ビットのみであり、Mask Mode 下では上位ビットは本来マッチングに関与すべきでない。</p>
+
+<p>変更では RT_CAN_STD_ID_MASK（0x7FF）と RT_CAN_EXT_ID_MASK（0x1FFFFFFF）を新設。6 つの RT_CAN_USING_HDR マクロと 6 つの通常初期化マクロを統一して新マスクに切り替えた。</p>
+
+<p>変更は 1 ファイル、31 行追加・18 行削除。レビューで照合した結果、既存ドライバのシフト後のレジスタ値は変わらず、Mask Mode のセマンティクスも維持されることを確認し、CI は全緑。</p>
+
+<h3 id="24-承認済みキューが-4-件に増加マージ工程がボトルネックに11-30">2.4 承認済みキューが 4 件に増加、マージ工程がボトルネックに（11-30）</h3>
+
+<p><strong>日付</strong>：2026-11-30（確認）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/11842">#11842</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12084">#12084</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12085">#12085</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12089">#12089</a>。</p>
+
+<p>4 件の提案が承認済みだが未マージ。#11842 と #12084 は金曜前後に承認され、#12085 と #12089 は本期の締め時点の 2 時間前に承認された。11 月 29 日にマージされた #12042 を加えると、期間内の承認とマージの比率は 4 対 1 である。</p>
+
+<p>#12084 は serial_v2 の DMA バッファアライメントで、11 月 27 日 03 時 03 分に承認された。そのレビュー意見、手戻り、承認は 24 時間以内にクローズしたが、3 日経過してもなおメインラインには入っていない。</p>
+
+<p><strong>判断</strong>：ボトルネックはレビューからマージへ移った。根拠は同期間中に 4 件が APPROVE を取得し、マージされたのは 1 件のみで、新たな反対意見もないこと。</p>
+
+<h2 id="3-can-リファクタリング作者が-2-件の意見を拒否メンテナは-uaf-を提起">3. CAN リファクタリング：作者が 2 件の意見を拒否、メンテナは UAF を提起</h2>
+
+<h3 id="31-12090-作者返信2-箇所は現状維持11-27">3.1 #12090 作者返信：2 箇所は現状維持（11-27）</h3>
+
+<p><strong>日付</strong>：2026-11-27 08:51（返信）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12090">#12090</a>。</p>
+
+<p>著者の wdfk-prog は、前回レビューの2つの保留議題に項目ごとに回答した。1点目は STM32 bxCAN の AutoBusOff 無効化である。著者はこれはユーザー自身の行為であり、自動復旧が必要なユーザーは自分で設計できると考える。</p>
+
+<p>2点目は管理操作失敗後にデータパスを閉じたままにする点である。著者は操作失敗には既にエラー報告とログがあり、当面修正は不要と考える。原文は「操作失敗有反饋報錯和日誌即可」である。</p>
+
+<p>この返信にはコード変更は添付されていない。前回レビューは承認を構成しないと明記しており、これにより提案は依然として審査中である。</p>
+
+<h3 id="32-メンテナによる増分レビューエラーパスが-rx-use-after-free-を引き起こす可能性11-30">3.2 メンテナによる増分レビュー：エラーパスが RX use-after-free を引き起こす可能性（11-30）</h3>
+
+<p><strong>日付</strong>：2026-11-30 03:07（レビュー）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12090">#12090</a>。</p>
+
+<p>Bernard Xiong が増分レビューを提示し、まず完全なカバレッジはまだ完了していないと説明した。31 個の BSP アダプタと utest ケースはまだ読み終えておらず、以下は新規問題のみを列挙する。</p>
+
+<p>P2 はエラーパスが RX runtime 解放後の使用を引き起こす可能性を指す。can_rx.c の 273 行目の rt_can_rx_close() は RT_ASSERT のみで保護されている。RT_DEBUGING_ASSERT が有効でない場合、このアサートは空操作である。</p>
+
+<p>関数コメントと can_internal.h の 236 行目はいずれも、pin が残っている場合は -RT_EBUSY を返すと約束している。実装はこのエラーコードを返していない。</p>
+
+<p>2つ目のパスは dev_can.c にある。361 行目で rt_can_rx_pause() が失敗した場合、エラーを記録するだけで、その後も 396 行目の rt_can_rx_close() を実行する。pause は control(CLR_INT) が失敗すると早期リターンし、admission を閉じず、pin の排出も待たない。</p>
+
+<p>この時、RX 割り込みが既に rx_active_isr のインクリメントを完了し、recvmsg またはコールバック中である場合、rx_fifo が解放された後に UAF を構成する。レビューは2つの修正方法を提示した：close がアクティブな ISR が残っている場合に実際に -RT_EBUSY を返す；または pause の失敗を解放継続不可とみなし、admission をロールバックしてリトライする。</p>
+
+<p>P3 はコメントと実装順序の不一致である。can_rx.c の 29 行目と 133 行目は、先に admission を閉じ、次に BSP 割り込みを閉じると書いている。コードは実際には先に control(CLR_INT) を実行し、その後 INT_RX フラグをクリアする。レビューはコメントを修正するか、コード内で SMP 下の依存関係を説明することを求めた。</p>
+
+<p>レビューは肯定的な結論も示した。抽查済みの STM32、AT32、NXP、HPM、Nuvoton、GD32 アダプタの sendmsg はいずれも即時リターンのレジスタまたは SDK 非ブロッキングコミットであり、ロックをまたぐスリープは見つかっていない。</p>
+
+<p><strong>判断</strong>：このラウンドの意見は前回より厳しい。根拠は、前回が動作セマンティクスの議論であったのに対し、今回はメモリライフサイクルを指摘しており、クラッシュを引き起こし得る欠陥に属するためである。</p>
+
+<h2 id="4-セキュリティ2件の-rt-smart-脆弱性と2件の修正提案">4. セキュリティ：2件の RT-Smart 脆弱性と2件の修正提案</h2>
+
+<h3 id="41-af_unix-fionread-が任意のカーネルアドレスに書き込み可能v530-以降に影響11-27">4.1 AF_UNIX FIONREAD が任意のカーネルアドレスに書き込み可能、v5.3.0 以降に影響（11-27）</h3>
+
+<p><strong>日付</strong>：2026-11-27 22:55（コミット）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/issues/12092">議題 #12092</a>。</p>
+
+<p>研究者 XueDugu が提出した問題。af_unix_ioctl() は FIONREAD と FIONBIO の引数をそのままカーネルポインタとしてデリファレンスする。</p>
+
+<p>sys_ioctl() は非 flock コマンドに対してユーザーポインタをそのまま透過する。そのため非特権プロセスは FIONREAD で制御された int を任意のカーネルアドレスに書き込むことができ、FIONBIO で任意のカーネルアドレスから読み取ることもできる。</p>
+
+<p>問題は PR #11681 により導入され、対応するコミットは 991f0ffca、日時は 2026 年 8 月 17 日である。v5.3.0 以降のバージョンと現在の master が影響を受け、v5.2.x にはこのコンポーネントは含まれない。</p>
+
+<h3 id="42-lwp-信号キャッシュのスレッドポインタが未クリアv502-以降に影響11-27">4.2 lwp 信号キャッシュのスレッドポインタが未クリア、v5.0.2 以降に影響（11-27）</h3>
+
+<p><strong>日付</strong>：2026-11-27 12:37（コミット）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/issues/12091">議題 #12091</a>。</p>
+
+<p>同一研究者が提出した2件目の問題。struct lwp_signal は sig_dispatch_thr[] に信号番号ごとにスレッドポインタをキャッシュし、スレッド終了パスでは決してクリアしない。</p>
+
+<p>スレッド制御ブロックが解放された後、次回のプロセス指向信号が解放済みの rt_thread をデリファレンスする。結果は use-after-free であり、制御されたカーネル間接呼び出しを形成し得る。</p>
+
+<p>導入点は PR #7828、2023 年 7 月 19 日である。研究者は各 tag の lwp_signal.c を個別に読み、v5.0.2 から v5.3.0 および現在の master がいずれも影響を受けることを確認した。</p>
+
+<h3 id="43-メンテナが2件の修正を提出12094-と-1209511-28">4.3 メンテナが2件の修正を提出：#12094 と #12095（11-28）</h3>
+
+<p><strong>日付</strong>：2026-11-28 21:35（提案）。
+<strong>ソース</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12094">#12094</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12095">#12095</a>。</p>
+
+<p>いずれも Bernard Xiong が課題提出後1日以内に発出したもの。</p>
+
+<p>#12094 は AF_UNIX の ioctl 引数検証を修正する。変更は1ファイル、67行追加、13行削除。補助関数を2つ追加し、ユーザー空間コンテキストではまず lwp_user_accessable() で検証し、その後 lwp_get_from_user() と lwp_put_to_user() でコピーする。アドレスにアクセスできない場合は EFAULT を返し、対象メモリには触れない。カーネル空間パスは従来どおり。</p>
+
+<p>#12095 はシグナルキャッシュを修正する。変更は3ファイル、34行追加。lwp_signal_thread_exit() を追加し、LWP_LOCK 保護下で終了スレッドを指すキャッシュエントリをクリアし、lwp_cleanup() がスレッド制御ブロックを解放する前に呼び出す。</p>
+
+<p>検証範囲は提案に記載されている。#12094 は qemu-vexpress-a9 で検証。#12095 は qemu-virt64-aarch64 でビルド、ユーザー shell までの起動を完了し、init と通常のシグナル処理を実行済み。元の PoC は再現しておらず、マルチスレッドの並行配送とスレッド終了が交錯するストレスシナリオは未カバー。</p>
+
+<p>いずれも依然 open。自動割り当てのレビュアーは Maihuanyi、#12095 はさらに xu18838022837 が追加されている。</p>
+
+<p><strong>判断</strong>：応答速度は速く、検証の口径も境界を明記している。根拠は課題から提案まで1日未満であり、PoC 未再現を明示している点。</p>
+
+<h2 id="5-全志-v861作者がボードテストを補足メンテナがさらに2点の制約を提示">5. 全志 V861：作者がボードテストを補足、メンテナがさらに2点の制約を提示</h2>
+
+<h3 id="51-4件の提案がレビューにより再作業異種リンクと-smp-ボードテストが通過11-28">5.1 4件の提案がレビューにより再作業、異種リンクと SMP ボードテストが通過（11-28）</h3>
+
+<p><strong>日付</strong>：2026-11-28 16:22（返信と更新）。
+<strong>ソース</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12077">#12077</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12078">#12078</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12079">#12079</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12081">#12081</a>。</p>
+
+<p>作者 cms19859230182-lang は前回の15件のインラインコメントに一括で対応し、新たなコミットをプッシュした。</p>
+
+<p>主な変更は6項目。PLIC ベースアドレスを 0x30000000 に変更。rt_hw_interrupt_is_disabled() を追加。idle、system、timer の3スレッドのスタックを拡大。E907 側の Kconfig で SMP を無効化。rpmsg_lite と drv_openamp をそれぞれ amp_mailbox と amp_endpoint に改名。uart と fdt ドライバを libraries/drivers/avaota に抽出して共用。</p>
+
+<p>例外処理は mcause と mepc を記録した後に停止する方式に変更。C907 は E907 が既に動作中であることを検出した場合、UART の全量リセットをスキップする。ドアベルパスから旧 token の先読みを削除。応答パケットは送受信長の一致を先に検証する。README の受け入れキーワードを OPENAMP-EPT-OK に変更。</p>
+
+<p>ボードテストのログも併せて貼付。E907 側は HETERO-OK c907=0xc907a11c reply=0xa11c0002 を出力。MSGBOX 側は MSGBOX-LIVE を出力。端点1と端点2はそれぞれ10バイトをループバックし、最終行は OPENAMP-EPT-OK name=avaota-ept tx=3 rx=3。</p>
+
+<p>SMP 側は単独で通過。ログは SMP cpus=2 main_cpu=0、hart0=0、hart1=1、クロスコア同期は rt_completion に変更し、2秒のタイムアウト付き。</p>
+
+<h3 id="52-mmc-カード認識cmd8-フォールバックが有効acmd41-は依然失敗11-28">5.2 MMC カード認識：CMD8 フォールバックが有効、ACMD41 は依然失敗（11-28）</h3>
+
+<p><strong>日付</strong>：2026-11-28 16:31（返信）。
+<strong>ソース</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12080">#12080</a>。</p>
+
+<p>前回の指摘では、CMD8 失敗時にドライバが直接 -21 を返し、SD 1.x カードの認識を継続できない点が挙げられていた。作者は CMD8 失敗後に HCS なしの ACMD41 を実行し、SDSC パスで継続するよう変更。</p>
+
+<p>ボードテストではこのステップが有効であることを確認。ログはまず CMD8 fail -1、続いて try SDSC (no HCS)。カードは後続の CMD55 と ACMD41 で依然 -23 を返し、認識は完了しなかった。</p>
+
+<p>作者は2つの事象を分けて扱う。CMD8 フォールバックは今回のレビュー指摘事項であり、修正済み。ACMD41 の失敗はカードの電源投入シーケンスに関係し、後続で調査する。</p>
+
+<h3 id="53-メンテナがさらに2点の制約を提示smp-コア数と-plic-割り込みソース上限11-29">5.3 メンテナがさらに2点の制約を提示：SMP コア数と PLIC 割り込みソース上限（11-29）</h3>
+
+<p><strong>日付</strong>：2026-11-29 20:29（インラインコメント）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12077">#12077</a>。</p>
+
+<p>Rbb666 がインラインコメントを 2 件、いずれも #12077 で提起した。</p>
+
+<p>1 件目は bsp/allwinner/avaota-f2/Kconfig の 26 行目。空の設定から SMP を有効化すると、カーネルが先に定義したデフォルト値 1 が有効になり、起動コードが引き続き hart 1 を起動して _cpus[1] が範囲外になる。当該ボードで SMP を有効化する際はコア数を 2 に制約するよう求めている。</p>
+
+<p>2 件目は bsp/allwinner/avaota-f2/board/plic.h の 19 行目。board.dts は 207 個の割り込みソースを宣言しているが、ヘッダファイルは 1 から 127 までしか許容せず、128 から 207 は登録も有効化もできない。記述テーブルの上限を同期し、イネーブルレジスタ数を切り上げで計算するよう求めている。</p>
+
+<p>作者は 23 時 29 分に「問題ない」と返信した。2 件の変更はまだプッシュされておらず、提案は依然 open である。</p>
+
+<h3 id="54-spif-と-nor-bitbang-の新提案-12093-がシリーズの上に重なる11-28">5.4 SPIF と NOR bitbang の新提案 #12093 がシリーズの上に重なる（11-28）</h3>
+
+<p><strong>日付</strong>：2026-11-28 18:18（提案）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12093">#12093</a>。</p>
+
+<p>SPIF0 コントローラの最小ドライバを追加し、クロックとピン、DMA ディスクリプタ、JEDEC RDID、Fast Read 0x0B をカバーし、dummy はクロック周期で計算する。さらに PC0 から PC5 までの GPIO bitbang パスを追加し、対照検証に用いる。</p>
+
+<p>規模は 89 ファイル、11072 行追加、0 行削除。これは #12077 から #12081 のスタックの上に重なり、先行 4 件のボードレベルとクロックの変更に依存する。</p>
+
+<p>ボード実測結果：PY25Q128 の RDID は 85 20 18、SPIF は 4K、50MHz で Fast Read と bitbang の読み出しが一致し、dummy は 8。作者は CI の riscv-none とフォーマットチェックがまだ追随していないと注記している。</p>
+
+<h2 id="6-ソフトウェアパッケージとツール">6. ソフトウェアパッケージとツール</h2>
+
+<h3 id="61-packages-リポジトリの-4-件wayz_iotkit-111siot-mqttaiagent-の削減赤外線のバージョン選択11-27">6.1 packages リポジトリの 4 件：wayz_iotkit 1.1.1、siot MQTT、ai/agent の削減、赤外線のバージョン選択（11-27）</h3>
+
+<p><strong>日付</strong>：2026-11-27 09:52 から 09:54（コミット）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/packages/commits/master">packages コミット一覧</a>。</p>
+
+<p>4 件のコミットが 2 分以内に連続して着地した。</p>
+
+<p>1 件目は iot/wayz_iotkit を v1.1.1 にリリースし、PR #2054 に対応する。2 件目は infrared ソフトウェアパッケージのバージョン選択を修正し、切り替え可能な過去バージョンを復元する。3 件目は ai/agent のコンテキスト圧縮戦略を変更し、skill の削減を追加する。4 件目は siot に設定可能な MQTT クライアントとデプロイ制御を追加し、PR #2059 に対応する。</p>
+
+<p>これは packages リポジトリの 11 月 16 日以降で最初の一括マージである。それ以前の一批は 11 月 16 日に集中し、内容はマルチインスタンス赤外線フレームワーク、WS2812B マルチストリップドライバ、wifi/bt host ドライバであった。</p>
+
+<h3 id="62-env-pilot-013-が-env-sdk-プラグインとしてリリース11-27">6.2 Env Pilot 0.1.3 が Env SDK プラグインとしてリリース（11-27）</h3>
+
+<p><strong>日付</strong>：2026-11-27 17:58（マージ）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/sdk">sdk リポジトリ</a>。</p>
+
+<p>sdk リポジトリは PR #13 をマージし、コミットタイトルは Publish Env Pilot 0.1.3 as an Env SDK plugin。</p>
+
+<p>内容は Env SDK のプラグインディレクトリに 0.1.3 のエントリを追加し、新しい GitHub Release アセットを指すもので、同時に 0.1.2 を既存インストール向けに保持する。Env Pilot 自体は 11 月 24 日に初めて Env SDK プラグインとしてリリースされた。</p>
+
+<p>このラインは 11 月 26 日の CAN リファクタリング議論における「AI Agent を導入し、AI に見張らせる、env pilot」と呼応する。ツール側で AI 支援の開発フローを推進している。</p>
+
+<h3 id="63-scons-のグローバルマクロ解析修正が外部貢献者により提出-1209611-30">6.3 scons のグローバルマクロ解析修正が外部貢献者により提出 #12096（11-30）</h3>
+
+<p><strong>日付</strong>：2026-11-30 07:45（提案）。
+<strong>情報源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12096">#12096</a>。</p>
+
+<p>外部貢献者 ZainnQureshii が提出した修正で、2 ファイルを変更し、3 行追加、3 行削除。</p>
+
+<p>問題は 2 つある。scons –help の 2 つの例は –global-config と書かれており、SCons は終了コード 2 で拒否する。登録項目の実際の名前は –global-macros である。</p>
+
+<p>もう 1 つの問題は、カンマ後のスペースがマクロ名に入り込むことである。このスペース付きのキーが AddDepend に渡され、ulog コンソールバックエンドはスペースなしのキーを照合する。結果として SCons の終了コードは 0 だが、console_be.o がビルド計画に含まれない。</p>
+
+<p>修正は、登録前に各マクロ名の両端の空白を削除し、2つのヘルプ例を一律 <code class="highlighter-rouge">--global-macros=</code> に変更する。提案の提出時には、フォーマットチェックとレビュー割り当てのボットコメントのみを受け取り、人による意見はまだない。</p>
+
+<h2 id="7-公式とコミュニティニュース側は第4週も静寂">7. 公式とコミュニティ：ニュース側は第4週も静寂</h2>
+
+<h3 id="71-公式インターフェースの5件は依然11-06バッチ11-30">7.1 公式インターフェースの5件は依然11-06バッチ（11-30）</h3>
+
+<p><strong>日付</strong>：2026-11-30（確認）。
+<strong>情報源</strong>：<a href="https://club.rt-thread.org/api/index/getList?type=rt_org">公式ニュースインターフェース</a>。</p>
+
+<p>インターフェースは依然5件を返し、タイトルは工業インテリジェント化、PLCとVinaro技術サロン、東南アジア産学融合、自動車ソフトウェアエコシステムサロン、工博会展AI小车をカバーしている。画像バッチはすべて20261106。</p>
+
+<p>5件に対応するイベント時期は9月から10月。elexcon深圳国際電子展は9月9日から11日、臨港自動車ソフトウェアアライアンス第5回技術サロンは9月16日、工博会展AI小车Workshopは10月13日。</p>
+
+<p><strong>判断</strong>：ニュース側は既に4週連続で新規記事がない。根拠はインターフェースのバッチが11-06で止まっており、本期と先週金曜日の戻り値が完全に一致していること。</p>
+
+<h3 id="72-フォーラムトップページがセキュリティチャレンジを発動本期はリストを読み取れず11-30">7.2 フォーラムトップページがセキュリティチャレンジを発動、本期はリストを読み取れず（11-30）</h3>
+
+<p><strong>日付</strong>：2026-11-30（確認）。
+<strong>情報源</strong>：<a href="https://club.rt-thread.org/">コミュニティフォーラム</a>。</p>
+
+<p>フォーラムトップページはHTTP 468を返し、ページはセキュリティ保護のチャレンジスクリプトで、記事リストではない。Q&amp;Aページも同様。本期は新規投稿の有無を確認できない。</p>
+
+<p>最後に読み取れた記録は11月23日19時01分で、最新の1件は「分享一个个人用 ai 写的嵌入式调试助手」。残り4件は11-16から11-20に分布。</p>
+
+<p>この項目は情報源の欠落に属し、本期はフォーラムの動向について結論を出さない。</p>
+
+<h3 id="73-gnewsの3日間ウィンドウはrt-threadチュートリアル1件のみ11-29">7.3 gnewsの3日間ウィンドウはRT-Threadチュートリアル1件のみ（11-29）</h3>
+
+<p><strong>日付</strong>：2026-11-29 21:00（公開）。
+<strong>情報源</strong>：<a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Vci04NmxWUFdjd1Rlcnd4RUdPWHcwRWxXcG9GZXR1aFY0aHdKaURoSHI4LUtiTGNuZjYzWHNNUUY5Y3JobEZhcXVMcGlNN2Nha2VacHlXQXM4ZnlDdVZB?oc=5">GD32H759とRT-Thread実戦</a>。</p>
+
+<p>Google Newsの3日間ウィンドウは5件を返し、RT-Threadに直接関連するのはこの1件のみ。内容はGD32H759上のI2CとRTCペリフェラルのデバッグ経験で、CSDNチュートリアルに属する。</p>
+
+<p>残り4件はタイトルで除外。2件はSTM32プロジェクトテンプレートとAArch64基礎、1件はRustターミナルAgent、1件はAndroid産業用制御一体機の選定記事。</p>
+
+<p>補足クエリ「RT-Thread 物联网」と「RT-Thread 睿赛德」は3日間・7日間ウィンドウともにゼロヒット。HN側の若干の項目はthreadsの一般語誤マッチに属し、これも除外済み。</p>
+
+<h2 id="8-まとめとトレンド観察">8. まとめとトレンド観察</h2>
+
+<ul>
+  <li><strong>マージは4日に1件に低下</strong>：#12042がRT-Smart tty登録タイミングを修正、103日間保留の#11718も随之クローズ。検証は静的照合のみで、実板なし。</li>
+  <li><strong>承認がマージより多い</strong>：ウィンドウ内で4件がAPPROVEを取得、マージされたのは1件のみ。#11842、#12084、#12085、#12089はいずれもマージ待ち。</li>
+  <li><strong>CAN再構築が難問に遭遇</strong>：作者は前ラウンドの2件の意見を拒否、メンテナは代わりにエラーパスのRX use-after-freeを提起、問題はセマンティクス論争からメモリライフサイクルへエスカレート。</li>
+  <li><strong>セキュリティ対応が加速</strong>：外部研究者がRT-Smartの脆弱性2件を報告、影響範囲はv5.0.2まで遡る。メンテナは1日以内に修正2件を発出、いずれも未マージ。</li>
+  <li><strong>V861は收尾の詳細に進入</strong>：異種リンクとSMPボードテストは通過、残る問題はSMPコア数制約とPLIC割り込み源上限で、ボードレベルのパラメータに属する。</li>
+  <li><strong>エコシステム側に小幅な活動</strong>：packagesは4件マージ、Env Pilot 0.1.3をリリース。ニュース側は4週連続で静寂、フォーラムは本期セキュリティチャレンジに阻まれた。</li>
+</ul>
+
+<h2 id="付録情報源確認表">付録：情報源確認表</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>情報源</th>
+      <th>確認結果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>メインリポジトリ</td>
+      <td>1件マージ、間隔101時間</td>
+    </tr>
+    <tr>
+      <td>提案レビュー</td>
+      <td>4件承認、1件マージ</td>
+    </tr>
+    <tr>
+      <td>公式インターフェース</td>
+      <td>5件、依然11-06</td>
+    </tr>
+    <tr>
+      <td>ソフトウェアパッケージリポジトリ</td>
+      <td>4件コミット</td>
+    </tr>
+    <tr>
+      <td>SDKリポジトリ</td>
+      <td>Env Pilot 0.1.3</td>
+    </tr>
+    <tr>
+      <td>フォーラム</td>
+      <td>468、読み取り不能</td>
+    </tr>
+    <tr>
+      <td>gnews</td>
+      <td>5件、1件関連</td>
+    </tr>
+    <tr>
+      <td>HN</td>
+      <td>関連ヒットなし</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>本期はフォーラムページがセキュリティチャレンジに阻まれ、フォーラム動向が欠落。残りの情報源はすべて72時間ウィンドウで確認。</p>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ja/post.html#news-list" class="btn btn-main news-list-link">戻る</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>お問い合わせ</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>Eメール:</strong> contact@kubuds.cn<br>
+            <strong>住所:</strong> 中国上海市宝山区高逸路 88 号 1 棟 1 階 108 室<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>リンク</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 Kubuds</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>

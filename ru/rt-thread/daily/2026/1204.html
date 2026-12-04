@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Shanghai Kubuds Technology Co., LTD">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/ru/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread" href="/rss/ru/rt-thread.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread · 日报" href="/rss/ru/rt-thread/daily.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ru/index.html">Kubuds</a></h2> -->
+      <a class="navbar-brand" href="/ru/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ru/">Главная</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">Услуги <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ru/service/simulator.html">Симулятор</a></li>
+              <li><a class="dropdown-item" href="/ru/service/os.html">Операционная система</a></li>
+              <li><a class="dropdown-item" href="/ru/service/toolchain.html">Инструментальная цепочка</a></li>
+              <li><a class="dropdown-item" href="/ru/service/chip.html">Встраиваемые чипы</a></li>
+
+              <li><a class="dropdown-item" href="/ru/service/ide.html">IDE</a></li>
+              <li><a class="dropdown-item" href="/ru/service/aisys.html">AI-системы</a></li>
+              <li><a class="dropdown-item" href="/ru/service/consultation.html">Консалтинг</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">Решения <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ru/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ru/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ru/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ru/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">Сообщество <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ru/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ru/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ru/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ru/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ru/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ru/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ru/post.html" style="white-space: nowrap;">Новости и события</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ru/about.html" style="white-space: nowrap;">О нас</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ru/career.html">Вакансии</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              Русский <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/rt-thread/daily/2026/1204.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/rt-thread/daily/2026/1204.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/rt-thread/daily/2026/1204.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ko/rt-thread/daily/2026/1204.html">
+                  한국어</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/rt-thread/daily/2026/1204.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>Ежедневный отчёт RT-Thread (2026-12-04) - Kubuds</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ru/">Главная</a></li>
+                                <li class="breadcrumb-item"><a href="/ru/post.html#news-list" class="news-list-link">Новости и события</a>
+                                </li>
+                                <li class="breadcrumb-item active">Ежедневный отчёт RT-Thread (2026-12-04)</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>Ежедневный отчёт RT-Thread (2026-12-04)</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-04</span>
+                                    <span class="post-author">Kubuds</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>Окно мониторинга</strong>: 2026-12-03 08:00 ~ 2026-12-04 08:00 (пекинское время, 24 часа).</p>
+
+<p><strong>Источники</strong>: официальный новостной интерфейс, коммиты и предложения (issues) основного репозитория, push-события по всем репозиториям org, topic:rt-thread, Google News (через прокси), HN, форумы сообщества.</p>
+
+<hr />
+
+<h2 id="индекс-выпуска">Индекс выпуска</h2>
+
+<ul>
+  <li>
+    <ol>
+      <li>Ядро и динамика версий: восстановление после 48-часового простоя
+        <ul>
+          <li>Простой 48 часов 18 минут, два слияния в один день (12-03)</li>
+          <li>Рабочий процесс комментариев с результатами CI переведён в архив (12-03)</li>
+          <li>Слияние предложения о выборе цели Keil/IAR, тянувшегося 101 день (12-03)</li>
+          <li>В окне нет новых предложений, два старых предложения досрочно отправлены под утро (12-04)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>Отчёты о дефектах: пять за день
+        <ul>
+          <li>Переполнение стека в драйвере GD32 CAN, до 247 байт (12-03)</li>
+          <li>Выход за границы hdr_bank в NXP FlexCAN (12-03)</li>
+          <li>NXP LPADC индексирует 30-байтовую таблицу непроверенным номером канала (12-03)</li>
+          <li>Выход за границы чтения стекового массива в TM4C123 ADC (12-03)</li>
+          <li>PIC/GIC напрямую доверяют номеру прерывания из DTB (12-03)</li>
+          <li>Мейнтейнер в течение 11 часов подтвердил первые четыре по отдельности (12-04)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>Инструментальная цепочка и инфраструктура сборки
+        <ul>
+          <li>smart-build: пять слияний за ночь (12-03)</li>
+          <li>K230 добавлен в таблицу машин smart-build (12-03)</li>
+          <li>Переключатель обрезки пакетов AI/agent изменён на choice (12-03)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>Экосистема, производители и отраслевые применения
+        <ul>
+          <li>Четыре предложения BSP для Allwinner V861 исправлены CI-ботом по форматированию (12-03)</li>
+          <li>Учебный стенд для накопителей энергии VoltDuo освоил шаблон APM32F407 (12-04)</li>
+          <li>Автомобильный проект дополнен беспроводным Android Auto (12-03)</li>
+          <li>Официальный новостной интерфейс молчит 28 дней (12-03)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>Итоги и наблюдения за тенденциями</li>
+    </ol>
+  </li>
+  <li>Приложение: таблица проверки источников</li>
+</ul>
+
+<hr />
+
+<h2 id="1-ядро-и-динамика-версий-восстановление-после-48-часового-простоя">1. Ядро и динамика версий: восстановление после 48-часового простоя</h2>
+
+<h3 id="11-простой-48-часов-18-минут-два-слияния-в-один-день-12-03">1.1 Простой 48 часов 18 минут, два слияния в один день (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 11:01, 16:12.
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/commits/master">список коммитов</a>.</p>
+
+<p>Предыдущий коммит в master — 83c048c1, время — 1 декабря, 10 часов 43 минуты 59 секунд.</p>
+
+<p>3 декабря в 11 часов 01 минуту появился новый коммит. С момента предыдущего прошло 48 часов 17 минут 39 секунд.</p>
+
+<p>В прошлом выпуске отчёта на 3 декабря, 8 часов, зафиксированный простой составлял 45 часов 16 минут. За этот день он удлинился ещё на 3 часа 1 минуту.</p>
+
+<p>За день всего два коммита. Второй появился в 16 часов 12 минут.</p>
+
+<p><strong>Оценка</strong>: период упорядочивания завершён, но за день открыто только два коммита — канал всё ещё медленный. Основание: оба коммита — завершение накопившихся предложений, разработки функциональности нет.</p>
+
+<h3 id="12-рабочий-процесс-комментариев-с-результатами-ci-переведён-в-архив-12-03">1.2 Рабочий процесс комментариев с результатами CI переведён в архив (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 11:01 (слияние).
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12112">№ 12112</a>.</p>
+
+<p>№ 12112 отправлен Daiyuanranfeng: отключённый YAML рабочего процесса CI перемещён в каталог .github/disabled-workflows/.</p>
+
+<p>Изменено 2 файла, добавлено 5 строк, удалено 5 строк, один коммит. Исправляет issue № 12102.</p>
+
+<p>Предложение создано 2 декабря в 20 часов 52 минуты. Bernard Xiong одобрил 3 декабря в 3 часа 04 минуты, Rbb666 одобрил и слил в 11 часов 01 минуту.</p>
+
+<p><strong>Оценка</strong>: относится к чистке CI, не меняет код времени выполнения. Основание: изменения касаются только файлов рабочего процесса и одного пояснительного документа.</p>
+
+<h3 id="13-слияние-предложения-о-выборе-цели-keiliar-тянувшегося-101-день-12-03">1.3 Слияние предложения о выборе цели Keil/IAR, тянувшегося 101 день (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 16:12 (слияние).
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/11743">№ 11743</a>.</p>
+
+<p>№ 11743 отправлен nxp-ran: инструмент сборки автоматически выбирает цель Keil или IAR на основе скрипта компоновки Kconfig.</p>
+
+<p>Предложение создано 24 августа в 16 часов 41 минуту, слито 3 декабря в 16 часов 12 минут, прошло 101 день.</p>
+
+<p>Всего 16 коммитов, изменено 10 файлов, добавлено 370 строк, удалено 58 строк.</p>
+
+<p>Основная часть в tools/targets/: iar.py — добавлено 219 строк, удалено 13 строк; keil.py — добавлено 88 строк, удалено 29 строк.</p>
+
+<p>Остальные изменения — в двух файлах rtconfig.py для cm33 и cm7 в NXP imxrt1180-evk, а также в файлах проекта шаблона STM32.</p>
+
+<p>Последний коммит — 3 декабря в 14 часов 19 минут. Rbb666 одобрил в 14 часов 26 минут, слияние через 1 час 46 минут.</p>
+
+<p><strong>Оценка</strong>: завершение старого предложения, выгоду получают мейнтейнеры BSP, использующие Keil и IAR. Основание: изменения сосредоточены в скриптах генерации проектов IDE, ядро не затрагивается.</p>
+
+<h3 id="14-нулевых-новых-предложений-в-окне-два-старых-предложения-досланы-ночью-12-04">1.4 Нулевых новых предложений в окне, два старых предложения досланы ночью (12-04)</h3>
+
+<p><strong>Дата</strong>: 2026-12-04 00:04, 00:06 (досылка).
+<strong>Источники</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12114">№ 12114</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12107">№ 12107</a>.</p>
+
+<p>В окне новых предложений не создано. Последнее — № 12114, созданное 3 декабря в 2:04.</p>
+
+<p>Два предложения на рассмотрении были досланы ночью 4 декабря.</p>
+
+<p>№ 12114 исправляет проверку срабатывания минутного и часового будильника RTC. В 0:04 в него добавлено «продвигать время срабатывания только после попадания».</p>
+
+<p>№ 12107 исправляет гонку при ленивой инициализации мьютекса pthread. В 0:06 в него добавлен завершающий коммит, всего 3 коммита.</p>
+
+<p>Оба получили замечания ревью от Rbb666 3 декабря в 13:25. На данный момент всё ещё не слиты.</p>
+
+<p><strong>Оценка</strong>: ревью продвигается ночью, днём преобладает слияние. Основание — досылки обоих пришлись на промежуток с 0 до 1 часа.</p>
+
+<h2 id="2-отчёты-о-дефектах-пять-за-день">2. Отчёты о дефектах: пять за день</h2>
+
+<h3 id="21-переполнение-стека-в-драйвере-gd32-can-до-247-байт-12-03">2.1 Переполнение стека в драйвере GD32 CAN, до 247 байт (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 14:35.
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12115">тикет № 12115</a>.</p>
+
+<p>Автор отчёта zephyr-saxon указывает, что драйвер CAN для GD32 ARM BSP при отправке копирует напрямую по pmsg-&gt;len.</p>
+
+<p>В пути отправки два функции: _can_sendmsg и _can_sendmsg_nonblocking.</p>
+
+<p>Они вызывают memcpy на строках 575 и 710 соответственно, цель — tx_data[8] в стеке.</p>
+
+<p>pmsg-&gt;len — 8-битное поле со значениями от 0 до 255. В отчёте говорится о переполнении до 247 байт.</p>
+
+<p>rt_can_write() в dev_can.c не выполняет проверку длины и передаёт сообщение напрямую драйверу.</p>
+
+<p>Версия — 5.3.0, тулчейн GCC, метки включают bug и BSP: GD32.</p>
+
+<p><strong>Оценка</strong>: это отсутствие валидации на входе драйвера, способ исправления очевиден. Основание — ни общий слой, ни слой драйвера не отсекают сверхдлинные кадры.</p>
+
+<h3 id="22-выход-за-границы-hdr_bank-в-nxp-flexcan-12-03">2.2 Выход за границы hdr_bank в NXP FlexCAN (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 14:38.
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12116">тикет № 12116</a>.</p>
+
+<p>В отчёте указано, что три набора драйверов FlexCAN для NXP i.MX RT, MCXA и MCXN не проверяют hdr_bank при настройке фильтров.</p>
+
+<p>hdr_bank напрямую участвует в сдвигах и конфигурации почтовых ящиков без проверки диапазона по числу приёмных ящиков.</p>
+
+<p>У MCXA и MCXN число приёмных ящиков равно 1, но цикл автоназначения выполняется по 32.</p>
+
+<p>В результате чтение и запись .bss выходят за границы static flexcan_frame_t frame[1].</p>
+
+<p><strong>Оценка</strong>: один и тот же дефект в трёх драйверах. Основание — отчёт построчно приводит номера строк по каждому файлу, и мейнтейнер подтвердил после проверки.</p>
+
+<h3 id="23-nxp-lpadc-индексирует-30-байтовую-таблицу-непроверенным-номером-канала-12-03">2.3 NXP LPADC индексирует 30-байтовую таблицу непроверенным номером канала (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 14:40.
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12117">тикет № 12117</a>.</p>
+
+<p>Драйверы LPADC для MCXA и MCXN используют channel типа rt_int8_t для прямой индексации 30-байтовой таблицы adc_chl2cmd.</p>
+
+<p>Извлечённый байт затем индексирует adc_cmd2trig[16]. В обоих местах нет проверки диапазона.</p>
+
+<p>При channel = 30 происходит чтение за границей, при отрицательном значении — выход за пределы таблицы. В отчёте указано, что это может привести к зависанию опроса преобразования.</p>
+
+<p>Общий слой adc.c передаёт channel драйверу как есть, также без проверки.</p>
+
+<p><strong>Оценка</strong>: тип интерфейса допускает отрицательные значения, драйвер использует их как индекс массива. Основание — отчёт также указывает константы отрицательных каналов в adc.h.</p>
+
+<h3 id="24-выход-за-границы-стекового-массива-в-tm4c123-adc-12-03">2.4 Выход за границы стекового массива в TM4C123 ADC (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 14:43.
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12118">тикет № 12118</a>.</p>
+
+<p>tm4c123_get_adc_value() в TM4C123 BSP использует непроверенный channel для индексации стекового массива pui32ADC0Value[4].</p>
+
+<p>В том же файле два колбэка объявляют channel как rt_uint32_t, что не совпадает с rt_int8_t в rt_adc_ops.</p>
+
+<p>В отчёте указано, что передача номера канала за границей диапазона приводит к чтению стека за границей.</p>
+
+<p><strong>Оценка</strong>: одновременно присутствуют несоответствие типов и отсутствие проверки. Основание — отчёт сопоставил сигнатуры колбэков в adc.h.</p>
+
+<h3 id="25-picgic-напрямую-доверяет-номеру-прерывания-из-dtb-12-03">2.5 PIC/GIC напрямую доверяет номеру прерывания из DTB (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 22:49.
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12119">issue № 12119</a>.</p>
+
+<p>Автор отчёта XueDugu указывает, что фреймворк PIC полностью доверяет hwirq, который возвращает callback xlate контроллера прерываний.</p>
+
+<p>rt_pic_find_irq() содержит только RT_ASSERT для проверки верхней границы. В релизных сборках утверждение компилируется out, и проверка нижней границы также отсутствует.</p>
+
+<p>gicv2_irq_map() и gicv3_irq_map() вычисляют irq_index из номера прерывания в дереве устройств. Диапазон значений определяется деревом устройств.</p>
+
+<p>Указатель rt_pic_irq, полученный при выходе за границы, записывается в mode, priority и affinity до проверки границ в rt_pic_config_irq().</p>
+
+<p>В отчёте утверждается, что запись попадает в 152-байтовую сетку статической памяти ядра и может перехватить точку входа обработчика прерываний.</p>
+
+<p>Для воспроизведения достаточно заменить DTB, используя qemu-system-aarch64 -M virt и нативную сборку.</p>
+
+<p>Затронутые версии — начиная с v5.1.0. Вносящий коммит — 195f94ef1, соответствующий предложению № 8388 от 29 февраля 2024 года.</p>
+
+<p><strong>Оценка</strong>: масштаб влияния расширяется от драйвера до фреймворка прерываний. Основание — поверхность атаки находится в дереве устройств и не зависит от каких-либо дефектов драйверов.</p>
+
+<h3 id="26-сопровождающий-подтвердил-первые-четыре-пункта-по-отдельности-в-течение-11-часов-12-04">2.6 Сопровождающий подтвердил первые четыре пункта по отдельности в течение 11 часов (12-04)</h3>
+
+<p><strong>Дата</strong>: 2026-12-04 02:01 ~ 02:02.
+<strong>Источники</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12115">№ 12115</a>, <a href="https://github.com/RT-Thread/rt-thread/issues/12116">№ 12116</a>, <a href="https://github.com/RT-Thread/rt-thread/issues/12117">№ 12117</a>, <a href="https://github.com/RT-Thread/rt-thread/issues/12118">№ 12118</a>.</p>
+
+<p>Сопровождающий Bernard Xiong ответил по каждому из четырёх issues с 02:01 до 02:02 ночи 4 декабря.</p>
+
+<p>Все четыре признаны обоснованными. В ответах также указаны два расхождения: версия, на которую ссылается отчёт, — c39e92f, а путь в текущем master — строчными буквами libraries/drivers.</p>
+
+<p>Отличие в пункте GD32 состоит в том, что в ветке H77x/H78x проверка длины уже есть, а в общем пути она всё ещё отсутствует.</p>
+
+<p>Во всех четырёх указано «приветствуется PR». Соответствующих предложений об исправлении пока нет.</p>
+
+<p>От отчёта до ответа — минимум 11 часов 19 минут, максимум 11 часов 26 минут.</p>
+
+<p><strong>Оценка</strong>: скорость подтверждения выше скорости исправления. Основание — ни один из четырёх issues не имеет связанного предложения.</p>
+
+<h2 id="3-инструментальная-цепочка-и-инфраструктура-сборки">3. Инструментальная цепочка и инфраструктура сборки</h2>
+
+<h3 id="31-smart-build-пять-коммитов-влиты-за-одну-ночь-12-03">3.1 smart-build: пять коммитов влиты за одну ночь (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 19:40 ~ 23:42.
+<strong>Источники</strong>: <a href="https://github.com/RT-Thread/smart-build">репозиторий smart-build</a>, <a href="https://github.com/RT-Thread/smart-build/pull/53">№ 53</a>, <a href="https://github.com/RT-Thread/smart-build/pull/56">№ 56</a>.</p>
+
+<p>smart-build — независимая система сборки RT-Thread Smart, отвечающая за конфигурацию машины, выбор пакетов, сборку ядра и корневой файловой системы.</p>
+
+<p>Вечером и ночью 3 декабря пять предложений были последовательно влиты.</p>
+
+<p>№ 53 разделяет движок выполнения и план сборки: изменено 57 файлов, добавлено 4571 строк, удалено 2277 строк.</p>
+
+<p>№ 54 добавляет слой чипов и поддержку платы K230: изменено 47 файлов, добавлено 5054 строк.</p>
+
+<p>№ 55 исправляет сборку пакетов для кросс-архитектур и сокращает BusyBox: изменено 87 файлов, добавлено 6208 строк.</p>
+
+<p>№ 56 дополняет среду выполнения терминала и регрессионные тесты RT-Thread: изменено 134 файла, добавлено 12440 строк.</p>
+
+<p>№ 57 делает эмуляцию QEMU опциональной: изменено 22 файла, добавлено 380 строк. Он создан в 23:39 и влит в 23:42.</p>
+
+<p>В сумме пять коммитов добавили 28653 строк и удалили 3674 строк. Автор всех коммитов — Bernard Xiong.</p>
+
+<p><strong>Оценка</strong>: это самая крупная часть изменений за день. Основание — в сумме пять коммитов дают около 32 тысяч строк изменений, что значительно превышает два влитых коммита в основном репозитории.</p>
+
+<h3 id="32-k230-добавлена-в-таблицу-машин-smart-build-12-03">3.2 K230 добавлена в таблицу машин smart-build (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 (проверка).
+<strong>Источники</strong>: <a href="https://github.com/RT-Thread/smart-build">репозиторий smart-build</a>, <a href="https://github.com/RT-Thread/smart-build/pull/54">№ 54</a>.</p>
+
+<p>Таблица машин в документации репозитория перечисляет четыре цели: qemu-virt-aarch64, qemu-virt-riscv64, qemu-vexpress-a9 и k230.</p>
+
+<p>k230 обозначена как архитектура RISC-V 64, физическая плата, имя BSP совпадает с именем машины — k230.</p>
+
+<p>Плата K230D использует toolchain riscv64-linux-musleabi из Env SDK.</p>
+
+<p>Прошивка размещена в boards/k230/firmware/. На этапе создания образа SD-карты больше нет зависимости от вендорского SDK и отдельной загрузки прошивки.</p>
+
+<p><strong>Оценка</strong>: физическая плата RISC-V вошла в стандартную таблицу машин системы сборки. Основание — тот же документ ставит её в один ряд с тремя целями QEMU.</p>
+
+<h3 id="33-переключатели-обрезки-пакетов-aiagent-переведены-в-choice-12-03">3.3 Переключатели обрезки пакетов AI/agent переведены в choice (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 10:47.
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/packages/commit/da2365cb">коммит packages</a>.</p>
+
+<p>Файл ai/Agent/Kconfig репозитория packages в этом коммите получил 155 добавленных строк и 90 удалённых.</p>
+
+<p>Шесть групп общих переключателей — skill, многоуровневая память, вычислительные инструменты, MQTT, фреймворк device и MCP — переведены из bool в choice.</p>
+
+<p>По умолчанию в choice выбран пункт Disable, пункт Enable является элементом выбора, подопции обёрнуты в if Enable.</p>
+
+<p>При выборе Disable подопции больше не отображаются в menuconfig. Элемент Enable сохраняет прежние имена символов, SConscript и документация не требуют изменений.</p>
+
+<p><strong>Оценка</strong>: это упорядочивание интерфейса конфигурации, функциональность не меняется. Основание — в описании коммита указано, что минимальная конфигурация ядра остаётся неизменной.</p>
+
+<h2 id="4-экосистема-производители-и-отраслевые-применения">4. Экосистема, производители и отраслевые применения</h2>
+
+<h3 id="41-четыре-предложения-bsp-для-allwinner-v861-получили-исправления-форматирования-от-ci-бота-12-03">4.1 Четыре предложения BSP для Allwinner V861 получили исправления форматирования от CI-бота (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 20:01, 22:01 (коммиты CI-бота).
+<strong>Источник</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12078">№ 12078</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12080">№ 12080</a>.</p>
+
+<p>Четыре предложения BSP для Allwinner V861 (Avaota F2) всё ещё на рассмотрении, номера с 12077 по 12080.</p>
+
+<p>Четыре предложения охватывают соответственно поддержку уровня платы C907, гетерогенную поддержку E907, связь через MSGBOX и OpenAMP, распознавание карты и чтение секторов через MMC.</p>
+
+<p>Все четыре созданы 21 ноября, суммарно добавляют около 32 тысяч строк, ещё не слиты.</p>
+
+<p>Активность в окне мониторинга исходит от CI-бота. В № 12080 в 20:01 добавлен коммит с выравниванием обратных слэшей продолжения макросов.</p>
+
+<p>В № 12078 в 22:01 добавлен коммит с выравниванием определений макросов. Оба помечены round 1/3 и относятся к автоматическому форматированию.</p>
+
+<p>C907 и E907 — ядра XuanTie на RISC-V. C907 — двухъядерное RV64 с поддержкой векторного расширения RVV 1.0; E907 — одноядерное RV32. Этот BSP относится к гетерогенной многоядерной форме.</p>
+
+<p><strong>Оценка</strong>: всё ещё этап адаптации устройства, в канал слияния не вошёл. Основание — все четыре предложения open, и за день были только коммиты форматирования.</p>
+
+<h3 id="42-учебный-стенд-для-накопителей-энергии-voltduo-прошёл-шаблон-apm32f407-12-04">4.2 Учебный стенд для накопителей энергии VoltDuo прошёл шаблон APM32F407 (12-04)</h3>
+
+<p><strong>Дата</strong>: 2026-12-04 02:31.
+<strong>Источник</strong>: <a href="https://github.com/lyf-forever/VoltDuo">репозиторий VoltDuo</a>.</p>
+
+<p>VoltDuo описывает себя как учебный стенд двухъядерного контроллера для накопителей энергии, состоящий из силового контура DSP, управляющего ядра RT-Thread и симулятора EMS/BMS на стороне ПК.</p>
+
+<p>Репозиторий создан 25 октября, теги включают bms, c2000, ems, energy-storage и rt-thread, язык — C.</p>
+
+<p>Последний коммит сделан 4 декабря в 2:31 ночи, его содержание — сквозная отладка шаблонного проекта APM32F407 и завершение документации.</p>
+
+<p>Всего в репозитории 6 коммитов, число звёзд — 0.</p>
+
+<p><strong>Оценка</strong>: личный учебный проект, не рассматривается как отраслевой прогресс. Основание — 0 звёзд, нет релизов, и сам проект описан как учебный стенд.</p>
+
+<h3 id="43-автомобильный-проект-дополнил-беспроводным-android-auto-12-03">4.3 Автомобильный проект дополнил беспроводным Android Auto (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 09:48 ~ 11:22.
+<strong>Источник</strong>: <a href="https://github.com/boa-z/rt-carplay-demo/commits/main">коммиты rt-carplay-demo</a>.</p>
+
+<p>Проект автомобильной связности rt-carplay-demo в окне мониторинга имеет 4 коммита.</p>
+
+<p>Содержание по порядку: опциональный экспериментальный флаг USB Android Auto, журналирование этапов установки USB и accessory, ограничение перечисления D213 OHCI, управление режимами беспроводного Android Auto и Phone Hub.</p>
+
+<p>Репозиторий создан 25 ноября, число звёзд — 0. Назначение — проверка интеграции carplay и Android Auto на RT-Thread и встраиваемом Linux.</p>
+
+<p><strong>Оценка</strong>: всё ещё личный проверочный проект. Основание — репозиторий принадлежит личному аккаунту, и все коммиты за день касаются отладочных записей и экспериментальных переключателей.</p>
+
+<h3 id="44-официальный-новостной-интерфейс-молчит-28-дней-12-03">4.4 Официальный новостной интерфейс молчит 28 дней (12-03)</h3>
+
+<p><strong>Дата</strong>: 2026-12-03 (проверка).
+<strong>Источник</strong>: <a href="https://club.rt-thread.org/api/index/getList?type=rt_org">официальный новостной интерфейс</a>.</p>
+
+<p>Официальный новостной интерфейс возвращает 5 записей, время обновления последней — 6 ноября 15:54.</p>
+
+<p>К 4 декабря прошло 28 дней тишины. Содержание по-прежнему составляют выставка elexcon в Шэньчжэне, технический салон Vinaro, саммит в Учжэне и интеграция производства и образования в Юго-Восточной Азии.</p>
+
+<p>Google News в окнах 24 часов и 3 дней не обнаружил действительных записей. 1 запись в 3-дневном окне — это руководство по DSP от CSDN, в тексте упоминается RT-Thread, но это не новость.</p>
+
+<p>HN обнаружил 1 запись — табличный инструмент Omasheet, не связанный с темой.</p>
+
+<p><strong>Вывод</strong>: со стороны новостей за всю неделю нет поступлений. Основание — временная метка интерфейса остановилась на 11-06, и несколько групп запросов на китайском и английском оказались пустыми.</p>
+
+<h2 id="5-итоги-и-наблюдения-за-тенденциями">5. Итоги и наблюдения за тенденциями</h2>
+
+<ul>
+  <li>Канал вливания восстановлен: после окна простоя в 48 часов 18 минут 3 декабря два вливания произошли в один день.</li>
+  <li>Завершение затянувшихся предложений: предложение о выборе цели Keil/IAR влито через 101 день, 16 коммитов, изменения в 10 файлах.</li>
+  <li>Всплеск на стороне дефектов: пять отчётов за один день, четыре в драйверах BSP, один во фреймворке прерываний PIC/GIC.</li>
+  <li>Подтверждение быстрее исправления: мейнтейнер за 11 часов подтвердил по одному все четыре, ни для одного из четырёх нет соответствующего предложения об исправлении.</li>
+  <li>Система сборки — ещё одна основная линия: smart-build за одну ночь пять вливаний, K230 вошла в машинную таблицу.</li>
+  <li>Тишина со стороны новостей: официальный интерфейс не обновлялся 28 дней, в Google News и HN нет действительных записей.</li>
+</ul>
+
+<p><strong>Пояснение об ограничениях</strong>: на локальной машине нет GitHub Token, лимит анонимного интерфейса исчерпан на завершающем этапе сбора. Ответы по вопросам после раннего утра 4 декабря сверялись путём выгрузки страниц, счётчик комментариев не получен. На вопросы PIC/GIC ответа мейнтейнера пока нет, соответствующие выводы основываются на описании докладчика.</p>
+
+<h2 id="приложение-таблица-проверки-источников">Приложение: таблица проверки источников</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Источник</th>
+      <th>Результат проверки</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Коммиты основного репозитория</td>
+      <td>2, окно простоя 48 часов</td>
+    </tr>
+    <tr>
+      <td>Вливания в основной репозиторий</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>Предложения основного репозитория</td>
+      <td>добавлено 0</td>
+    </tr>
+    <tr>
+      <td>Вопросы основного репозитория</td>
+      <td>добавлено 5</td>
+    </tr>
+    <tr>
+      <td>Релизы</td>
+      <td>новой версии нет, последняя v5.3.0</td>
+    </tr>
+    <tr>
+      <td>Push в org</td>
+      <td>3 репозитория</td>
+    </tr>
+    <tr>
+      <td>Официальный интерфейс</td>
+      <td>5 записей, последняя 11-06</td>
+    </tr>
+    <tr>
+      <td>Google News</td>
+      <td>ноль попаданий</td>
+    </tr>
+    <tr>
+      <td>HN</td>
+      <td>1 нерелевантная запись</td>
+    </tr>
+    <tr>
+      <td>Push по topic</td>
+      <td>4 репозитория, 2 релевантных</td>
+    </tr>
+    <tr>
+      <td>Форум</td>
+      <td>главная страница не разбирается</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="полный-список-источников">Полный список источников</h3>
+
+<ul>
+  <li><strong>[1]</strong> Список коммитов основного репозитория — <a href="https://github.com/RT-Thread/rt-thread/commits/master">https://github.com/RT-Thread/rt-thread/commits/master</a>.</li>
+  <li><strong>[2]</strong> Предложение 12112, архивация рабочего процесса CI — <a href="https://github.com/RT-Thread/rt-thread/pull/12112">https://github.com/RT-Thread/rt-thread/pull/12112</a>.</li>
+  <li><strong>[3]</strong> Предложение 11743, выбор цели Keil/IAR — <a href="https://github.com/RT-Thread/rt-thread/pull/11743">https://github.com/RT-Thread/rt-thread/pull/11743</a>.</li>
+  <li><strong>[4]</strong> Предложение 12114, проверка будильника RTC — <a href="https://github.com/RT-Thread/rt-thread/pull/12114">https://github.com/RT-Thread/rt-thread/pull/12114</a>.</li>
+  <li><strong>[5]</strong> Предложение 12107, инициализация мьютекса pthread — <a href="https://github.com/RT-Thread/rt-thread/pull/12107">https://github.com/RT-Thread/rt-thread/pull/12107</a>.</li>
+  <li><strong>[6]</strong> Вопрос 12115, переполнение стека CAN на GD32 — <a href="https://github.com/RT-Thread/rt-thread/issues/12115">https://github.com/RT-Thread/rt-thread/issues/12115</a>.</li>
+  <li><strong>[7]</strong> Вопрос 12116, границы NXP FlexCAN — <a href="https://github.com/RT-Thread/rt-thread/issues/12116">https://github.com/RT-Thread/rt-thread/issues/12116</a>.</li>
+  <li><strong>[8]</strong> Вопрос 12117, индекс канала NXP LPADC — <a href="https://github.com/RT-Thread/rt-thread/issues/12117">https://github.com/RT-Thread/rt-thread/issues/12117</a>.</li>
+  <li><strong>[9]</strong> Вопрос 12118, чтение за границами ADC на TM4C123 — <a href="https://github.com/RT-Thread/rt-thread/issues/12118">https://github.com/RT-Thread/rt-thread/issues/12118</a>.</li>
+  <li><strong>[10]</strong> Вопрос 12119, выход номера прерывания PIC/GIC за границы — <a href="https://github.com/RT-Thread/rt-thread/issues/12119">https://github.com/RT-Thread/rt-thread/issues/12119</a>.</li>
+  <li><strong>[11]</strong> Репозиторий smart-build — <a href="https://github.com/RT-Thread/smart-build">https://github.com/RT-Thread/smart-build</a>.</li>
+  <li><strong>[12]</strong> Предложение 53 smart-build, разделение движка исполнения — <a href="https://github.com/RT-Thread/smart-build/pull/53">https://github.com/RT-Thread/smart-build/pull/53</a>.</li>
+  <li><strong>[13]</strong> Предложение 54 smart-build, уровень чипа и K230 — <a href="https://github.com/RT-Thread/smart-build/pull/54">https://github.com/RT-Thread/smart-build/pull/54</a>.</li>
+  <li><strong>[14]</strong> Предложение 56 smart-build, регрессионное тестирование — <a href="https://github.com/RT-Thread/smart-build/pull/56">https://github.com/RT-Thread/smart-build/pull/56</a>.</li>
+  <li><strong>[15]</strong> Предложение 57 smart-build, опциональность QEMU — <a href="https://github.com/RT-Thread/smart-build/pull/57">https://github.com/RT-Thread/smart-build/pull/57</a>.</li>
+  <li><strong>[16]</strong> Коммит конфигурации AI/agent в packages — <a href="https://github.com/RT-Thread/packages/commit/da2365cb">https://github.com/RT-Thread/packages/commit/da2365cb</a>.</li>
+  <li><strong>[17]</strong> Предложение 12078, Allwinner V861 E907 — <a href="https://github.com/RT-Thread/rt-thread/pull/12078">https://github.com/RT-Thread/rt-thread/pull/12078</a>.</li>
+  <li><strong>[18]</strong> Предложение 12080, Allwinner V861 MMC — <a href="https://github.com/RT-Thread/rt-thread/pull/12080">https://github.com/RT-Thread/rt-thread/pull/12080</a>.</li>
+  <li><strong>[19]</strong> Репозиторий VoltDuo — <a href="https://github.com/lyf-forever/VoltDuo">https://github.com/lyf-forever/VoltDuo</a>.</li>
+  <li><strong>[20]</strong> Коммиты rt-carplay-demo — <a href="https://github.com/boa-z/rt-carplay-demo/commits/main">https://github.com/boa-z/rt-carplay-demo/commits/main</a>.</li>
+  <li><strong>[21]</strong> Официальный новостной интерфейс — <a href="https://club.rt-thread.org/api/index/getList?type=rt_org">https://club.rt-thread.org/api/index/getList?type=rt_org</a>.</li>
+  <li><strong>[22]</strong> Официальный форум — <a href="https://club.rt-thread.org/ask/">https://club.rt-thread.org/ask/</a>.</li>
+</ul>
+
+<p>В этом выпуске проверено 22 источника. Валидная активность в окне мониторинга сосредоточена в трёх местах: два слитых изменения, пять вопросов о дефектах и пять слитых изменений smart-build.</p>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ru/post.html#news-list" class="btn btn-main news-list-link">Назад</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>Контакты</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>Эл. почта:</strong> contact@kubuds.cn<br>
+            <strong>Адрес:</strong> Комната 108, 1-й этаж, корпус 1, ул. Гаои, д. 88, район Баошань, Шанхай<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>Ссылки</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 Kubuds</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>
