@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="上海苦芽科技有限公司">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/tw/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread" href="/rss/tw/rt-thread.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread · 日报" href="/rss/tw/rt-thread/daily.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/tw/index.html">苦芽</a></h2> -->
+      <a class="navbar-brand" href="/tw/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/tw/">首頁</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">服務與支援 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/tw/service/simulator.html">模擬器</a></li>
+              <li><a class="dropdown-item" href="/tw/service/os.html">作業系統</a></li>
+              <li><a class="dropdown-item" href="/tw/service/toolchain.html">軟體工具鏈</a></li>
+              <li><a class="dropdown-item" href="/tw/service/chip.html">嵌入式晶片</a></li>
+
+              <li><a class="dropdown-item" href="/tw/service/ide.html">整合開發環境</a></li>
+              <li><a class="dropdown-item" href="/tw/service/aisys.html">AI軟體棧服務</a></li>
+              <li><a class="dropdown-item" href="/tw/service/consultation.html">專家諮詢</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">解決方案 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/tw/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/tw/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/tw/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/tw/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">社群 <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/tw/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/tw/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/tw/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/tw/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/tw/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/tw/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/tw/post.html" style="white-space: nowrap;">新聞與活動</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/tw/about.html" style="white-space: nowrap;">關於我們</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/tw/career.html">招賢納士</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              繁體中文 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/rt-thread/daily/2026/1201.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/rt-thread/daily/2026/1201.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/rt-thread/daily/2026/1201.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/rt-thread/daily/2026/1201.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ko/rt-thread/daily/2026/1201.html">
+                  한국어</a></li>
+              
+              
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RT-Thread 每日動態報告（2026-12-01） - 苦芽</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/tw/">首頁</a></li>
+                                <li class="breadcrumb-item"><a href="/tw/post.html#news-list" class="news-list-link">新聞與活動</a>
+                                </li>
+                                <li class="breadcrumb-item active">RT-Thread 每日動態報告（2026-12-01）</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RT-Thread 每日動態報告（2026-12-01）</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-01</span>
+                                    <span class="post-author">苦芽科技</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>調研視窗</strong>：2026-11-30 08:00 ~ 2026-12-01 08:00（北京時間，24 小時）。</p>
+
+<p><strong>信源</strong>：官方新聞介面、主倉庫提交與提案評審、releases 與 tags、org 全倉推送、CI 執行記錄、Google News（走代理）、HN、社群論壇與行業媒體。</p>
+
+<hr />
+
+<h2 id="本期索引">本期索引</h2>
+
+<ul>
+  <li>一、主線：33 小時零提交零合入
+    <ul>
+      <li>主倉庫視窗內無提交，上一筆停在 11-29 23:16（12-01）</li>
+      <li>合入按批次進行，11-24 下午 20 分鐘落地 16 筆提交（12-01）</li>
+    </ul>
+  </li>
+  <li>二、12-01 凌晨評審：兩筆批准、三筆增量
+    <ul>
+      <li>#12096 scons 全域性宏解析獲批准（12-01）</li>
+      <li>#12098 SFUD 裝置名改用 rt_strdup 獲批准（12-01）</li>
+      <li>#12097 ADC 電壓讀取修復獲增量評論，一項失敗屬 CI 基礎設施（12-01）</li>
+      <li>#12090 CAN 兩處 P2 已修，增量複核確認（12-01）</li>
+      <li>#11912 OSPI 格式檢查轉綠，補 32K 塊擦除（12-01）</li>
+    </ul>
+  </li>
+  <li>三、待合佇列增至六筆
+    <ul>
+      <li>佇列明細：最長一筆已等 101 小時（12-01）</li>
+      <li>批准與合入節奏脫節（12-01）</li>
+    </ul>
+  </li>
+  <li>四、提案側其餘動靜
+    <ul>
+      <li>五筆 cms 提案時間戳重新整理，視窗內無評論（11-30）</li>
+    </ul>
+  </li>
+  <li>五、org 與工具鏈：全線靜默
+    <ul>
+      <li>packages 與 sdk 停在 11-27，視窗內無倉庫推送（12-01）</li>
+    </ul>
+  </li>
+  <li>六、官方與社群：新聞側繼續靜默
+    <ul>
+      <li>官方介面仍是 11-06 批次，距上次更新 25 天（12-01）</li>
+      <li>gnews 中文視窗無新增，唯一相關一篇在上一期視窗內（12-01）</li>
+      <li>論壇仍被安全挑戰攔截（12-01）</li>
+    </ul>
+  </li>
+  <li>七、總結與趨勢觀察</li>
+  <li>附錄：信源核查表</li>
+</ul>
+
+<hr />
+
+<h2 id="一主線33-小時零提交零合入">一、主線：33 小時零提交零合入</h2>
+
+<h3 id="11-主倉庫視窗內無提交上一筆停在-11-29-231612-01">1.1 主倉庫視窗內無提交，上一筆停在 11-29 23:16（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01 08:00（核查）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/commits/master">提交列表</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12042">#12042</a>。</p>
+
+<p>master 最新提交是 332ac026。時間是 11 月 29 日 23 時 16 分。內容是 RT-Smart tty 註冊推遲到 workqueue 就緒之後。到本期截點 12 月 1 日 8 時，相隔 32 小時 44 分。</p>
+
+<p>視窗內提交數為 0。合入數同樣為 0。GitHub 檢索 is:pr is:merged merged:&gt;=2026-11-30T00:00:00Z 返回 0 條。議題更新數也是 0。</p>
+
+<p>同期評審側有 12 筆提案更新。其中兩筆拿到批准。</p>
+
+<p><strong>判斷</strong>：這是又一段空窗。依據是提交與合入同時為零，評審活動正常。形態與前一段 101 小時一致。</p>
+
+<h3 id="12-合入按批次進行11-24-下午-20-分鐘落地-16-筆提交12-01">1.2 合入按批次進行，11-24 下午 20 分鐘落地 16 筆提交（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01（核查）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/commits/master">提交列表</a>。</p>
+
+<p>11 月 24 日 15 時 01 分到 15 時 20 分，master 連續落下 16 筆提交。當晚 21 時 24 分與 21 時 41 分再落兩筆。</p>
+
+<p>11 月 25 日 5 筆。時間分別是 09:06、16:10、17:52、18:09、18:17。11 月 29 日 1 筆。</p>
+
+<p>GitHub 檢索顯示，11 月 24 日以來累計合入 22 筆。</p>
+
+<p><strong>判斷</strong>：合入是成批操作，不是逐筆推進。依據是 16 筆提交集中在 20 分鐘內。隨後三天只有零星幾筆。</p>
+
+<h2 id="二12-01-凌晨評審兩筆批准三筆增量">二、12-01 凌晨評審：兩筆批准、三筆增量</h2>
+
+<h3 id="21-12096-scons-全域性宏解析獲批准12-01">2.1 #12096 scons 全域性宏解析獲批准（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01 03:04（批准）；2026-11-30 07:42（提交）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12096">#12096</a>。</p>
+
+<p>Bernard Xiong 給出 APPROVE。改動 2 個檔案。新增 3 行，刪除 3 行。</p>
+
+<p>tools/building.py 第 383 行改了宏名切分。按逗號切開後逐項 strip()。</p>
+
+<p>修的是幫助示例裡帶空格的寫法。示例寫成 <code class="highlighter-rouge">"RT_USING_XX, RT_USING_YY"</code> 時，第二項是 ` RT_USING_YY`，前面多一個空格。ulog 後端按無空格的名字查詢，因此失配。</p>
+
+<p>tools/options.py 的幫助文字把 –global-config 更正為 –global-macros。</p>
+
+<p>檢查 3 項全部成功。作者 ZainnQureshii 是外部貢獻者。從提交到批准約 19 小時。</p>
+
+<h3 id="22-12098-sfud-裝置名改用-rt_strdup-獲批准12-01">2.2 #12098 SFUD 裝置名改用 rt_strdup 獲批准（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01 03:04（批准）；2026-11-30 22:37（提交）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12098">#12098</a>。</p>
+
+<p>改動落在 components/drivers/spi/dev_spi_flash_sfud.c。新增 3 行，刪除 7 行。作者是 CXSforHPU。</p>
+
+<p>原寫法分三步。先 rt_malloc(長度加一)，再 rt_strncpy 複製原文長度，最後手工補 ‘\0’。現在改用 rt_strdup 一次完成。</p>
+
+<p>評審結論有兩點。分配大小與複製長度一致。rt_strdup 返回 NULL 時由後續組合檢查兜住，goto error 的釋放語義不變。</p>
+
+<p>檢查 97 項成功，3 項跳過，無失敗。</p>
+
+<h3 id="23-12097-adc-電壓讀取修復獲增量評論一項失敗屬-ci-基礎設施12-01">2.3 #12097 ADC 電壓讀取修復獲增量評論，一項失敗屬 CI 基礎設施（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01 03:05（評論）；2026-11-30 19:52（提交）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12097">#12097</a>。</p>
+
+<p>Huoyanlifusu 提交單檔案改動。改的是 rt_adc_voltage()。新增 12 行，刪除 6 行。</p>
+
+<p>校驗加了三處。入口檢查 get_resolution、get_vref、enabled 三個函式指標是否為空。resolution 限定在 1 到 32 位。vref 判斷從等於 0 改為小於等於 0。</p>
+
+<p>乘法提升到 64 位。這樣 value 乘 vref 不會在 32 位下溢位。</p>
+
+<p>第四處是順序。原實現在 convert 失敗時直接跳到出口，不關閉通道。改後無論 convert 成功與否都呼叫 enabled(dev, channel, RT_FALSE)。兩個返回值一併判斷。</p>
+
+<p>100 項檢查中 95 項成功，4 項跳過，1 項失敗。失敗項是 change / RT-Thread/rt-thread 工作流。它停在 Install Test Resources 步驟，退出碼 1。</p>
+
+<p>評審寫明屬依賴準備失敗，與 adc.c 無關。可以重跑。本輪不據此判為程式碼問題，也不標為完整透過。</p>
+
+<h3 id="24-12090-can-兩處-p2-已修增量複核確認12-01">2.4 #12090 CAN 兩處 P2 已修，增量複核確認（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01 03:05（複核）；2026-11-30 12:00（修復提交）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12090">#12090</a>。</p>
+
+<p>上一期指出的兩處 P2 都被針對性修掉。</p>
+
+<p>can_rx.c 第 269 到 276 行，rt_can_rx_close() 不再用 RT_ASSERT(rx_active_isr == 0)。改為在鎖內發現 pin 未清零即返回 -RT_EBUSY，並保留執行時。</p>
+
+<p>這樣未開啟斷言編譯時，也不會釋放仍被中斷使用的 RX FIFO。</p>
+
+<p>dev_can.c 第 366 行一帶，pause 失敗的路徑改為不繼續釋放。</p>
+
+<p>提案共 13 筆提交。96 項檢查成功，4 項跳過。</p>
+
+<p>複核仍標 COMMENTED。完整覆蓋未完成，31 個 BSP 介面卡與 utest 用例還沒讀完。因此不算批准。</p>
+
+<h3 id="25-11912-ospi-格式檢查轉綠補-32k-塊擦除12-01">2.5 #11912 OSPI 格式檢查轉綠，補 32K 塊擦除（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01 03:05（複核）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/11912">#11912</a>。</p>
+
+<p>CliffLL 的 OctaFlash 提案共 9 筆提交，改動 34 個檔案。新增 4566 行，刪除 1302 行。</p>
+
+<p>此前阻塞的格式 CI 已轉綠。statusCheckRollup 為 SUCCESS。</p>
+
+<p>本輪新增 SFUD_CMD_ERASE_BLOCK_32K（0x5C）。在 OSPI 命令格式裡按 4 位元組地址處理。</p>
+
+<p>評審仍為 COMMENTED，未批准。</p>
+
+<h2 id="三待合佇列增至六筆">三、待合佇列增至六筆</h2>
+
+<h3 id="31-佇列明細最長一筆已等-101-小時12-01">3.1 佇列明細：最長一筆已等 101 小時（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01 08:00（核查）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12084">#12084</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/11842">#11842</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12085">#12085</a>，其餘三筆見附錄。</p>
+
+<p>六筆已獲 APPROVE 但未合入。mergeable 均為 true。</p>
+
+<p>#12084 是 serial_v2 的 DMA 緩衝按快取行對齊。11 月 27 日 03:03 獲批，已等 101 小時。它是佇列裡最久的一筆。</p>
+
+<p>#11842 修 devtmpfs 長路徑元件的棧越界寫。11 月 28 日 03:04 獲批，已等 77 小時。head 為 ebbaae39，119 項檢查裡 116 項成功，3 項跳過。</p>
+
+<p>#12085 修 Windows 長命令列導致的 WinError 206。11 月 30 日 03:02 獲批，已等 29 小時。</p>
+
+<p>#12089 把 CAN 過濾器掩碼收窄到識別符號位寬。11 月 26 日 10:34 與 11 月 30 日 03:03 兩次獲批。已等 29 小時。</p>
+
+<p>#12096 與 #12098 在 12 月 1 日 03:04 獲批。已等 5 小時。</p>
+
+<h3 id="32-批准與合入節奏脫節12-01">3.2 批准與合入節奏脫節（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01（判斷）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12084">#12084</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/11842">#11842</a>。</p>
+
+<p>上一期結束時佇列四筆。本期增至六筆。視窗內新增批准兩筆，合入零筆。</p>
+
+<p>佇列裡三筆的等待時間已超過一天。兩筆超過三天。</p>
+
+<p>上一期提到 #12084 的評審在 24 小時內閉合。批准後四天仍停在原地。</p>
+
+<p><strong>判斷</strong>：瓶頸在合入環節。依據是審批側兩小時內連出兩筆 APPROVE。同期合入為零。六筆都沒有新的反對意見或合併衝突。</p>
+
+<h2 id="四提案側其餘動靜">四、提案側其餘動靜</h2>
+
+<h3 id="41-五筆-cms-提案時間戳重新整理視窗內無評論11-30">4.1 五筆 cms 提案時間戳重新整理，視窗內無評論（11-30）</h3>
+
+<p><strong>日期</strong>：2026-11-30（核查）。
+<strong>來源</strong>：<a href="https://github.com/RT-Thread/rt-thread/pull/12077">#12077</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12078">#12078</a>、<a href="https://github.com/RT-Thread/rt-thread/pull/12015">#12015</a>，另兩筆見附錄。</p>
+
+<p>五筆提案的 updated 時間在視窗內重新整理。前三筆是 #12077 與 #12078 在 09:44，#12015 在 10:19。後兩筆是 #12045 在 15:11，#12024 在 15:29。</p>
+
+<p>逐筆查評論介面，視窗內沒有新評論。最後一條分別停在 11 月 10 日、11 月 12 日與 11 月 21 日。</p>
+
+<p><strong>判斷</strong>：重新整理來自檢查狀態重跑。依據是評論為空，評審結論未變。</p>
+
+<h2 id="五org-與工具鏈全線靜默">五、org 與工具鏈：全線靜默</h2>
+
+<h3 id="51-packages-與-sdk-停在-11-27視窗內無倉庫推送12-01">5.1 packages 與 sdk 停在 11-27，視窗內無倉庫推送（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01（核查）。
+<strong>來源</strong>：<a href="https://github.com/orgs/RT-Thread/repositories">org 倉庫列表</a>、<a href="https://github.com/RT-Thread/packages/commits/master">packages 提交</a>。</p>
+
+<p>org 側按 pushed 排序，視窗內沒有倉庫有推送。</p>
+
+<p>最新三個是 rt-thread 11 月 29 日 23:16、sdk 11 月 27 日 17:58、packages 11 月 27 日 09:54。</p>
+
+<p>packages 最近四筆提交都在 11 月 27 日。前兩筆是 wayz_iotkit 釋出 v1.1.1 與紅外包恢復版本選擇。後兩筆是 ai/agent 調整上下文壓縮策略與 skill 裁剪，以及 siot 增加可配置 MQTT 客戶端。</p>
+
+<p>env 停在 11 月 6 日。env-windows 停在 11 月 16 日，smart-build 停在 11 月 14 日。</p>
+
+<h2 id="六官方與社群新聞側繼續靜默">六、官方與社群：新聞側繼續靜默</h2>
+
+<h3 id="61-官方介面仍是-11-06-批次距上次更新-25-天12-01">6.1 官方介面仍是 11-06 批次，距上次更新 25 天（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01（核查）。
+<strong>來源</strong>：<a href="https://club.rt-thread.org/api/index/getList?type=rt_org">官方新聞介面</a>。</p>
+
+<p>type=rt_org 返回 5 條。更新時間全部落在 11 月 6 日 10:18 到 15:54 之間。</p>
+
+<p>內容有工博會 AI 小車首秀、汽車軟體產業生態沙龍、東南亞高校產教融合。另有 Vinaro 技術沙龍上的 PLC 與自主架構，以及全棧能力對工業智慧化的支撐。</p>
+
+<p>距 11 月 6 日已 25 天。另兩個型別 rt_thread 與 news 返回 0 條。</p>
+
+<p><strong>判斷</strong>：官方內容側沒有新增。依據是同一批 5 條反覆出現在列表首位，更新時間未變。</p>
+
+<h3 id="62-gnews-中文視窗無新增唯一相關一篇在上一期視窗內12-01">6.2 gnews 中文視窗無新增，唯一相關一篇在上一期視窗內（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01（核查）。
+<strong>來源</strong>：<a href="https://news.google.com/rss/search?q=%22RT-Thread%22+when%3A7d&amp;hl=zh-CN&amp;gl=CN&amp;ceid=CN:zh-Hans">Google News 檢索</a>。</p>
+
+<p>中文引號查詢在三日視窗內返回 6 條。其中 5 條是 CSDN 的無關文章，只在正文側欄提到 RT-Thread。</p>
+
+<p>唯一相關的一篇在 11 月 29 日 21 時。標題是《GD32H759 與 RT-Thread 實戰：I2C 和 RTC 外設除錯避坑指南》。時間在上一期視窗內，上期已說明。</p>
+
+<p>英文側七日視窗 0 條。不加引號的查詢也返回 0 條，屬檢索寫法差異。加引號後恢復正常。</p>
+
+<p>HN 四條候選全部剔除。四條分別是 Google Authenticator 崩潰、招聘資料討論、misa77 解壓庫、Nylon Robotics SDK。均與 RT-Thread 無關。</p>
+
+<h3 id="63-論壇仍被安全挑戰攔截12-01">6.3 論壇仍被安全挑戰攔截（12-01）</h3>
+
+<p><strong>日期</strong>：2026-12-01（核查）。
+<strong>來源</strong>：<a href="https://club.rt-thread.org/ask/">官方論壇</a>。</p>
+
+<p>HTTP 狀態 468。返回 14.8 KB 的挑戰頁，標題為空。頁面只載入了安全元件的靜態資源，沒有帖子列表。</p>
+
+<p>與上一期相同。本期論壇動態缺項。</p>
+
+<h2 id="七總結與趨勢觀察">七、總結與趨勢觀察</h2>
+
+<ul>
+  <li><strong>主線空窗 33 小時</strong>：視窗內零提交、零合入。上一筆是 11-29 23:16 的 tty 時序修復。</li>
+  <li><strong>凌晨一次集中評審</strong>：12 月 1 日 03:04 到 03:05，兩筆批准。分別是 #12096 scons 宏解析與 #12098 SFUD 裝置名。另有三筆增量意見。</li>
+  <li><strong>待合佇列翻倍</strong>：從四筆增至六筆。#12084 已等 101 小時，#11842 已等 77 小時。</li>
+  <li><strong>CAN 重構的硬問題已修</strong>：錯誤路徑的 RX use-after-free 被針對性修掉。rt_can_rx_close() 改為在鎖內返回 -RT_EBUSY。評審仍未給批准。</li>
+  <li><strong>ADC 修復有一處行為變化</strong>：convert 失敗時也會關閉通道，原實現會漏關。這個方向正確，但只有靜態核對與 CI。</li>
+  <li><strong>生態與新聞兩側都靜默</strong>：org 全倉零推送。官方介面停在 11-06 已 25 天。論壇仍被安全挑戰攔住。</li>
+</ul>
+
+<h2 id="附錄信源核查表">附錄：信源核查表</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>信源</th>
+      <th>核查結果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>主倉提交</td>
+      <td>0 筆，末次 11-29 23:16</td>
+    </tr>
+    <tr>
+      <td>主倉合入</td>
+      <td>0 筆</td>
+    </tr>
+    <tr>
+      <td>主倉提案</td>
+      <td>12 筆更新，2 批准</td>
+    </tr>
+    <tr>
+      <td>主倉議題</td>
+      <td>0 筆</td>
+    </tr>
+    <tr>
+      <td>版本釋出</td>
+      <td>無新版，最新 v5.3.0</td>
+    </tr>
+    <tr>
+      <td>其他倉庫</td>
+      <td>無推送，末次 11-27</td>
+    </tr>
+    <tr>
+      <td>官方介面</td>
+      <td>5 條，仍為 11-06</td>
+    </tr>
+    <tr>
+      <td>Google News</td>
+      <td>6 條，0 條新增</td>
+    </tr>
+    <tr>
+      <td>HN</td>
+      <td>4 條，均剔除</td>
+    </tr>
+    <tr>
+      <td>社群論壇</td>
+      <td>468，未能讀取</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="完整信源清單">完整信源清單</h3>
+
+<ul>
+  <li><strong>[1]</strong> 主倉提交列表 — <a href="https://github.com/RT-Thread/rt-thread/commits/master">https://github.com/RT-Thread/rt-thread/commits/master</a>。</li>
+  <li><strong>[2]</strong> 提案 #12096 scons 全域性宏解析 — <a href="https://github.com/RT-Thread/rt-thread/pull/12096">https://github.com/RT-Thread/rt-thread/pull/12096</a>。</li>
+  <li><strong>[3]</strong> 提案 #12098 SFUD 裝置名 rt_strdup — <a href="https://github.com/RT-Thread/rt-thread/pull/12098">https://github.com/RT-Thread/rt-thread/pull/12098</a>。</li>
+  <li><strong>[4]</strong> 提案 #12097 ADC 電壓讀取校驗 — <a href="https://github.com/RT-Thread/rt-thread/pull/12097">https://github.com/RT-Thread/rt-thread/pull/12097</a>。</li>
+  <li><strong>[5]</strong> 提案 #12090 CAN 框架重構 — <a href="https://github.com/RT-Thread/rt-thread/pull/12090">https://github.com/RT-Thread/rt-thread/pull/12090</a>。</li>
+  <li><strong>[6]</strong> 提案 #11912 OSPI OctaFlash — <a href="https://github.com/RT-Thread/rt-thread/pull/11912">https://github.com/RT-Thread/rt-thread/pull/11912</a>。</li>
+  <li><strong>[7]</strong> 提案 #12084 serial_v2 DMA 對齊 — <a href="https://github.com/RT-Thread/rt-thread/pull/12084">https://github.com/RT-Thread/rt-thread/pull/12084</a>。</li>
+  <li><strong>[8]</strong> 提案 #11842 devtmpfs 越界 — <a href="https://github.com/RT-Thread/rt-thread/pull/11842">https://github.com/RT-Thread/rt-thread/pull/11842</a>。</li>
+  <li><strong>[9]</strong> 提案 #12085 Windows 長命令列 — <a href="https://github.com/RT-Thread/rt-thread/pull/12085">https://github.com/RT-Thread/rt-thread/pull/12085</a>。</li>
+  <li><strong>[10]</strong> 提案 #12089 CAN 過濾器掩碼 — <a href="https://github.com/RT-Thread/rt-thread/pull/12089">https://github.com/RT-Thread/rt-thread/pull/12089</a>。</li>
+  <li><strong>[11]</strong> 提案 #12024 DHCP 租約回收 — <a href="https://github.com/RT-Thread/rt-thread/pull/12024">https://github.com/RT-Thread/rt-thread/pull/12024</a>。</li>
+  <li><strong>[12]</strong> 提案 #12045 郵箱與訊息佇列 — <a href="https://github.com/RT-Thread/rt-thread/pull/12045">https://github.com/RT-Thread/rt-thread/pull/12045</a>。</li>
+  <li><strong>[13]</strong> 提案 #12015 lwp IPC 歸屬 — <a href="https://github.com/RT-Thread/rt-thread/pull/12015">https://github.com/RT-Thread/rt-thread/pull/12015</a>。</li>
+  <li><strong>[14]</strong> 提案 #12077 V861 C907 板級 — <a href="https://github.com/RT-Thread/rt-thread/pull/12077">https://github.com/RT-Thread/rt-thread/pull/12077</a>。</li>
+  <li><strong>[15]</strong> 提案 #12078 V861 E907 異構 — <a href="https://github.com/RT-Thread/rt-thread/pull/12078">https://github.com/RT-Thread/rt-thread/pull/12078</a>。</li>
+  <li><strong>[16]</strong> packages 提交記錄 — <a href="https://github.com/RT-Thread/packages/commits/master">https://github.com/RT-Thread/packages/commits/master</a>。</li>
+  <li><strong>[17]</strong> 官方新聞介面 — <a href="https://club.rt-thread.org/api/index/getList?type=rt_org">https://club.rt-thread.org/api/index/getList?type=rt_org</a>。</li>
+  <li><strong>[18]</strong> 官方論壇 — <a href="https://club.rt-thread.org/ask/">https://club.rt-thread.org/ask/</a>。</li>
+</ul>
+
+<p>本期共核查 18 個信源。視窗內有效動態集中在提案評審側，主線與生態側均無新增。</p>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/tw/post.html#news-list" class="btn btn-main news-list-link">返回新聞列表</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>聯絡我們</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>郵箱:</strong> contact@kubuds.cn<br>
+            <strong>地址:</strong> 上海市寶山區高逸路88號1幢1層108室<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>連結</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 上海苦芽科技有限公司</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>

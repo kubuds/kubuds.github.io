@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Shanghai Kubuds Technology Co., LTD">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/ko/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v" href="/rss/ko/risc-v.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v · 日报" href="/rss/ko/risc-v/daily.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ko/index.html">Kubuds</a></h2> -->
+      <a class="navbar-brand" href="/ko/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ko/">홈</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">서비스 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/service/simulator.html">시뮬레이터</a></li>
+              <li><a class="dropdown-item" href="/ko/service/os.html">운영체제</a></li>
+              <li><a class="dropdown-item" href="/ko/service/toolchain.html">툴체인</a></li>
+              <li><a class="dropdown-item" href="/ko/service/chip.html">임베디드 칩</a></li>
+
+              <li><a class="dropdown-item" href="/ko/service/ide.html">IDE</a></li>
+              <li><a class="dropdown-item" href="/ko/service/aisys.html">AI 시스템</a></li>
+              <li><a class="dropdown-item" href="/ko/service/consultation.html">컨설팅</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">솔루션 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">커뮤니티 <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ko/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ko/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ko/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ko/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ko/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ko/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/post.html" style="white-space: nowrap;">뉴스 및 이벤트</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/about.html" style="white-space: nowrap;">회사 소개</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ko/career.html">채용 정보</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              한국어 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/risc-v/daily/2026/1208.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/risc-v/daily/2026/1208.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/risc-v/daily/2026/1208.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/risc-v/daily/2026/1208.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/risc-v/daily/2026/1208.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RISC-V 데일리 리포트 (2026-12-08) - Kubuds</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ko/">홈</a></li>
+                                <li class="breadcrumb-item"><a href="/ko/post.html#news-list" class="news-list-link">뉴스 및 이벤트</a>
+                                </li>
+                                <li class="breadcrumb-item active">RISC-V 데일리 리포트 (2026-12-08)</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RISC-V 데일리 리포트 (2026-12-08)</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-08</span>
+                                    <span class="post-author">Kubuds</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>모니터링 기간</strong>: 2026-12-07 05:00 ~ 2026-12-08 05:00 (베이징 시간, 24시간).
+<strong>출처</strong>: Google News (프록시 경유), HN, Phoronix, CNX, LinuxGizmos, riscv.org, riscv100.top, GitHub, openRuyi, 회원 기업 공식 웹사이트.</p>
+
+<hr />
+
+<p><strong>이번 호 요약</strong>: 이번 호의 가장 실질적인 변화는 배포판 커널에 있습니다. RevyOS의 7.3 브랜치가 한 번에 20개의 커밋을 푸시했으며, 통합 Debian defconfig로 전환하여 Zhihe A210, Eswin EIC7700, UltraRISC DP1000, SpacemiT K3와 K1, XuanTie TH1520, Sophgo SG2042와 SG2044를 동일한 설정에 병합했습니다. XiangShan 측에서는 NEMU와 difftest가 동시에 AME의 INT4와 TF32 행렬 연산자를 보완했습니다. 제품 측에서는 두 개의 새로운 보드가 있습니다: M5Stack CoreP4X는 ESP32-P4로 59달러의 터치스크린 컨트롤러를 만들었고, WeAct의 ESP32-S31 보드는 44개의 GPIO를 11.25달러에 제공합니다. 생태계 측에서는 Siemens의 Innexis Developer Pro가 처음으로 RISC-V 지원을 제공했습니다.</p>
+
+<h2 id="이번-호-인덱스">이번 호 인덱스</h2>
+
+<ul>
+  <li>
+    <ol>
+      <li>오픈소스 커뮤니티와 소프트웨어 생태계.
+        <ul>
+          <li>RevyOS: 7.3 브랜치가 통합 Debian defconfig로 전환, 한 번에 8개 SoC 패밀리 커버 (12-07).</li>
+          <li>RevyOS: 세 가지 벤더 패치, Ssqosid, X100의 HTVAL과 P550의 OPP (12-07).</li>
+          <li>openRuyi: LLVM 23을 23.1.7로 업그레이드, Rust TLS와 SSH 암호화 스택 보완 (12-07).</li>
+          <li>XiangShan: NEMU와 difftest가 AME의 INT4와 TF32 행렬 연산자 보완 (12-07).</li>
+          <li>Solinux: Alpine riscv64를 WebAssembly 창에 설치, 브라우저에서 apk 가능 (12-07).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>제품과 생태계 동향.
+        <ul>
+          <li>M5Stack CoreP4X: ESP32-P4 듀얼코어에 2.64인치 터치스크린, 59달러 (12-04).</li>
+          <li>WeAct ESP32-S31: 44개 GPIO, 11.25달러 (12-07).</li>
+          <li>SiFive와 Siemens: Innexis Developer Pro가 처음으로 RISC-V 지원 (12-07).</li>
+          <li>Purism: Librem 5 v2 배터리가 4500mAh로 업그레이드, 배송 창은 2028년 지향 (12-07).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>국내 팀 심층 분석.
+        <ul>
+          <li>XuanTie: zero_stage_boot가 C920 V5에 LPE 활성화 (12-07).</li>
+          <li>Zhihe A210: 8코어 RVA23에 12 TOPS NPU, 처음으로 배포판 통합 커널 설정에 진입 (12-07).</li>
+          <li>SpacemiT: CoM260 온도 사양이 소비자용 -20~40도로 표기 (12-07).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>체화 지능과 로봇.
+        <ul>
+          <li>SpacemiT spacemit-robotics: 13개 저장소가 같은 날 푸시, 음성 버스와 휴머노이드 문서가 주 라인 (12-07).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>요약과 트렌드 관찰.</li>
+    </ol>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="1-오픈소스-커뮤니티와-소프트웨어-생태계">1. 오픈소스 커뮤니티와 소프트웨어 생태계</h2>
+
+<h3 id="revyos-73-브랜치가-통합-debian-defconfig로-전환-한-번에-8개-soc-패밀리-커버">RevyOS: 7.3 브랜치가 통합 Debian defconfig로 전환, 한 번에 8개 SoC 패밀리 커버</h3>
+
+<p>12월 7일 저녁, RevyOS의 linux 저장소가 revyos/7.3.y 브랜치에 20개의 커밋을 푸시했으며, 시간은 23:16에 집중되었습니다.</p>
+
+<p>커밋은 세 그룹으로 나뉩니다: 커널 설정, Debian 패키징, 벤더 패치. 설정 그룹은 debian_defconfig를 새로 추가하여 각 플랫폼 지원을 항목별로 활성화했습니다.</p>
+
+<p>포함된 플랫폼은 Zhihe A210, Eswin EIC7700, UltraRISC DP1000, SpacemiT K3와 K1, XuanTie TH1520, Sophgo SG2042와 SG2044입니다.此外 Picoheart errata, ARM SCMI, linuxboot 설정이 있습니다.</p>
+
+<p>EFI framebuffer가 efidrm으로 전환되고 해당 DRM 옵션이 활성화되었습니다. CI 그룹은 크로스와 네이티브 두 가지 빌드를 새로 추가했습니다.</p>
+
+<p>이전 릴리스 태그 revyos/7.2.y는 11월 19일에 멈춰 있으며, 7.3은 여전히 개발 브랜치에 있습니다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/revyos/linux/commits/revyos/7.3.y">https://github.com/revyos/linux/commits/revyos/7.3.y</a></p>
+
+<h3 id="revyos-세-가지-벤더-패치-ssqosid-x100의-htval과-p550의-opp">RevyOS: 세 가지 벤더 패치, Ssqosid, X100의 HTVAL과 P550의 OPP</h3>
+
+<p>같은 배치의 커밋에는 RUYI 접두사가 붙은 세 가지 커널 패치도 있으며, 변경은 모두 RISC-V 측에 있습니다.</p>
+
+<p>첫째, riscv의 cpufeature가 srmcfg에 접근할 수 없을 때 Ssqosid를 비활성화합니다. 둘째, RISC-V KVM이 SpacemiT X100이 보고한 HTVAL을 더 이상 신뢰하지 않습니다.</p>
+
+<p>HTVAL 항목은 가상화 정확성 수정으로, 게스트의 stage-2 페이지 폴트 주소 해석에 영향을 미칩니다. 셋째, Eswin의 DTS가 HiFive Premier P550에 1.6 GHz CPU OPP를 보완했습니다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/revyos/linux/commits/revyos/7.3.y">https://github.com/revyos/linux/commits/revyos/7.3.y</a></p>
+
+<h3 id="openruyi-llvm-23을-2317로-업그레이드-rust-tls-및-ssh-암호화-스택-보강">openRuyi: LLVM 23을 23.1.7로 업그레이드, Rust TLS 및 SSH 암호화 스택 보강</h3>
+
+<p>12월 7일, openRuyi의 SPECS 디렉터리에서 llvm23을 23.1.7로 업데이트했다.</p>
+
+<p>같은 모니터링 기간에 여러 Rust 패키지가 새로 추가됐다: rustls 0.24.0-dev.1, rustls-webpki 0.104.0-alpha.7, rustls-pemfile 2, rustls-pki-types 1.15.1.</p>
+
+<p>SSH 쪽에는 ssh-key 0.7.0-rc.11, ssh-cipher 0.3, ssh-encoding 0.3을 보강했다. 타원 곡선 쪽에는 p256, p384, p521의 0.14 시리즈와 rsa 0.10.0-rc.18을 보강했다.</p>
+
+<p>이 패키지들을 합치면 Rust의 TLS, SSH 및 현대 암호화 의존성 체인 한 세트가 된다. 조직 측에서는 별도로 12개의 저장소가 20:49에서 20:52 사이에 푸시됐으며, 이는 미러 동기화에 해당한다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/openRuyi-Project/openRuyi/commits/main">https://github.com/openRuyi-Project/openRuyi/commits/main</a></p>
+
+<h3 id="xiangshan-nemu와-difftest-ame의-int4-및-tf32-행렬-피연산자-보강">XiangShan: NEMU와 difftest, AME의 INT4 및 TF32 행렬 피연산자 보강</h3>
+
+<p>12월 7일, NEMU에 패킹된 INT4 및 TF32 행렬 피연산자 모델링이 추가됐다(#1329).</p>
+
+<p>difftest는 같은 날 뒤따라 feat(mma)로 패킹된 INT4, 보호된 FP16 및 TF32 리덕션을 검증했다. 12월 8일 새벽에는 대형 행렬 레지스터를 위해 쓰기 복귀 주소 폭을 조정했다.</p>
+
+<p>XiangShan 본체는 kunminghu-v3 브랜치에 9개의 커밋을 푸시했으며, 주로 메모리 접근 경로에 집중됐다. dcache가 다중 사이클 refill 시 probe 윈도를 닫는 것, MDP가 NO_SPEC_LOAD에 더 오래된 store를 찾는 것, MMU가 L3 페이지 캐시 교체를 수정하는 것 등이 포함된다.</p>
+
+<p>또한 LoadUnit이 prefetch.w의 쓰기 의도를 유지하고, StoreQueue가 VSQ 리타이어 요청 수를 정렬하며, clang으로 xspdb를 빌드하는 CI 변경도 있다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/OpenXiangShan/NEMU/commits/master">https://github.com/OpenXiangShan/NEMU/commits/master</a>, <a href="https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3">https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3</a></p>
+
+<h3 id="solinux-alpine-riscv64를-webassembly-윈도에-탑재-브라우저에서-apk-가능">Solinux: Alpine riscv64를 WebAssembly 윈도에 탑재, 브라우저에서 apk 가능</h3>
+
+<p>12월 7일, Hacker News에 데모 프로젝트 Solinux가 등장했다.</p>
+
+<p>TinyEMU를 WebAssembly로 컴파일하여 SolidRT 윈도에서 Alpine Linux의 riscv64 버전을 부팅하며, 터미널은 GPU 렌더링을 사용한다. 게스트에는 네트워크가 있어 apk add가 사용 가능하다.</p>
+
+<p>프로젝트는 MIT로 공개됐으며, Linux x64 및 arm64, macOS arm64, Windows x64, Android arm64용 사전 빌드 패키지를 제공한다.</p>
+
+<p>부팅 부트로더와 커널은 Bellard의 2018년 TinyEMU 이미지에서 가져왔으며, 커널은 Linux 4.15이다. 용도는 SolidRT의 테스트 통과를 위한 것으로, 데모이지 프로덕션 도구는 아니다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/antoinevanwel/solinux">https://github.com/antoinevanwel/solinux</a></p>
+
+<h2 id="2-제품-및-생태계-동향">2. 제품 및 생태계 동향</h2>
+
+<h3 id="m5stack-corep4x-esp32-p4-듀얼-코어에-264인치-터치스크린-59달러">M5Stack CoreP4X: ESP32-P4 듀얼 코어에 2.64인치 터치스크린, 59달러</h3>
+
+<p>12월 4일, M5Stack이 CoreP4X 개발 키트를 발표했으며, 12월 7일 LinuxGizmos와 Hackster가 보도했다.</p>
+
+<p>핵심 모듈 Stamp-P4X는 Espressif ESP32-P4NRW32X를 사용한다: 듀얼 코어 32비트 RISC-V 메인 프로세서 400 MHz, 별도로 40 MHz 저전력 코어가 있다. 16MB flash와 32MB PSRAM이 탑재된다.</p>
+
+<p>전면은 2.64인치 480×480 LCD로, 2레인 MIPI DSI를 사용하며 정전식 터치는 5점을 지원한다. 오디오는 ES8311 인코더, ES7210 ADC 및 2개의 MEMS 마이크를 사용하며 에코 제거를 지원한다.</p>
+
+<p>네트워크는 10/100M 이더넷이며, PHY 모델은 IP101GRI이고 WiFi는 Stamp-AddOn C6 모듈을 별도 구매해야 한다. 가격은 59달러, 크기는 54×54×23.5mm, 무게는 51.7g이다.</p>
+
+<p><strong>출처</strong>: <a href="https://linuxgizmos.com/esp32-p4-debuts-in-m5stack-corep4x-with-ethernet-and-audio-interfaces">https://linuxgizmos.com/esp32-p4-debuts-in-m5stack-corep4x-with-ethernet-and-audio-interfaces</a></p>
+
+<h3 id="weact-esp32-s31-44개의-gpio-1125달러">WeAct ESP32-S31: 44개의 GPIO, 11.25달러</h3>
+
+<p>12월 7일, CNX Software가 WeAct의 ESP32-S31 Core Board를 보도했다.</p>
+
+<p>보드 크기는 55.7×40mm이며, ESP32-S31-WROOM-3 모듈을 기반으로 한다. 16MB PSRAM과 16MB flash가 탑재되며, WiFi 6, 블루투스 5.4 LE 및 802.15.4(Zigbee/Thread)를 지원한다.</p>
+
+<p>44개의 GPIO가 3개의 2.54mm 핀 헤더에서 인출되며, 별도의 테스트 포인트가 하나 더 있다. 인터페이스에는 USB-C 2개(FS 및 HS), microSD 슬롯과 RGB LED가 포함된다.</p>
+
+<p>판매 가격은 배송비 포함 11.25달러이다. 회로도, 23페이지 데이터시트와 STEP 파일은 GitHub에 공개되어 있다.</p>
+
+<p><strong>출처</strong>: <a href="https://www.cnx-software.com/2026/12/07/weact-esp32-s31-core-board-a-compact-wifi-6-ble-5-4-and-zigbee-thread-board-with-44-gpio-pins/">https://www.cnx-software.com/2026/12/07/weact-esp32-s31-core-board-a-compact-wifi-6-ble-5-4-and-zigbee-thread-board-with-44-gpio-pins/</a></p>
+
+<h3 id="sifive와-지멘스-innexis-developer-pro-최초로-risc-v-지원">SiFive와 지멘스: Innexis Developer Pro, 최초로 RISC-V 지원</h3>
+
+<p>12월 7일, Design And Reuse는 SiFive의 블로그 글을 전재하며 RISC-V를 메인 CPU로 사용하는 시스템 모델링에 대해 다루었다.</p>
+
+<p>글에서는 세 가지 근거를 제시했다: 소프트웨어 생태계의 확장, 단일 스레드 성능의 상승, 일관성 있게 인터커넥트할 수 있는 코어 수의 증가.</p>
+
+<p>지멘스의 Innexis Developer Pro는 이번 버전에서 최초로 RISC-V를 지원하며, 모델링 대상은 SiFive HiFive Unleashed A001이다. 이 보드는 FU540-C000 기반으로 E51 1개와 최대 U54 4개를 포함하며, 모델은 PLIC, L2-LIM, DDR 컨트롤러와 DMA를 포괄한다.</p>
+
+<p>도구는 가상, 하이브리드, 풀 RTL의 세 가지 모드를 지원한다. SiFive는 자사 IP를 포함한 SoC의 누적 출하량이 100억 개를 넘었다고 밝혔으나, 대부분의 RISC-V 코어는 보조 프로세서에 불과하다.</p>
+
+<p><strong>출처</strong>: <a href="https://www.sifive.cn/blog/enabling-risc-v-as-the-primary-cpu-in-highly-complex-soc-architectures">https://www.sifive.cn/blog/enabling-risc-v-as-the-primary-cpu-in-highly-complex-soc-architectures</a></p>
+
+<h3 id="purism-librem-5-v2-배터리-4500mah로-상향-납품-시점-2028년-지목">Purism: Librem 5 v2 배터리 4500mAh로 상향, 납품 시점 2028년 지목</h3>
+
+<p>12월 7일, 여러 매체가 Purism의 K3 칩 교체 결정을 계속 보도하며 크라우드펀딩 페이지의 사양을 공개했다.</p>
+
+<p>새로 추가된 세부 사항은 세 가지다: 배터리 용량이 3500mAh에서 4500mAh로 상향, 배터리 전원 사용 시 X100 코어 8개 중 4개만 사용하고 도킹 후에는 전부 활성화, 크라우드펀딩은 2027년 2월 15일까지이며 납품 목표는 2028년 4월에서 5월.</p>
+
+<p>가격은 1599달러로 유지된다. 본체에는 셀룰러, WiFi와 블루투스, 카메라와 마이크를 각각 제어하는 세 개의 물리적 전원 차단 스위치가 유지되며, 모뎀과 무선 모듈은 교체 가능하다.</p>
+
+<p>위 사양은 Purism 크라우드펀딩 페이지와 후속 보도에서 인용한 것으로, 최종 사양은 여전히 조정될 수 있다. 칩 교체 자체는 12월 3일에 이미 발표되었으며, 이번 호는 후속 공개에 해당한다.</p>
+
+<p><strong>출처</strong>: <a href="https://puri.sm/posts/purism-to-bring-risc-v-k3-to-the-librem-5-v2-at-no-additional-cost">https://puri.sm/posts/purism-to-bring-risc-v-k3-to-the-librem-5-v2-at-no-additional-cost</a></p>
+
+<h2 id="3-국내-팀-심층-분석">3. 국내 팀 심층 분석</h2>
+
+<h3 id="xuantie-zero_stage_boot-c920-v5의-lpe-활성화">XuanTie: zero_stage_boot, C920 V5의 LPE 활성화</h3>
+
+<p>12월 7일, XuanTie의 zero_stage_boot 저장소에 「C920V5: Enable LPE」 커밋이 추가되었다.</p>
+
+<p>변경은 단 한 줄로, setup_features()에서 C920 V5의 MHINT 마스크를 0x31ea12c에서 0x31ea32c로 변경한 것이다.</p>
+
+<p>이 저장소는 OpenSBI 이전의 프로세서 초기화 코드로, DDR 초기화 이후의 CSR 설정을 담당한다. 각 hart의 CPUID 버전별로 개별 초기화하므로 C908 4개에 C910 2개를 더한 것과 같은 혼합 구성을 지원한다.</p>
+
+<p>조직 내 opensbi 저장소에도 당일 푸시 기록이 있었으나 master 브랜치의 최신 커밋은 6월 30일에 멈춰 있어 브랜치 유지보수에 해당한다. zero_stage_boot의 릴리스 태그는 여전히 8월의 XuanTie_V1.5.0-alpha이다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/XUANTIE-RV/zero_stage_boot/commits/master">https://github.com/XUANTIE-RV/zero_stage_boot/commits/master</a></p>
+
+<h3 id="zhihe-a210-8코어-rva23에-12-tops-npu-최초로-배포판-통합-커널-구성에-진입">Zhihe A210: 8코어 RVA23에 12 TOPS NPU, 최초로 배포판 통합 커널 구성에 진입</h3>
+
+<p>Zhihe A210은 6월에 사양을 공개했으며, 이번 호에서는 RevyOS의 defconfig 덕분에 다시 주목받았다.</p>
+
+<p>프로세서는 8코어 RV64GCV로, C920 4개는 최대 2.3 GHz에 1MB L2 공유, C908 4개는 최대 1.9 GHz에 512KB L2 공유이다. RVA23 Profile을 준수하며 벡터 확장을 갖춘다.</p>
+
+<p>NPU는 12 TOPS(INT8)로 표기되며 INT4, INT16, FP8, FP16과 BF16을 지원한다. 공식 측정에 따르면 단일 칩으로 DeepSeek-7B를 약 8 token/s로 실행하며, 4칩 캐스케이드 시 약 25 token/s이다.</p>
+
+<p>레퍼런스 디자인 A210 SODIMM V2는 260핀 SO-DIMM 모듈로, 용량은 4GB에서 16GB LPDDR4x이며 캐리어 보드에는 듀얼 기가비트 이더넷 포트, HDMI 2.0과 M.2 SATA가 있다.</p>
+
+<p>같은 배치로 RevyOS 구성에 진입한 것으로는 ESWin EIC7700(SiFive P550 4개, NPU 약 13.3 TOPS)과 Chaorui DP1000(UR-CP100 8개, 30W TDP)이 있다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/revyos/linux/commits/revyos/7.3.y">https://github.com/revyos/linux/commits/revyos/7.3.y</a>, <a href="https://lunar.computer/zhihe-a210-octa-core-risc-v-soc-arrives-rva23-20260617">https://lunar.computer/zhihe-a210-octa-core-risc-v-soc-arrives-rva23-20260617</a></p>
+
+<h3 id="spacemit-com260-온도-사양을-소비자용--2040도로-표기">SpacemiT: CoM260 온도 사양을 소비자용 -20~40도로 표기</h3>
+
+<p>12월 7일, SpacemiT의 docs-product 저장소가 CoM260 데이터시트를 V1.4로 업데이트했다.</p>
+
+<p>동시에 동작 온도를 소비자용 -20~40섭씨로 표기하고, 5V 전원 개조 설명을 추가했다. 같은 문서 묶음에는 Cluster Server RV2768의 중영문 사용자 매뉴얼도 추가되었다.</p>
+
+<p>완제품을 만드는 팀에게는 온도 범위가 매뉴얼에 적혀 있는지가 버전 번호보다 확인할 가치가 있다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-com/docs-product/commits/main">https://github.com/spacemit-com/docs-product/commits/main</a></p>
+
+<h2 id="4-임베디드-ai와-로보틱스">4. 임베디드 AI와 로보틱스</h2>
+
+<h3 id="spacemit-spacemit-robotics-13개-저장소-당일-푸시-음성-버스와-휴머노이드-문서가-주축">SpacemiT spacemit-robotics: 13개 저장소 당일 푸시, 음성 버스와 휴머노이드 문서가 주축</h3>
+
+<p>12월 7일, SpacemiT의 spacemit-robotics 조직에서 모니터링 기간 내 13개 저장소가 푸시되었으며, 시간은 08:41부터 11:39에 집중되었다.</p>
+
+<p>실제 커밋이 있는 곳은 네 군데다. omni-agent는 로컬 음성 버스, 외부 브레인 연동, 수집 수정을 추가했고, dice_arena는 K3상의 배포 및 서비스 스크립트를 업데이트하고 잔여 항목을 정리했다.</p>
+
+<p>manipulation은 nero 로봇 팔의 CAN 위치 제어 핸드오버를 확인했고, ros2_humanoid는 G1에 MID360 멀티캐스트 설정을 추가하고 SLAM 가이드를 업데이트했다.</p>
+
+<p>나머지 저장소인 control_whole_body, humanoid_common, ros2_simulation, simulation_mujoco는 브랜치 푸시만 있었다. 함께 문서도 동기화되었다. docs-ros는 humanoid 가이드를 모듈별로 한 페이지 한 절씩 나누고 Dice Arena 운영 가이드를 업데이트했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-robotics/omni-agent/commits/main">https://github.com/spacemit-robotics/omni-agent/commits/main</a>, <a href="https://github.com/spacemit-com/docs-ros/commits/main">https://github.com/spacemit-com/docs-ros/commits/main</a></p>
+
+<h2 id="5-요약과-트렌드-관찰">5. 요약과 트렌드 관찰</h2>
+
+<p>배포판 계층의 국산 SoC 지원이 이번 모니터링 기간에 처음으로 체계화되었다. RevyOS는 하나의 Debian defconfig로 8개 플랫폼을 같은 설정에 통합했으며, Zhihe, ESWIN, UltraRISC 세 곳이 모두 처음 진입했다. 다운스트림에서 이미지를 만드는 팀에게는 개별 패치보다 이것이 더 유용하다.</p>
+
+<p>샹산의 행렬 확장이 전진하고 있다. NEMU와 difftest가 동시에 INT4와 TF32를 보완한 것은 AME의 검증 범위가 확대되고 있음을 보여주며, 단순히 명령어를 추가하는 것만이 아니다.</p>
+
+<p>제품 측면은 두 개의 저가 보드다. CoreP4X는 ESP32-P4를 59달러의 디스플레이 탑재 컨트롤러로 만들었고, WeAct는 ESP32-S31의 44개 GPIO를 11.25달러로 구현했다. 둘 다 범용 컴퓨팅이 아니라 HMI와 프로토타입 검증을 겨냥한다.</p>
+
+<p>생태계 측면에서 기록할 만한 것은 지멘스 Innexis가 처음으로 RISC-V를 지원한 것이다. SiFive의 설명에 따르면 RISC-V는 코프로세서에서 메인 CPU로 변하고 있으며, 현재는 툴체인 수준의 증거만 있다.</p>
+
+<p>조용한 측면: riscv100.top은 변화 없음, 391개 회원 공식 웹사이트에 실질적 업데이트 없음, openRuyi는 새 릴리스 없음.</p>
+
+<h2 id="부록">부록</h2>
+
+<h3 id="전체-출처-목록">전체 출처 목록</h3>
+
+<ul>
+  <li><strong>[1]</strong> RevyOS 커널 7.3 브랜치 커밋 — <a href="https://github.com/revyos/linux/commits/revyos/7.3.y">https://github.com/revyos/linux/commits/revyos/7.3.y</a></li>
+  <li><strong>[2]</strong> openRuyi 메인 브랜치 커밋 — <a href="https://github.com/openRuyi-Project/openRuyi/commits/main">https://github.com/openRuyi-Project/openRuyi/commits/main</a></li>
+  <li><strong>[3]</strong> XiangShan NEMU 커밋 — <a href="https://github.com/OpenXiangShan/NEMU/commits/master">https://github.com/OpenXiangShan/NEMU/commits/master</a></li>
+  <li><strong>[4]</strong> XiangShan 본체 저장소 커밋 — <a href="https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3">https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3</a></li>
+  <li><strong>[5]</strong> SoLinux 프로젝트 — <a href="https://github.com/antoinevanwel/solinux">https://github.com/antoinevanwel/solinux</a></li>
+  <li><strong>[6]</strong> Hacker News 항목 — <a href="https://news.ycombinator.com/item?id=50796458">https://news.ycombinator.com/item?id=50796458</a></li>
+  <li><strong>[7]</strong> M5Stack CoreP4X 보도 — <a href="https://linuxgizmos.com/esp32-p4-debuts-in-m5stack-corep4x-with-ethernet-and-audio-interfaces">https://linuxgizmos.com/esp32-p4-debuts-in-m5stack-corep4x-with-ethernet-and-audio-interfaces</a></li>
+  <li><strong>[8]</strong> WeAct ESP32-S31 보도 — <a href="https://www.cnx-software.com/2026/12/07/weact-esp32-s31-core-board-a-compact-wifi-6-ble-5-4-and-zigbee-thread-board-with-44-gpio-pins/">https://www.cnx-software.com/2026/12/07/weact-esp32-s31-core-board-a-compact-wifi-6-ble-5-4-and-zigbee-thread-board-with-44-gpio-pins/</a></li>
+  <li><strong>[9]</strong> SiFive 블로그 (Design And Reuse 전재) — <a href="https://www.sifive.cn/blog/enabling-risc-v-as-the-primary-cpu-in-highly-complex-soc-architectures">https://www.sifive.cn/blog/enabling-risc-v-as-the-primary-cpu-in-highly-complex-soc-architectures</a></li>
+  <li><strong>[10]</strong> Purism 공지 — <a href="https://puri.sm/posts/purism-to-bring-risc-v-k3-to-the-librem-5-v2-at-no-additional-cost">https://puri.sm/posts/purism-to-bring-risc-v-k3-to-the-librem-5-v2-at-no-additional-cost</a></li>
+  <li><strong>[11]</strong> XuanTie zero_stage_boot 커밋 — <a href="https://github.com/XUANTIE-RV/zero_stage_boot/commits/master">https://github.com/XUANTIE-RV/zero_stage_boot/commits/master</a></li>
+  <li><strong>[12]</strong> Zhihe A210 사양 — <a href="https://lunar.computer/zhihe-a210-octa-core-risc-v-soc-arrives-rva23-20260617">https://lunar.computer/zhihe-a210-octa-core-risc-v-soc-arrives-rva23-20260617</a></li>
+  <li><strong>[13]</strong> SpacemiT spacemit-com 문서 커밋 — <a href="https://github.com/spacemit-com/docs-product/commits/main">https://github.com/spacemit-com/docs-product/commits/main</a></li>
+  <li><strong>[14]</strong> SpacemiT spacemit-robotics 커밋 — <a href="https://github.com/spacemit-robotics/omni-agent/commits/main">https://github.com/spacemit-robotics/omni-agent/commits/main</a></li>
+  <li><strong>[15]</strong> SpacemiT ROS 문서 커밋 — <a href="https://github.com/spacemit-com/docs-ros/commits/main">https://github.com/spacemit-com/docs-ros/commits/main</a></li>
+  <li><strong>[16]</strong> riscv100.top 순위 — <a href="https://riscv100.top/">https://riscv100.top/</a></li>
+</ul>
+
+<pre><code class="language-{=latex}">\ifdim\paperheight&gt;1000mm\relax\else\newpage\fi
+</code></pre>
+
+<h3 id="출처-검증표">출처 검증표</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>출처</th>
+      <th>결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Google News</td>
+      <td>10건, Purism 다수</td>
+    </tr>
+    <tr>
+      <td>Hacker News</td>
+      <td>1건, Solinux</td>
+    </tr>
+    <tr>
+      <td>Phoronix / CNX</td>
+      <td>CNX 보드 2종</td>
+    </tr>
+    <tr>
+      <td>GitHub 조직</td>
+      <td>6개 푸시, 2개는 브랜치만</td>
+    </tr>
+    <tr>
+      <td>riscv100.top</td>
+      <td>변화 없음</td>
+    </tr>
+    <tr>
+      <td>회원 공식 사이트</td>
+      <td>391개, 실질적 업데이트 없음</td>
+    </tr>
+    <tr>
+      <td>openRuyi</td>
+      <td>신규 릴리스 없음</td>
+    </tr>
+  </tbody>
+</table>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ko/post.html#news-list" class="btn btn-main news-list-link">뒤로</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>문의하기</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>이메일:</strong> contact@kubuds.cn<br>
+            <strong>주소:</strong> 중국 상하이시 바오산구 가오이로 88호 1동 1층 108실<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>링크</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 Kubuds</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>

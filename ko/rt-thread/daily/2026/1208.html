@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Shanghai Kubuds Technology Co., LTD">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/ko/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread" href="/rss/ko/rt-thread.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread · 日报" href="/rss/ko/rt-thread/daily.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ko/index.html">Kubuds</a></h2> -->
+      <a class="navbar-brand" href="/ko/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ko/">홈</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">서비스 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/service/simulator.html">시뮬레이터</a></li>
+              <li><a class="dropdown-item" href="/ko/service/os.html">운영체제</a></li>
+              <li><a class="dropdown-item" href="/ko/service/toolchain.html">툴체인</a></li>
+              <li><a class="dropdown-item" href="/ko/service/chip.html">임베디드 칩</a></li>
+
+              <li><a class="dropdown-item" href="/ko/service/ide.html">IDE</a></li>
+              <li><a class="dropdown-item" href="/ko/service/aisys.html">AI 시스템</a></li>
+              <li><a class="dropdown-item" href="/ko/service/consultation.html">컨설팅</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">솔루션 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">커뮤니티 <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ko/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ko/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ko/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ko/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ko/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ko/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/post.html" style="white-space: nowrap;">뉴스 및 이벤트</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/about.html" style="white-space: nowrap;">회사 소개</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ko/career.html">채용 정보</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              한국어 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/rt-thread/daily/2026/1208.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/rt-thread/daily/2026/1208.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/rt-thread/daily/2026/1208.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/rt-thread/daily/2026/1208.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/rt-thread/daily/2026/1208.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RT-Thread 데일리 리포트 (2026-12-08) - Kubuds</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ko/">홈</a></li>
+                                <li class="breadcrumb-item"><a href="/ko/post.html#news-list" class="news-list-link">뉴스 및 이벤트</a>
+                                </li>
+                                <li class="breadcrumb-item active">RT-Thread 데일리 리포트 (2026-12-08)</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RT-Thread 데일리 리포트 (2026-12-08)</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-08</span>
+                                    <span class="post-author">Kubuds</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>모니터링 기간</strong>: 2026-12-07 08:00 ~ 2026-12-08 08:00 (베이징 시간, 24시간).</p>
+
+<p><strong>출처</strong>: 공식 뉴스 인터페이스, 메인 저장소 커밋 및 이슈 제안, org 전체 저장소 푸시, topic:rt-thread, Google News(프록시 경유), HN, 커뮤니티 포럼.</p>
+
+<hr />
+
+<h2 id="이번-호-인덱스">이번 호 인덱스</h2>
+
+<ul>
+  <li>
+    <ol>
+      <li>커널 및 버전 동향
+        <ul>
+          <li>메인 저장소 102시간 공백 후 복귀, 결함 수정 2건 병합 (12-07)</li>
+          <li>버전은 여전히 v5.3.0, 신규 태그 없음 (12-07)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>보안 및 결함
+        <ul>
+          <li>이슈 12124: 메시지 큐 언로드 시 열린 큐 해제, 비특권 프로세스가 커널 임의 읽기/쓰기 가능 (12-07)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>제안 및 리뷰
+        <ul>
+          <li>메인테이너 야간 집중 리뷰로 제안 11건 검토, 2건 수정 요구 (12-07)</li>
+          <li>Allwinner V861 제안 6건: 예외 복구와 첫 패킷 손실 항목별 지적 (12-07)</li>
+          <li>STM32 NUCLEO 3개 보드 제안에서 링크 섹션과 시리얼 설정 문제 동시 발생 (12-07)</li>
+          <li>CAN 프레임워크 재구성: FT2004 정지 명령 누락, SWM341 시작 빈 구현 (12-07)</li>
+          <li>OSPI OctaFlash 제안 수정 요구, SFDP 소거 시 주소 누락 발생 (12-07)</li>
+          <li>I2C 버스 복구 제안 인터페이스 축소, 작성자 실보드 검증 보완 (12-07)</li>
+          <li>CI 포맷 페이지네이션 수정 당일 승인 (12-07)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>생태계 및 산업 응용
+        <ul>
+          <li>DriveNexus 전자 제어 참조 플랫폼 연속 3건 자재 정정 (12-08)</li>
+          <li>GD32 다운스트림 저장소 PWM 재구성 및 GD32303E-EVAL 지원 병합 (12-07)</li>
+          <li>AWTK 범용 GUI 수정 2건, RT-Thread 전용 아님 (12-07)</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>요약 및 동향 관찰</li>
+    </ol>
+  </li>
+  <li>부록: 출처 검증 표</li>
+</ul>
+
+<hr />
+
+<h2 id="1-커널-및-버전-동향">1. 커널 및 버전 동향</h2>
+
+<h3 id="11-메인-저장소-102시간-공백-후-복귀-결함-수정-2건-병합-12-07">1.1 메인 저장소 102시간 공백 후 복귀, 결함 수정 2건 병합 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 22:16.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/commits/master">커밋 목록</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12096">제안 12096</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12097">제안 12097</a>.</p>
+
+<p>12월 7일 22시 16분, master에 연속으로 수정 2건이 병합되었으며 커밋 해시는 41d1468a와 dbdb9b7e이다.</p>
+
+<p>이는 12월 3일 16시 12분 이후 첫 번째 커밋 배치로, 공백 기간은 102시간 3분이다.</p>
+
+<p>두 건 모두 스쿼시 커밋으로 반영되었으며 병합자는 Rbb666이다.</p>
+
+<p>첫 번째는 SCons의 전역 매크로 파싱을 수정한다. 기존 도움말 예시에는 <code class="highlighter-rouge">--global-config</code>로 되어 있어 SCons가 종료 코드 2로 거부한다.</p>
+
+<p><code class="highlighter-rouge">--global-macros</code>를 등록하면 쉼표 뒤의 공백이 키 이름에 포함된다.</p>
+
+<p>ulog 콘솔 백엔드는 공백 없는 키 이름을 조회하므로, 빌드에서 <code class="highlighter-rouge">console_be.o</code>가 조용히 누락되지만 SCons는 여전히 0을 반환한다.</p>
+
+<p>변경 사항은 <code class="highlighter-rouge">tools/building.py</code>에서 매크로 이름 등록 시 공백을 개별 제거하고, 두 곳의 도움말 예시를 <code class="highlighter-rouge">--global-macros=</code>로 수정한다. 총 2개 파일, 3줄 추가, 3줄 삭제.</p>
+
+<p>두 번째는 ADC 전압 읽기의 인자 검증과 오류 처리를 수정한다. 변환 성공 여부와 관계없이 먼저 채널을 닫고, 훅 함수는 널 검사를 수행한다.</p>
+
+<p><code class="highlighter-rouge">resolution</code>이 0이면 즉시 거부하여 0으로 나누기를 방지한다. ADC 값이 클 때 32비트 곱셈 오버플로 가능성이 있어 64비트 임시 변수로 변경한다.</p>
+
+<p>변경은 <code class="highlighter-rouge">components/drivers/adc/adc.c</code>에 집중되어 있으며, 25줄 추가, 9줄 삭제.</p>
+
+<p>두 건의 작성자 제출 시각은 각각 11월 29일과 11월 30일이며, 리뷰부터 병합까지 약 8일이 소요되었다.</p>
+
+<h3 id="12-버전은-여전히-v530-신규-태그-없음-12-07">1.2 버전은 여전히 v5.3.0, 신규 태그 없음 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 (최근 버전 기록).
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/releases">Releases</a>, <a href="https://github.com/RT-Thread/rt-thread/tags">Tags</a>.</p>
+
+<p>모니터링 기간 내 신규 릴리스 없음, 신규 태그도 없음.</p>
+
+<p>최신 메인라인 버전은 여전히 v5.3.0이며 9월 10일에 릴리스되었다.</p>
+
+<p>유지보수 브랜치의 v5.2.2는 2025년 10월 31일에 릴리스되어 본 모니터링 기간보다 이전이다.</p>
+
+<h2 id="2-보안-및-결함">2. 보안 및 결함</h2>
+
+<h3 id="21-이슈-12124-메시지-큐-언로드-시-열린-큐-해제-비특권-프로세스가-커널-임의-읽기쓰기-가능-12-07">2.1 이슈 12124: 메시지 큐 언로드 시 열린 큐 해제, 비특권 프로세스가 커널 임의 읽기/쓰기 가능 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 22:11.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12124">이슈 12124</a>.</p>
+
+<p>보고자 XueDugu는 12월 2일 이슈 12110과 동일 인물이며, 두 보고서 모두 RT-Smart를 지목한다.</p>
+
+<p><code class="highlighter-rouge">dfs_mqueue_unlink()</code>는 <code class="highlighter-rouge">rt_messagequeue</code> 객체를 즉시 삭제하고 <code class="highlighter-rouge">mqueue_file</code>을 해제한다.</p>
+
+<p>POSIX 시맨틱은 이름 제거만 요구하며, 큐는 마지막 참조가 닫힌 후에 파괴되어야 한다. 코드에는 참조 카운트가 없고 열린 디스크립터 수를 검사하지도 않는다.</p>
+
+<p>열린 fd는 여전히 <code class="highlighter-rouge">vnode-&gt;data</code>와 <code class="highlighter-rouge">mqueue_file-&gt;data</code>를 보유한다. 다음 <code class="highlighter-rouge">mq_send()</code>, <code class="highlighter-rouge">mq_receive()</code> 또는 <code class="highlighter-rouge">mq_getattr()</code> 호출 시 댕글링 포인터를 역참조하게 된다.</p>
+
+<p>보고서는 실행 가능한 경로를 제시한다. <code class="highlighter-rouge">sys_mq_timedreceive()</code>는 먼저 <code class="highlighter-rouge">kmem_get()</code>으로 에코 버퍼를 할당하는데, 방금 해제된 객체가 첫 번째 적합 할당자에 의해 재사용된다.</p>
+
+<p>버퍼 내용은 사용자로부터 오며, 이는 사용자가 <code class="highlighter-rouge">rt_messagequeue</code>의 모든 필드를 제어할 수 있음을 의미한다.</p>
+
+<p>이어서 <code class="highlighter-rouge">_rt_mq_recv()</code>가 <code class="highlighter-rouge">msg_queue_head</code>와 <code class="highlighter-rouge">msg_queue_free</code>를 사용하여 임의의 커널 읽기/쓰기를 수행한다.</p>
+
+<p>PoC는 쓰기를 <code class="highlighter-rouge">rt_malloc_hook</code>에 덮어씌워, 다음 할당 시 공격자가 지정한 주소로 점프하게 만든다.</p>
+
+<p>전체 과정은 동일한 비특권 프로세스의 인접한 두 시스템 호출로 이루어지며, 경쟁 조건은 관여하지 않는다.</p>
+
+<p>영향 범위는 v5.0.2부터 v5.3.0 및 master를 포함한다. PoC는 qemu-vexpress-a9와 qemu-virt64-aarch64에서 재현되었다.</p>
+
+<p>관련 코드는 2023년 7월 제안 7768에서 도입되었으며, <code class="highlighter-rouge">dfs_mqueue.c</code>는 2024년 3월 이후 변경되지 않았다.</p>
+
+<p>모니터링 기간 종료 시점까지 이슈 아래에는 봇의 인수 알림만 있을 뿐, 메인테이너의 답변은 없었다.</p>
+
+<h2 id="3-제안과-리뷰">3. 제안과 리뷰</h2>
+
+<h3 id="31-메인테이너-야간-집중-리뷰-제안-11건-중-2건-수정-요구12-07">3.1 메인테이너 야간 집중 리뷰, 제안 11건 중 2건 수정 요구(12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 22:03 ~ 22:08.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12077">제안 12077</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12105">제안 12105</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12090">제안 12090</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/11912">제안 11912</a>.</p>
+
+<p>22시 03분부터 22시 08분까지 Rbb666이 제안 11건에 대해 인라인 리뷰를 제출했다.</p>
+
+<p>Allwinner V861 6건, STM32 NUCLEO 3건, CAN 프레임워크 리팩터링 12090과 OSPI OctaFlash 11912가 포함되었다.</p>
+
+<p>이 중 12077과 11912는 수정 요구로 표시되었고, 나머지는 라인별 코멘트였다.</p>
+
+<p>같은 날 밤, 12120은 wdfk-prog의 인터페이스 축소 제안을 받았고, 12123은 Rbb666의 승인을 받았다.</p>
+
+<p>이는 이번 주 두 번째 집중 리뷰이다. 12월 5일에는 CAN 프레임워크 32개 BSP 어댑터의 재검토를 완료한 바 있다.</p>
+
+<h3 id="32-allwinner-v861-제안-6건-예외-복구와-첫-패킷-손실이-항목별로-지적됨12-07">3.2 Allwinner V861 제안 6건: 예외 복구와 첫 패킷 손실이 항목별로 지적됨(12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 22:03 ~ 22:05.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12077">제안 12077</a>, 12078 ~ 12081, 12093, 전체 링크는 부록 참조.</p>
+
+<p>6건의 제안은 아직 리뷰 중이며, 최신 커밋은 12월 1일부터 3일에 멈춰 있고 리뷰 후 수정 커밋은 아직 없다.</p>
+
+<p><code class="highlighter-rouge">trap.c</code>의 동기 예외 분기는 직접 반환하여 원래 <code class="highlighter-rouge">mepc</code>에서 실행을 재개한다. 불법 명령어는 동일한 예외를 반복적으로 트리거하게 되며, 리뷰에서는 장애 현장을 기록하고 예외 처리로 진입할 것을 요구했다.</p>
+
+<p>E907은 C907이 첫 패킷을 해제하기 전에 이미 요청을 기록했다. C907이 이 시점에 처리 완료로 기록하면 메인 루프가 첫 패킷을 건너뛰고, E907은 응답을 받지 못한다.</p>
+
+<p>연결 수립, 전송 또는 응답 패킷 검증 실패 후에도 코드는 여전히 <code class="highlighter-rouge">AMP_STEP_OK</code>를 기록하여 상대방이 성공 상태로 읽게 된다.</p>
+
+<p>E907 측에서 이미 등록된 uart0를 중복 초기화하면 시리얼 포트가 리셋되고 FIFO가 비워지며 동일 이름의 디바이스가 중복 등록된다.</p>
+
+<p>SMP 자체 검사는 <code class="highlighter-rouge">rt_thread_create()</code>와 <code class="highlighter-rouge">rt_thread_delete()</code>를 사용한다. 힙 비활성화 시 이 두 함수는 컴파일 대상에서 제외되어 BSP가 링크되지 않는다.</p>
+
+<p><code class="highlighter-rouge">nor_read()</code>는 24비트 주소만 전송한다. 시작점이 16 MiB에 도달하거나 범위가 끝을 넘어가면 Flash 시작 부분을 읽어 반환하며, 인터페이스는 여전히 성공을 반환한다.</p>
+
+<p>6건 합계 449개 파일, 약 5.37만 줄 추가로, 이번 기간 가장 큰 규모의 대기 중인 스택이다. 작성자는 당일 수정하겠다고 답변했다.</p>
+
+<h3 id="33-stm32-nucleo-3개-제안-링크-섹션과-시리얼-포트-설정-문제-동시-발생12-07">3.3 STM32 NUCLEO 3개 제안, 링크 섹션과 시리얼 포트 설정 문제 동시 발생(12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 22:05 ~ 22:06.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12103">제안 12103</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12104">제안 12104</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12105">제안 12105</a>.</p>
+
+<p>3건의 제안은 각각 NUCLEO-U083RC, NUCLEO-U385RG-Q, NUCLEO-C5A3ZG를 적응시키며, 모두 표준 버전 BSP이다.</p>
+
+<p>리뷰에서는 두 가지 공통 문제를 지적했다.</p>
+
+<p>세 개의 <code class="highlighter-rouge">link.lds</code> 모두 utest 케이스 테이블의 시작·끝 심볼이 없고 <code class="highlighter-rouge">KEEP(*(UtestTcTab))</code>도 없습니다.
+시작·끝 심볼은 <code class="highlighter-rouge">__rt_utest_tc_tab_start</code>와 <code class="highlighter-rouge">__rt_utest_tc_tab_end</code>입니다. <code class="highlighter-rouge">RT_USING_UTEST</code>를 활성화하면 GCC 링크가 실패합니다.</p>
+
+<p>세 개의 Kconfig 기본값이 Serial V1을 선택합니다. U083과 U385의 공용 V1 드라이버는 존재하지 않는 <code class="highlighter-rouge">USART_TypeDef.DR</code>에 접근하므로 컴파일이 통과하지 않습니다.</p>
+
+<p>C5A3ZG는 상황이 반대입니다. SConscript는 V2에서만 시리얼 드라이버를 컴파일하는데, 기본 설정은 UART2를 활성화하면서도 등록하지 않아 ST-LINK 시리얼에 콘솔이 없습니다.</p>
+
+<p>12105에는 UART2 비활성화와 재구성 간의 경쟁 조건도 있습니다. 재구성 중에 다른 스레드가 마지막 핸들을 닫고 클록을 꺼버릴 수 있는데, 상태는 여전히 READY로 설정됩니다.</p>
+
+<p>의존하는 세 개의 소프트웨어 패키지 인덱스 2063은 12월 1일에 병합되었습니다.</p>
+
+<h3 id="34-can-프레임워크-리팩터링-ft2004-정지-명령-누락-swm341-시작-미구현-12-07">3.4 CAN 프레임워크 리팩터링: FT2004 정지 명령 누락, SWM341 시작 미구현 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 22:05.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12090">제안 12090</a>.</p>
+
+<p>제안 12090은 46개 파일에 걸쳐 있으며 9334줄을 추가하고 5543줄을 삭제했으며 총 17개의 커밋으로 구성됩니다.</p>
+
+<p>리뷰에서 두 가지 백엔드 구현 공백이 지적되었습니다.</p>
+
+<p>FT2004 드라이버는 인터럽트 비활성화와 STOP 명령을 고정적으로 거부합니다. 마지막 <code class="highlighter-rouge">close()</code>가 <code class="highlighter-rouge">close_pending</code>을 남기고, 복구 재시도도 실패하여 이후 장치를 다시 열 수 없습니다.</p>
+
+<p>SWM341의 <code class="highlighter-rouge">swm_can_control()</code>은 <code class="highlighter-rouge">RT_CAN_CMD_START</code>를 처리하지 않고 성공을 반환합니다. 강제 정지가 이를 근거로 전송 슬롯을 해제하지만, 하드웨어는 여전히 이전 프레임을 전송 중일 수 있습니다.</p>
+
+<p>리뷰는 백엔드가 컨트롤러를 실제로 정지하거나, 지원하지 않는 명령에 대해 오류를 반환할 것을 요구했습니다.</p>
+
+<h3 id="35-ospi-octaflash-제안-수정-요구-sfdp-소거-시-주소-누락-12-07">3.5 OSPI OctaFlash 제안 수정 요구, SFDP 소거 시 주소 누락 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 22:08.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/11912">제안 11912</a>.</p>
+
+<p>제안 11912는 컴포넌트 계층에 OSPI 경로를 보강하며 35개 파일에 걸쳐 4692줄을 추가하고 1355줄을 삭제했습니다.</p>
+
+<p>리뷰는 수정 요구 의견을 제시했습니다. <code class="highlighter-rouge">cmd_4b</code>는 SFDP 테이블에서 오는데, 기존 세 분기 이외의 유효한 블록 소거 명령이 선택되면 <code class="highlighter-rouge">address_lines</code>와 <code class="highlighter-rouge">address_size</code>가 여전히 0으로 남습니다.</p>
+
+<p>이 경우 STM32에 전달되는 대상 주소가 버스로 전송되지 않습니다.</p>
+
+<p>리뷰는 <code class="highlighter-rouge">sfud_erase()</code>의 섹터 및 블록 소거 분기에서 8선, 32비트 주소를 일괄 설정하고, 전체 칩 소거의 무주소 형식은 유지할 것을 요구했습니다.</p>
+
+<p>비차단 제안도 하나 있었습니다. 여섯 개 진입점이 동일한 조건부 컴파일, 버스 판별, 오류 로그 구간을 반복하므로 파일 내 인라인 함수로 묶을 수 있습니다.</p>
+
+<h3 id="36-i2c-버스-복구-제안-인터페이스-축소-작성자-실보드-검증-추가-12-07">3.6 I2C 버스 복구 제안 인터페이스 축소, 작성자 실보드 검증 추가 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 17:18 ~ 18:15.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/pull/12120">제안 12120</a>.</p>
+
+<p>제안 12120은 여전히 초안이며 5개 파일에 걸쳐 159줄을 추가하고 39줄을 삭제했으며 총 3개의 커밋으로 구성됩니다.</p>
+
+<p>wdfk-prog는 이번 버전에서 소프트웨어 I2C 내부에서만 <code class="highlighter-rouge">rt_i2c_bit_ops</code>를 재사용할 것을 제안했습니다. 공용 헤더에 <code class="highlighter-rouge">rt_i2c_bus_clear_ops</code>와 <code class="highlighter-rouge">rt_i2c_bus_clear()</code>를 노출할 필요가 없습니다.</p>
+
+<p>상위 계층은 계속 <code class="highlighter-rouge">RT_I2C_DEV_CTRL_UNLOCK</code>을 통해 기존 구현을 호출하며, 코어 계층이 버스 락을 보유합니다.</p>
+
+<p>작성자는 GD32H759 실보드에서 검증했다고 답변했습니다. 소프트웨어 I2C와 GD32 하드웨어 I2C(DMA)가 동일한 클리어 시퀀스를 공유하며, SDA는 7번째 클록에서 해제되고 이후 독립적으로 읽기에 성공했습니다.</p>
+
+<p>업스트림 GD32 폴링 백엔드는 별도로 검증할 예정입니다.</p>
+
+<h3 id="37-ci-포맷팅-페이지네이션-수정-당일-승인-12-07">3.7 CI 포맷팅 페이지네이션 수정 당일 승인 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 14:13 ~ 22:13.
+<strong>출처</strong>: <a href="https://github.com/RT-Thread/rt-thread/issues/12106">이슈 12106</a>, <a href="https://github.com/RT-Thread/rt-thread/pull/12123">제안 12123</a>.</p>
+
+<p>이슈 12106은 12월 1일에 제기되었습니다. 자동 포맷팅 워크플로가 변경 파일의 첫 페이지만 읽어, PR이 30개 이상의 파일을 변경하면 포맷 대상 파일을 놓칩니다.</p>
+
+<p>12월 7일 14시 13분, Daiyuanranfeng이 해당 이슈를 담당하기로 했고, 14시 18분에 제안 12123을 제출했습니다.</p>
+
+<p>제안은 <code class="highlighter-rouge">gh api --paginate</code>를 사용해 페이지네이션을 따라가도록 변경했습니다. 작성자는 12090에서 원 요청이 46개 파일 중 30개만 반환하여 CAN 프레임워크의 단위 테스트 파일을 놓쳤다고 설명했습니다.</p>
+
+<p>22시 13분, Rbb666이 제안을 승인했습니다.</p>
+
+<p>메인테이너는 추가로 100개 이상의 파일을 대상으로 한 Actions 검증을 보강하여, 포맷 커밋의 diff에 두 번째 페이지 파일이 포함되는지 확인할 것을 권장했습니다. 제안은 아직 병합되지 않았습니다.</p>
+
+<h2 id="4-생태계-및-산업-응용">4. 생태계 및 산업 응용</h2>
+
+<h3 id="41-drivenexus-전기-제어-참조-플랫폼-연속-세-건-자재-정정-12-08">4.1 DriveNexus 전기 제어 참조 플랫폼 연속 세 건 자재 정정 (12-08)</h3>
+
+<p><strong>날짜</strong>: 2026-12-08 01:20 ~ 02:14.
+<strong>출처</strong>: <a href="https://github.com/firmloop/drivenexus">DriveNexus</a>.</p>
+
+<p>DriveNexus는 지능형 장비 및 이동 로봇을 위한 전기 제어 참조 플랫폼으로, 12월 1일 저장소가 생성되었으며 현재 1 스타를 받았다.</p>
+
+<p>플랫폼은 역량 영역별로 계층화되어 있다. STM32 터미널과 RT-Thread 게이트웨이가 수집, Modbus 및 CAN 접속, MQTT 및 HTTP 클라우드 연동을 담당한다.</p>
+
+<p>EtherCAT 마스터와 CiA402 및 FOC 슬레이브가 실시간 모션 제어 계층을 구성하며, Qt 상위 컴퓨터가 모니터링 인터페이스를 제공한다.</p>
+
+<p>모니터링 기간 내 세 건의 커밋은 모두 자재 정정이다. V11 회로도에 따라 슬레이브 소자 모델, 핀 매핑 및 샘플링 채널 귀속을 수정했다.</p>
+
+<p>또한 RK3506V13 프로젝트에 따라 4G 모듈 부품 번호를 ML307R-DL로 변경하고, 마스터 README에 전원 실크 인쇄 모델 ETA28331E8A를 보충했다.</p>
+
+<p>저장소는 1단계가 이미 구현되었음을 선언했으며, 2단계 엣지 인텔리전스와 배터리 관리는 인터페이스만 예약해 두었다.</p>
+
+<h3 id="42-gd32-다운스트림-저장소-pwm-리팩토링-및-gd32303e-eval-지원-병합-12-07">4.2 GD32 다운스트림 저장소 PWM 리팩토링 및 GD32303E-EVAL 지원 병합 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 17:14.
+<strong>출처</strong>: <a href="https://github.com/GD32-MCU-IOT/gd32_rt-thread">gd32_rt-thread</a>.</p>
+
+<p>GD32-MCU-IOT의 RT-Thread 다운스트림 저장소가 pwm 브랜치를 병합했으며, PR 79에 해당한다.</p>
+
+<p>내용은 PWM 드라이버 리팩토링과 GD32303E-EVAL 지원 신규 추가이며, 원본 커밋은 12월 4일에 있었다.</p>
+
+<p>해당 저장소는 RT-Thread의 다운스트림 브랜치로, 현재 7 스타를 받았으며 GD32 시리즈의 보드 레벨 및 드라이버 적응에 사용된다.</p>
+
+<h3 id="43-awtk-두-건의-범용-gui-수정-rt-thread-전용-아님-12-07">4.3 AWTK 두 건의 범용 GUI 수정, RT-Thread 전용 아님 (12-07)</h3>
+
+<p><strong>날짜</strong>: 2026-12-07 10:27, 18:06.
+<strong>출처</strong>: <a href="https://github.com/zlgopen/awtk">awtk</a>.</p>
+
+<p>zlgopen/awtk는 모니터링 기간 내 두 건의 커밋이 있었다.</p>
+
+<p>한 건은 포인터가 떠날 때 호버 컨트롤이 남긴 댕글링 대상을 제거하는 수정이고, 다른 한 건은 고정 블록 메모리 할당자의 생성 경로를 수정한 것이다.</p>
+
+<p>AWTK는 범용 임베디드 GUI 툴킷으로, 저장소는 RT-Thread와의 바인딩 관계를 선언하지 않았다. 이번 호에서는 생태계 참고로 분류하며 RT-Thread 전용 동향에는 포함하지 않는다.</p>
+
+<h2 id="5-요약-및-트렌드-관찰">5. 요약 및 트렌드 관찰</h2>
+
+<ul>
+  <li>메인 저장소는 102시간 3분의 공백 후 회복되었으며, 두 건의 병합 모두 결함 수정이고 작성자 커밋에서 병합까지 약 8일이 걸렸다.</li>
+  <li>메인테이너는 22시 03분부터 22시 08분까지 11건의 제안을 집중 검토했으며, 두 건은 수정을 요구하고 나머지는 항목별로 코멘트했다.</li>
+  <li>검토 결함은 임베디드의 흔한 경계에 집중되었다: 예외 복구 경로, 통신 첫 패킷과 상태 플래그, 링커 스크립트 섹션, 시리얼 호환성, 주소 비트 폭.</li>
+  <li>보안 측에서는 이번 주 두 번째 커널 메모리 안전 보고서가 나왔다. 보고자는 12월 2일의 이슈 12110과 동일하며, 모두 RT-Smart를 대상으로 하고 아직 메인테이너 답변이 없다.</li>
+  <li>Allwinner V861의 여섯 건 제안은 여전히 검토 중이며, 검토 후 새로운 커밋은 없다. 이번 모니터링 기간의 실제 코드 진전은 DriveNexus와 GD32 다운스트림 저장소에서 나왔다.</li>
+  <li>공식 뉴스 인터페이스는 11월 6일 이후 32일간 업데이트가 없었고, Google News는 사흘간 적중이 없었으며, HN 8건은 모두 threads 오매칭이었다.</li>
+</ul>
+
+<h2 id="부록-출처-검증표">부록: 출처 검증표</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>출처</th>
+      <th>검증 결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>메인 저장소 커밋</td>
+      <td>2건, 모두 병합됨</td>
+    </tr>
+    <tr>
+      <td>메인 저장소 병합</td>
+      <td>2건</td>
+    </tr>
+    <tr>
+      <td>메인 저장소 제안</td>
+      <td>신규 1건, 업데이트 22건</td>
+    </tr>
+    <tr>
+      <td>메인 저장소 이슈</td>
+      <td>신규 1건, 업데이트 1건</td>
+    </tr>
+    <tr>
+      <td>릴리스</td>
+      <td>신규 버전 없음, v5.3.0</td>
+    </tr>
+    <tr>
+      <td>org 푸시</td>
+      <td>1개 저장소</td>
+    </tr>
+    <tr>
+      <td>공식 인터페이스</td>
+      <td>신규 항목 없음</td>
+    </tr>
+    <tr>
+      <td>Google News</td>
+      <td>사흘간 적중 없음</td>
+    </tr>
+    <tr>
+      <td>HN</td>
+      <td>8건 무관</td>
+    </tr>
+    <tr>
+      <td>topic 푸시</td>
+      <td>6개 저장소, 3개 저장소가 모니터링 기간 내</td>
+    </tr>
+    <tr>
+      <td>포럼</td>
+      <td>홈페이지 468 반환</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="전체-출처-목록">전체 출처 목록</h3>
+
+<ul>
+  <li><strong>[1]</strong> 메인 저장소 커밋 목록 — <a href="https://github.com/RT-Thread/rt-thread/commits/master">https://github.com/RT-Thread/rt-thread/commits/master</a>.</li>
+  <li><strong>[2]</strong> 메인 저장소 병합 검색 — <a href="https://github.com/RT-Thread/rt-thread/pulls?q=is%3Apr+is%3Amerged">https://github.com/RT-Thread/rt-thread/pulls?q=is%3Apr+is%3Amerged</a>.</li>
+  <li><strong>[3]</strong> Releases — <a href="https://github.com/RT-Thread/rt-thread/releases">https://github.com/RT-Thread/rt-thread/releases</a>.</li>
+  <li><strong>[4]</strong> Tags — <a href="https://github.com/RT-Thread/rt-thread/tags">https://github.com/RT-Thread/rt-thread/tags</a>.</li>
+  <li><strong>[5]</strong> 제안 12096 (scons 전역 매크로) — <a href="https://github.com/RT-Thread/rt-thread/pull/12096">https://github.com/RT-Thread/rt-thread/pull/12096</a>.</li>
+  <li><strong>[6]</strong> 제안 12097 (adc 전압 읽기) — <a href="https://github.com/RT-Thread/rt-thread/pull/12097">https://github.com/RT-Thread/rt-thread/pull/12097</a>.</li>
+  <li><strong>[7]</strong> 이슈 12124 (mqueue 해제 후 사용) — <a href="https://github.com/RT-Thread/rt-thread/issues/12124">https://github.com/RT-Thread/rt-thread/issues/12124</a>.</li>
+  <li><strong>[8]</strong> 이슈 12110 (이전 보안 보고서) — <a href="https://github.com/RT-Thread/rt-thread/issues/12110">https://github.com/RT-Thread/rt-thread/issues/12110</a>.</li>
+  <li><strong>[9]</strong> 제안 12077 (V861 C907 보드 지원) — <a href="https://github.com/RT-Thread/rt-thread/pull/12077">https://github.com/RT-Thread/rt-thread/pull/12077</a>.</li>
+  <li><strong>[10]</strong> 제안 12078 (V861 E907 이기종) — <a href="https://github.com/RT-Thread/rt-thread/pull/12078">https://github.com/RT-Thread/rt-thread/pull/12078</a>.</li>
+  <li><strong>[11]</strong> 제안 12079 (V861 MSGBOX 및 OpenAMP) — <a href="https://github.com/RT-Thread/rt-thread/pull/12079">https://github.com/RT-Thread/rt-thread/pull/12079</a>.</li>
+  <li><strong>[12]</strong> 제안 12080 (V861 MMC) — <a href="https://github.com/RT-Thread/rt-thread/pull/12080">https://github.com/RT-Thread/rt-thread/pull/12080</a>.</li>
+  <li><strong>[13]</strong> 제안 12081 (V861 듀얼코어 SMP) — <a href="https://github.com/RT-Thread/rt-thread/pull/12081">https://github.com/RT-Thread/rt-thread/pull/12081</a>.</li>
+  <li><strong>[14]</strong> 제안 12093 (V861 SPIF) — <a href="https://github.com/RT-Thread/rt-thread/pull/12093">https://github.com/RT-Thread/rt-thread/pull/12093</a>.</li>
+  <li><strong>[15]</strong> 제안 12103 (NUCLEO-U083RC) — <a href="https://github.com/RT-Thread/rt-thread/pull/12103">https://github.com/RT-Thread/rt-thread/pull/12103</a>.</li>
+  <li><strong>[16]</strong> 제안 12104 (NUCLEO-U385RG-Q) — <a href="https://github.com/RT-Thread/rt-thread/pull/12104">https://github.com/RT-Thread/rt-thread/pull/12104</a>.</li>
+  <li><strong>[17]</strong> 제안 12105 (NUCLEO-C5A3ZG) — <a href="https://github.com/RT-Thread/rt-thread/pull/12105">https://github.com/RT-Thread/rt-thread/pull/12105</a>.</li>
+  <li><strong>[18]</strong> 제안 12090 (CAN 프레임워크 리팩터링) — <a href="https://github.com/RT-Thread/rt-thread/pull/12090">https://github.com/RT-Thread/rt-thread/pull/12090</a>.</li>
+  <li><strong>[19]</strong> 제안 11912 (OSPI OctaFlash) — <a href="https://github.com/RT-Thread/rt-thread/pull/11912">https://github.com/RT-Thread/rt-thread/pull/11912</a>.</li>
+  <li><strong>[20]</strong> 제안 12120 (I2C 버스 복구) — <a href="https://github.com/RT-Thread/rt-thread/pull/12120">https://github.com/RT-Thread/rt-thread/pull/12120</a>.</li>
+  <li><strong>[21]</strong> 제안 12123 (CI 페이지네이션) — <a href="https://github.com/RT-Thread/rt-thread/pull/12123">https://github.com/RT-Thread/rt-thread/pull/12123</a>.</li>
+  <li><strong>[22]</strong> 이슈 12106 (포맷 워크플로 페이지네이션) — <a href="https://github.com/RT-Thread/rt-thread/issues/12106">https://github.com/RT-Thread/rt-thread/issues/12106</a>.</li>
+  <li><strong>[23]</strong> 소프트웨어 패키지 인덱스 2063 — <a href="https://github.com/RT-Thread/packages/pull/2063">https://github.com/RT-Thread/packages/pull/2063</a>.</li>
+  <li><strong>[24]</strong> DriveNexus — <a href="https://github.com/firmloop/drivenexus">https://github.com/firmloop/drivenexus</a>.</li>
+  <li><strong>[25]</strong> GD32 다운스트림 저장소 — <a href="https://github.com/GD32-MCU-IOT/gd32_rt-thread">https://github.com/GD32-MCU-IOT/gd32_rt-thread</a>.</li>
+  <li><strong>[26]</strong> AWTK — <a href="https://github.com/zlgopen/awtk">https://github.com/zlgopen/awtk</a>.</li>
+  <li>
+    <p><strong>[27]</strong> 공식 뉴스 API — &lt;https://club.rt-thread.org/api/i</p>
+  </li>
+  <li><strong>[28]</strong> 공식 포럼 — <a href="https://club.rt-thread.org/ask/">https://club.rt-thread.org/ask/</a>.</li>
+</ul>
+
+<p>이번 기간 총 28개 출처를 점검했습니다. 모니터링 기간 내 두 건의 병합으로 102시간에 걸친 메인 저장소 공백이 종료되었으며, 주요 동향은 일괄 리뷰 1회와 커널 메모리 안전성 보고서 1건입니다.</p>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ko/post.html#news-list" class="btn btn-main news-list-link">뒤로</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>문의하기</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>이메일:</strong> contact@kubuds.cn<br>
+            <strong>주소:</strong> 중국 상하이시 바오산구 가오이로 88호 1동 1층 108실<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>링크</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 Kubuds</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>
