@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="上海苦芽科技有限公司">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v" href="/rss/risc-v.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v · 日报" href="/rss/risc-v/daily.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ch/index.html">苦芽</a></h2> -->
+      <a class="navbar-brand" href="/ch/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ch/">首页</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">服务与支持 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ch/service/simulator.html">模拟器</a></li>
+              <li><a class="dropdown-item" href="/ch/service/os.html">操作系统</a></li>
+              <li><a class="dropdown-item" href="/ch/service/toolchain.html">软件工具链</a></li>
+              <li><a class="dropdown-item" href="/ch/service/chip.html">嵌入式芯片</a></li>
+
+              <li><a class="dropdown-item" href="/ch/service/ide.html">集成开发环境</a></li>
+              <li><a class="dropdown-item" href="/ch/service/aisys.html">AI软件栈服务</a></li>
+              <li><a class="dropdown-item" href="/ch/service/consultation.html">专家咨询</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">解决方案 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ch/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ch/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ch/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ch/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">社区 <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ch/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ch/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ch/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ch/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ch/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ch/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ch/post.html" style="white-space: nowrap;">新闻与活动</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ch/about.html" style="white-space: nowrap;">关于我们</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ch/career.html">招贤纳士</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              中文 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/risc-v/daily/2026/1216.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/risc-v/daily/2026/1216.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/risc-v/daily/2026/1216.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ko/risc-v/daily/2026/1216.html">
+                  한국어</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/risc-v/daily/2026/1216.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RISC-V 全球动态日报（2026-12-16） - 苦芽</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ch/">首页</a></li>
+                                <li class="breadcrumb-item"><a href="/ch/post.html#news-list" class="news-list-link">新闻与活动</a>
+                                </li>
+                                <li class="breadcrumb-item active">RISC-V 全球动态日报（2026-12-16）</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RISC-V 全球动态日报（2026-12-16）</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-16</span>
+                                    <span class="post-author">苦芽科技</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>调研窗口</strong>：2026-12-15 05:00 ~ 2026-12-16 05:00（北京时间，24 小时）。
+<strong>信源</strong>：Google News（走代理）、HN、Phoronix、CNX、LinuxGizmos、riscv.org、riscv100.top、GitHub 等。</p>
+
+<hr />
+
+<h2 id="本期索引">本期索引</h2>
+
+<ul>
+  <li>今日重点：香山 GitHub 主仓库 Fork 数突破 1000，下一目标百万颗芯片（12-14）。</li>
+  <li>RISC-V 100 榜单动态。
+    <ul>
+      <li>LLVM 23.1.0 在香山 KMHv3 上的 SPEC CPU2006 成绩补录上榜（12-12）。</li>
+    </ul>
+  </li>
+  <li>一、开源社区与软件生态。
+    <ul>
+      <li>ESP-IDF：合入 RISC-V 跟踪流捕获，对接 OpenOCD（12-15）。</li>
+      <li>CORE-V CVA6：修 64 位总线上的 32 位 AMO，更新 cvfpu（12-15）。</li>
+      <li>openRuyi：RAVA_ROOTFS 加 openEuler SP4 rootfs，kiwi-image 改用 SquashFS（12-15）。</li>
+      <li>NAK：用签名 rv32im 二进制承载网页应用的浏览器项目（12-15）。</li>
+    </ul>
+  </li>
+  <li>二、产品与生态动态。
+    <ul>
+      <li>AGM Micro AG32：248MHz RISC-V MCU 集成 2K CPLD（12-15）。</li>
+      <li>Bosch 软件技术 TrusteD-V 与 SiFive 合作推进安全关键 RISC-V（12-15）。</li>
+      <li>EE Times China 专访：北京 RISC-V 数字基础设施创新中心谈生态断点（12-15）。</li>
+    </ul>
+  </li>
+  <li>三、国内团队深挖。
+    <ul>
+      <li>匠芯创：M7000 系列 RISC-V 工业 DSP 芯片进入近 50 家企业（12-15）。</li>
+      <li>玄铁：DAMO-RV-ATS 增加 CTR/Sdsec 覆盖，CI 迁到 Ubuntu 24.04（12-15）。</li>
+      <li>进迭时空：llama.cpp 修 one_chunk 注意力行序并保护 ALiBi（12-16）。</li>
+    </ul>
+  </li>
+  <li>四、具身智能与机器人。
+    <ul>
+      <li>spacemit-robotics/perception：新增关键点检测与匹配（12-15）。</li>
+      <li>北京 RISC-V 创新中心：AMP 具身智能控制器目标 200 微秒控制周期（12-15）。</li>
+    </ul>
+  </li>
+  <li>五、总结与趋势观察。</li>
+</ul>
+
+<hr />
+
+<h2 id="今日重点香山-github-主仓库-fork-数突破-1000">今日重点：香山 GitHub 主仓库 Fork 数突破 1000</h2>
+
+<p>12 月 14 日，香山官方文档博客发文称 GitHub 主仓库 Fork 数达到 1000。文中统计，在公开标注所在地的 Fork 里，约三分之一（31.6%）来自海外。2024 年 8 月以来，主仓库 Star 数由 4500 余个增至近 7500 个，14 个主要仓库的累计贡献者由 114 位增至 200 余位。</p>
+
+<p>截至 12 月 14 日，主仓库累计收到 1088 个 Issue，其中 352 个来自最近半年，约为前一个半年的 2.7 倍。团队回复 Issue 的平均用时为 22 小时 51 分钟，中位数 5 小时 21 分钟。累计收到 6055 个 PR，已合并 4905 个。默认分支累计记录 12688 次提交。</p>
+
+<p>性能方面，昆明湖 V3 单核 SPECint2006 为 22.616 分/GHz，10 月 18 日在 RISC-V 中国峰会香山处理器专场公布。2025 年昆明湖 V2 首次产品级交付，两家合作企业完成流片。2026 年 10 月，进迭时空 V100 服务器芯片搭载 6 颗昆明湖 V2R2 与 40 颗自研 X100，性能核最高 2.1GHz，单核 SPECint2006 实测超过 15 分/GHz。芯动科技风华 3 号 GPU 用南湖 V3 作为片内主控 CPU。</p>
+
+<p>海外研究方面，EPFL 团队以香山为实验平台发表 ISCA 2023 与 ISCA 2025 论文。ETH Zürich 等机构在 12 月公布 MonteBianco 项目。该项目用大语言模型把昆明湖单核配置的 Chisel 源码转换为可综合的 SystemVerilog，集成到 Cheshire SoC 后完成功能验证。</p>
+
+<p>量子位 12 月 15 日的报道引用项目负责人包云岗：下一个目标是采用香山处理器核的芯片突破 100 万颗。</p>
+
+<p><strong>来源</strong>：<a href="https://docs.xiangshan.cc/zh-cn/latest/blog/2026/12/14/news-xiangshan-1000forks/">https://docs.xiangshan.cc/zh-cn/latest/blog/2026/12/14/news-xiangshan-1000forks/</a>、<a href="https://finance.sina.com.cn/wm/2026-12-15/doc-inkefhim2150081.shtml">https://finance.sina.com.cn/wm/2026-12-15/doc-inkefhim2150081.shtml</a></p>
+
+<h2 id="risc-v-100-榜单动态">RISC-V 100 榜单动态</h2>
+
+<p>12 月 16 日巡检，riscv100.top 的跨架构与 RISC-V 两个频道各新增一条 SPEC CPU2006 记录。记录日期为 2026-12-12，早于本次巡检日期，属补录上榜。</p>
+
+<p>LLVM 社区｜LLVM 23.1.0 on XiangShan-KMHv3｜int 19.152、fp 24.521（Speed/Base/GHz，completed）；较该平台上一记录（2026-06-14，XSCC 1.1）int +2.1%、fp +13.7%。</p>
+
+<p>与上次巡检（12-14）所列头名相比，XSCC 2.0 on XiangShan-KMHv3 的 int 23.533、fp 26.756 更高，本条不是 RISC-V 频道头名。</p>
+
+<p><strong>来源</strong>：<a href="https://riscv100.top/cross-arch/spec06/">https://riscv100.top/cross-arch/spec06/</a>、<a href="https://riscv100.top/riscv/spec06/">https://riscv100.top/riscv/spec06/</a></p>
+
+<h2 id="一开源社区与软件生态">一、开源社区与软件生态</h2>
+
+<h3 id="esp-idf合入-risc-v-跟踪流捕获对接-openocd">ESP-IDF：合入 RISC-V 跟踪流捕获，对接 OpenOCD</h3>
+
+<p>12 月 15 日，ESP-IDF 的 master 分支合入 riscv_trace_streaming 分支。这批提交为 esp_riscv_trace 增加从 OpenOCD 捕获跟踪流的接口，并更新 RVOC 的流式传输约定。</p>
+
+<p>同时补了流捕获测试；OpenOCD 新版本发布前，相关测试先跳过。另有提交把跟踪 LL 辅助函数改为强制内联，供关缓存路径上的跟踪中断与 panic handler 使用。改动覆盖 ESP32-C5、C6、C61、H2、H21、H4、P4、S31 八款 RISC-V 芯片。</p>
+
+<p><strong>来源</strong>：<a href="https://github.com/espressif/esp-idf/commits/master">https://github.com/espressif/esp-idf/commits/master</a>、<a href="https://github.com/espressif/esp-idf/commit/6f1821c88b72a27cd9972eb810c411e4c2189c8d">https://github.com/espressif/esp-idf/commit/6f1821c88b72a27cd9972eb810c411e4c2189c8d</a></p>
+
+<h3 id="core-v-cva6修-64-位总线上的-32-位-amo更新-cvfpu">CORE-V CVA6：修 64 位总线上的 32 位 AMO，更新 cvfpu</h3>
+
+<p>12 月 15 日，CORE-V CVA6 的 main 分支合入 8 笔提交。</p>
+
+<p>#3876 修 32 位 AMO 落在 64 位总线上半字的问题。#3870 对非规范地址的取指直接报 page fault，不再走页表遍历，并补了 PMP 阻止页表遍历的 Sv39 测试。#3871 在规格允许多个 TLB 命中时不再中止仿真。</p>
+
+<p>其余提交包括：#3875 把 cvfpu 更新到 355c388，#3805 升级 hpdcache，#3879 驱动 YPB 端口的未用字段，#3546 简化 zcmp 宏译码。</p>
+
+<p><strong>来源</strong>：<a href="https://github.com/openhwfoundation/cva6/commits/main">https://github.com/openhwfoundation/cva6/commits/main</a>、<a href="https://github.com/openhwfoundation/cva6/pull/3876">https://github.com/openhwfoundation/cva6/pull/3876</a>、<a href="https://github.com/openhwfoundation/cva6/pull/3870">https://github.com/openhwfoundation/cva6/pull/3870</a></p>
+
+<h3 id="openruyirava_rootfs-加-openeuler-sp4-rootfskiwi-image-改用-squashfs">openRuyi：RAVA_ROOTFS 加 openEuler SP4 rootfs，kiwi-image 改用 SquashFS</h3>
+
+<p>12 月 15 日，openRuyi-Project 旗下多个仓库有新提交。</p>
+
+<p>RAVA_ROOTFS 新增 openEuler 24.03 LTS SP4 的 x86_64 与 aarch64 rootfs，并完善 SELinux 镜像。仓库默认配置仍为 riscv64 的 openEuler 24.03 LTS SP3，另有 openRuyi riscv64 配置。</p>
+
+<p>kiwi-image 改为把 Live ISO 的 roots 直接构建为 SquashFS。go2spec 减少 combine 模式的手动用例。homepage 补充 OBS 访问限制与反向依赖验证等文档。</p>
+
+<p><strong>来源</strong>：<a href="https://github.com/openRuyi-Project/RAVA_ROOTFS/commit/7e4784ecc7940d62f20989ff2364d63b07092085">https://github.com/openRuyi-Project/RAVA_ROOTFS/commit/7e4784ecc7940d62f20989ff2364d63b07092085</a>、<a href="https://github.com/openRuyi-Project/kiwi-image/commit/88028d8829e03e10e9a320589e980e1284b2f2bf">https://github.com/openRuyi-Project/kiwi-image/commit/88028d8829e03e10e9a320589e980e1284b2f2bf</a>、<a href="https://github.com/openRuyi-Project/go2spec/commit/28388a24214adb6158f8c943f52616d712bb9c70">https://github.com/openRuyi-Project/go2spec/commit/28388a24214adb6158f8c943f52616d712bb9c70</a>、<a href="https://github.com/openRuyi-Project/homepage/commit/b679b18bd685196e8ac7317d98cb686e92bb8891">https://github.com/openRuyi-Project/homepage/commit/b679b18bd685196e8ac7317d98cb686e92bb8891</a></p>
+
+<h3 id="nak用签名-rv32im-二进制承载网页应用的浏览器项目">NAK：用签名 rv32im 二进制承载网页应用的浏览器项目</h3>
+
+<p>12 月 15 日，开发者 Petros Papatheodorou 发布 NAK（nak://）浏览器与 nakd 服务端，源码放在 GitHub。</p>
+
+<p>NAK 的应用是签名的 32 位 RISC-V 二进制（rv32im），带 160 字节头，经 QUIC 上的 nak/1 协议传输。客户端用 x86_64 JIT 执行，另有纯 Rust 解释器兜底。作者称两套引擎通过全部 49 条官方 riscv-tests，并在 4900 万个差分模糊测试程序上没有分歧。</p>
+
+<p>每个应用跑在 4GB 虚拟地址空间的 MmuSandbox 内。作者认为固定 4 字节指令长度让合法性校验更简单。v0.1 已支持 Windows 11 与 Linux。</p>
+
+<p><strong>来源</strong>：<a href="https://news.ycombinator.com/item?id=50904484">https://news.ycombinator.com/item?id=50904484</a></p>
+
+<h2 id="二产品与生态动态">二、产品与生态动态</h2>
+
+<h3 id="agm-micro-ag32248mhz-risc-v-mcu-集成-2k-cpld">AGM Micro AG32：248MHz RISC-V MCU 集成 2K CPLD</h3>
+
+<p>12 月 15 日，CNX Software 报道 AGM Micro 的 AG32 系列 MCU。芯片为 248MHz 32 位 RISC-V 内核，集成 2K CPLD，部分型号带 8MB PSRAM。</p>
+
+<p>规格包括 128KB SRAM、256KB 或 1MB Flash、10/100M 以太网 MAC、USB 全速与 OTG、CAN 2.0，以及 12 位 ADC 与 10 位 DAC。系列共 7 个型号，封装从 QFN32 到 LQFP100。</p>
+
+<p>官方 SDK 在 GitHub 的 AGMCU 仓库发布，AgRV_Pio 1.6.0 可用 PlatformIO 在 VSCode 中开发。另有第三方 AGaMEMnon 开源 SDK 与 FPGA 工具链。官方开发板约 25 美元，芯片 1K 单价 0.97 至 2.22 美元。</p>
+
+<p>CNX 也注明，AG32 的数据手册在 2023 年发布，最新版本在 2024 年，并非新产品。</p>
+
+<p><strong>来源</strong>：<a href="https://www.cnx-software.com/2026/12/15/agm-micro-ag32-a-248-mhz-risc-v-mcu-with-cpld-programmable-logic-optional-8mb-psram/">https://www.cnx-software.com/2026/12/15/agm-micro-ag32-a-248-mhz-risc-v-mcu-with-cpld-programmable-logic-optional-8mb-psram/</a>、<a href="https://github.com/AGMCU/AGMCU">https://github.com/AGMCU/AGMCU</a></p>
+
+<h3 id="bosch-软件技术-trusted-v-与-sifive-合作推进安全关键-risc-v">Bosch 软件技术 TrusteD-V 与 SiFive 合作推进安全关键 RISC-V</h3>
+
+<p>12 月 15 日，Bosch Global Software Technologies 宣布旗下 Rust 原生 RISC-V 平台 TrusteD-V 与 SiFive 合作。SiFive 提供 RISC-V 处理器 IP，TrusteD-V 提供软件栈与工具。</p>
+
+<p>平台面向汽车、物联网、工业系统与航空航天。TrusteD-V 提供 Rust 代码引擎、安全启动、RTOS 与测试套件，测试套件对齐 ISO 26262 与 IEC 62443。双方称平台现已开放早期采用，SiFive 产品高级副总裁 John Ronco 提到公司的 WorldGuard 与 FuSa 方案。</p>
+
+<p><strong>来源</strong>：<a href="https://cxotoday.com/media-coverage/bosch-global-software-technologies-trusted-v-collaborates-with-sifive-to-advance-risc-v-adoption-in-safety-and-security-critical-markets">https://cxotoday.com/media-coverage/bosch-global-software-technologies-trusted-v-collaborates-with-sifive-to-advance-risc-v-adoption-in-safety-and-security-critical-markets</a></p>
+
+<h3 id="ee-times-china-专访北京-risc-v-数字基础设施创新中心谈生态断点">EE Times China 专访：北京 RISC-V 数字基础设施创新中心谈生态断点</h3>
+
+<p>12 月 15 日，电子工程专辑刊出对北京 RISC-V 数字基础设施创新中心总经理陈景伟的专访。他说 RISC-V 已走过“能不能用”，正处在“好不好用、愿不愿用”的爬坡期。</p>
+
+<p>创新中心 2025 年成立，运营方为北京瑞偲创新科技产业有限公司。定位是不做芯片，做中立、有交付、有验证的第三方平台。中心与工信部电子标准院共建测试评价联合实验室，2026 年 4 月发布基于 RISCOF 与 riscv-arch-test 的开源架构符合性测试工具。</p>
+
+<p>中心在开发 AI Agent 跨平台移植工具 tongming-portkit，目标是减少约 60% 的代码分析成本、40% 的方案形成成本与 30% 的代码改造成本。陈景伟称其定位是 AI 增强的半自动移植，不是一键全自动。</p>
+
+<p>文章还列出多个项目：与涛思数据把 TDengine 移植到 RISC-V，配奕斯伟计算 EIC7700 做边缘时序数据终端；智慧路灯控制器 2026 年 7 月验收；消费级 AI NAS；6U2P、支持 8 张加速卡的 AI 服务器。具身智能控制器见第四节。</p>
+
+<p><strong>来源</strong>：<a href="https://www.eet-china.com/mp/a546796.html">https://www.eet-china.com/mp/a546796.html</a></p>
+
+<h2 id="三国内团队深挖">三、国内团队深挖</h2>
+
+<h3 id="匠芯创m7000-系列-risc-v-工业-dsp-芯片进入近-50-家企业">匠芯创：M7000 系列 RISC-V 工业 DSP 芯片进入近 50 家企业</h3>
+
+<p>12 月 15 日，IT 时代网报道广东匠芯创科技。其基于 RISC-V 的工业级 DSP 实时处理器 M7000 系列，已在国内近 50 家上市公司与行业知名企业规模化应用。</p>
+
+<p>M7000 以 RISC-V 双核 SoC 集成 MCU、DSP 与 FPGA 双芯片架构，把硬件电流环算法固化在芯片底层。报道称 FOC 运算在 300 纳秒内完成，电流环带宽 3.6kHz，较传统软件方案耗时降低 90% 以上。</p>
+
+<p>芯片以平头哥玄铁 E907 内核为基础，面向工业实时控制做了定制。系列覆盖机器人、工业自动化、新能源、智能家电与汽车电子，已在伺服驱动器与人形机器人关节批量量产。匠芯创 2019 年成立，130 人团队中研发占近八成，累计申请知识产权超 150 项。</p>
+
+<p><strong>来源</strong>：<a href="https://www.sohu.com/a/1114973130_121423427">https://www.sohu.com/a/1114973130_121423427</a></p>
+
+<h3 id="玄铁damo-rv-ats-增加-ctrsdsec-覆盖ci-迁到-ubuntu-2404">玄铁：DAMO-RV-ATS 增加 CTR/Sdsec 覆盖，CI 迁到 Ubuntu 24.04</h3>
+
+<p>12 月 15 日，XUANTIE-RV/damo-rv-priv-ats 合入 #44。该仓库是 RISC-V 特权扩展的合规测试框架，覆盖 90+ 特权扩展，可在 QEMU、Sail、Spike 与硬件上以裸机程序运行。</p>
+
+<p>这笔 PR 把能力门控改为声明式，增加 CTR 与 Sdsec 覆盖，并把 CI 迁到 ubuntu-24.04。Zawrs 相关 12 个用例改为在执行的特权级内就地建立 reservation，避免 DUT 在 xRET 清 reservation 时的误报。另删除各套件重复的 PMP 配置。</p>
+
+<p><strong>来源</strong>：<a href="https://github.com/XUANTIE-RV/damo-rv-priv-ats/pull/44">https://github.com/XUANTIE-RV/damo-rv-priv-ats/pull/44</a>、<a href="https://github.com/XUANTIE-RV/damo-rv-priv-ats/commit/9f364b35f5391d4228dd28ed410151eb949506da">https://github.com/XUANTIE-RV/damo-rv-priv-ats/commit/9f364b35f5391d4228dd28ed410151eb949506da</a></p>
+
+<h3 id="进迭时空llamacpp-修-one_chunk-注意力行序并保护-alibi">进迭时空：llama.cpp 修 one_chunk 注意力行序并保护 ALiBi</h3>
+
+<p>12 月 16 日凌晨，spacemit-com/llama.cpp 的 mtmd-backend 分支合入 #113。</p>
+
+<p>该 PR 把 one_chunk 的 flash attention 查询行顺序改为 (iq3, iq1, iq2)，让同一 token 的 head 在 M=1..4 时相邻。另要求在 M=2 与 M=4 的快速路径上 max_bias 为 0.0f，避免 ALiBi 的斜率被合并。</p>
+
+<p>同批还有 spacemit-com 其他仓库的更新：model-zoo-vlm #5 适配 llama.cpp 新的 sampler 与图像辅助函数，model_zoo_rl #20 修原生 MNN 的跨工具链构建，ai-sdk 更新 avatar、rl、vlm、file2md 与 KWS 子模块，docs-ros #248 补检测示例与 NMS 说明。</p>
+
+<p><strong>来源</strong>：<a href="https://github.com/spacemit-com/llama.cpp/pull/113">https://github.com/spacemit-com/llama.cpp/pull/113</a>、<a href="https://github.com/spacemit-com/model-zoo-vlm/pull/5">https://github.com/spacemit-com/model-zoo-vlm/pull/5</a>、<a href="https://github.com/spacemit-com/model_zoo_rl/pull/20">https://github.com/spacemit-com/model_zoo_rl/pull/20</a>、<a href="https://github.com/spacemit-com/docs-ros/pull/248">https://github.com/spacemit-com/docs-ros/pull/248</a></p>
+
+<h2 id="四具身智能与机器人">四、具身智能与机器人</h2>
+
+<h3 id="spacemit-roboticsperception新增关键点检测与匹配">spacemit-robotics/perception：新增关键点检测与匹配</h3>
+
+<p>12 月 15 日，spacemit-robotics/perception 合入 #16，新增关键点检测与匹配功能。#17 补充了算法组合的输出效果文档。该仓库属于进迭时空的机器人组织 spacemit-robotics。</p>
+
+<p><strong>来源</strong>：<a href="https://github.com/spacemit-robotics/perception/pull/16">https://github.com/spacemit-robotics/perception/pull/16</a>、<a href="https://github.com/spacemit-robotics/perception/pull/17">https://github.com/spacemit-robotics/perception/pull/17</a></p>
+
+<h3 id="北京-risc-v-创新中心amp-具身智能控制器目标-200-微秒控制周期">北京 RISC-V 创新中心：AMP 具身智能控制器目标 200 微秒控制周期</h3>
+
+<p>12 月 15 日，电子工程专辑专访披露北京 RISC-V 数字基础设施创新中心在推动的具身智能控制器。方案用一颗 SoC 做 AMP 隔离：8 个高性能计算核与约 60 TOPS（INT4）AI 算力跑 Linux、ROS 2 与模型推理，双核 RISC-V 实时处理器跑 RTOS，承担运动伺服闭环。</p>
+
+<p>两个域有独立的内存与中断控制，通过共享内存通信。设计目标是 200 微秒控制周期，抖动小于 5 微秒。典型功耗约 18 瓦，带独立的安全关断机制。</p>
+
+<p>陈景伟说，RISC-V 在具身智能仍处早期，主流方案还是其他架构，功能安全认证也要补。中心计划提供 AMP 双系统隔离、CAN-FD 与 EtherCAT 驱动抽象层、ROS 2 中间件与 VLA 决策等算法资源，以及面向人形机器人、四足、机械臂与灵巧手的 SDK。</p>
+
+<p><strong>来源</strong>：<a href="https://www.eet-china.com/mp/a546796.html">https://www.eet-china.com/mp/a546796.html</a>（专访全文，具身智能部分在第六节）</p>
+
+<h2 id="五总结与趋势观察">五、总结与趋势观察</h2>
+
+<p>本期主线是香山的社区与产业数据。12 月 14 日主仓库 Fork 数达到 1000，公开标注所在地的 Fork 中约三分之一来自海外。昆明湖 V3 单核 SPECint2006 为 22.616 分/GHz，团队把下一个目标定为搭载香山核的芯片突破 100 万颗。riscv100.top 本期巡检补录了 LLVM 23.1.0 在香山 KMHv3 上的成绩（int 19.152、fp 24.521），记录日期为 12-12，低于 12-04 的 XSCC 2.0 记录。</p>
+
+<p>软件侧有四笔值得跟踪的变化。ESP-IDF 合入 RISC-V 跟踪流捕获，测试要等 OpenOCD 发布后再开；CVA6 修 64 位总线上的 32 位 AMO 与非规范取指的异常；openRuyi 的 rootfs 与镜像构建脚本继续扩展；NAK 把 rv32im 当作沙箱字节码来承载网页应用。</p>
+
+<p>产业侧的消息集中在安全与工业场景。Bosch 的 TrusteD-V 与 SiFive 合作，把 Rust 软件栈与 SiFive IP 打包，面向汽车、工业与航空。匠芯创称 M7000 已进入近 50 家企业，在伺服驱动器与人形机器人关节批量供货。EE Times China 的专访把当前瓶颈归到软件长尾、测试验证与首批客户。</p>
+
+<p>口径上留四处余地。香山的 Fork 数是 2020 年建仓以来的累计值，100 万颗是团队目标，不是交付数据。riscv100 的 LLVM 记录日期早于巡检日，属补录。AGM AG32 的资料最早见于 2023 年，CNX 也说明它不是新产品。匠芯创的客户数与性能数字来自公司口径。</p>
+
+<h2 id="附录">附录</h2>
+
+<h3 id="完整信源清单">完整信源清单</h3>
+
+<ul>
+  <li><strong>[1]</strong> 香山官方文档：GitHub 主仓库 Fork 数突破 1000 — <a href="https://docs.xiangshan.cc/zh-cn/latest/blog/2026/12/14/news-xiangshan-1000forks/">https://docs.xiangshan.cc/zh-cn/latest/blog/2026/12/14/news-xiangshan-1000forks/</a></li>
+  <li><strong>[2]</strong> 新浪财经 / 量子位：国产 RISC-V 大核「香山」喜迎 1000 Fork 里程碑 — <a href="https://finance.sina.com.cn/wm/2026-12-15/doc-inkefhim2150081.shtml">https://finance.sina.com.cn/wm/2026-12-15/doc-inkefhim2150081.shtml</a></li>
+  <li><strong>[3]</strong> riscv100.top 跨架构 SPEC CPU2006 榜单 — <a href="https://riscv100.top/cross-arch/spec06/">https://riscv100.top/cross-arch/spec06/</a></li>
+  <li><strong>[4]</strong> riscv100.top RISC-V SPEC CPU2006 榜单 — <a href="https://riscv100.top/riscv/spec06/">https://riscv100.top/riscv/spec06/</a></li>
+  <li><strong>[5]</strong> ESP-IDF master 提交 — <a href="https://github.com/espressif/esp-idf/commits/master">https://github.com/espressif/esp-idf/commits/master</a></li>
+  <li><strong>[6]</strong> ESP-IDF riscv_trace_streaming 合并提交 — <a href="https://github.com/espressif/esp-idf/commit/6f1821c88b72a27cd9972eb810c411e4c2189c8d">https://github.com/espressif/esp-idf/commit/6f1821c88b72a27cd9972eb810c411e4c2189c8d</a></li>
+  <li><strong>[7]</strong> CORE-V CVA6 main 提交 — <a href="https://github.com/openhwfoundation/cva6/commits/main">https://github.com/openhwfoundation/cva6/commits/main</a></li>
+  <li><strong>[8]</strong> CORE-V CVA6 #3876 — <a href="https://github.com/openhwfoundation/cva6/pull/3876">https://github.com/openhwfoundation/cva6/pull/3876</a></li>
+  <li><strong>[9]</strong> CORE-V CVA6 #3870 — <a href="https://github.com/openhwfoundation/cva6/pull/3870">https://github.com/openhwfoundation/cva6/pull/3870</a></li>
+  <li><strong>[10]</strong> CORE-V CVA6 #3871 — <a href="https://github.com/openhwfoundation/cva6/pull/3871">https://github.com/openhwfoundation/cva6/pull/3871</a></li>
+  <li><strong>[11]</strong> CORE-V CVA6 #3875 — <a href="https://github.com/openhwfoundation/cva6/pull/3875">https://github.com/openhwfoundation/cva6/pull/3875</a></li>
+  <li><strong>[12]</strong> CORE-V CVA6 #3805 — <a href="https://github.com/openhwfoundation/cva6/pull/3805">https://github.com/openhwfoundation/cva6/pull/3805</a></li>
+  <li><strong>[13]</strong> CORE-V CVA6 #3879 — <a href="https://github.com/openhwfoundation/cva6/pull/3879">https://github.com/openhwfoundation/cva6/pull/3879</a></li>
+  <li><strong>[14]</strong> CORE-V CVA6 #3546 — <a href="https://github.com/openhwfoundation/cva6/pull/3546">https://github.com/openhwfoundation/cva6/pull/3546</a></li>
+  <li><strong>[15]</strong> openRuyi RAVA_ROOTFS 提交 — <a href="https://github.com/openRuyi-Project/RAVA_ROOTFS/commit/7e4784ecc7940d62f20989ff2364d63b07092085">https://github.com/openRuyi-Project/RAVA_ROOTFS/commit/7e4784ecc7940d62f20989ff2364d63b07092085</a></li>
+  <li><strong>[16]</strong> openRuyi kiwi-image 提交 — <a href="https://github.com/openRuyi-Project/kiwi-image/commit/88028d8829e03e10e9a320589e980e1284b2f2bf">https://github.com/openRuyi-Project/kiwi-image/commit/88028d8829e03e10e9a320589e980e1284b2f2bf</a></li>
+  <li><strong>[17]</strong> openRuyi go2spec 提交 — <a href="https://github.com/openRuyi-Project/go2spec/commit/28388a24214adb6158f8c943f52616d712bb9c70">https://github.com/openRuyi-Project/go2spec/commit/28388a24214adb6158f8c943f52616d712bb9c70</a></li>
+  <li><strong>[18]</strong> openRuyi homepage 提交 — <a href="https://github.com/openRuyi-Project/homepage/commit/b679b18bd685196e8ac7317d98cb686e92bb8891">https://github.com/openRuyi-Project/homepage/commit/b679b18bd685196e8ac7317d98cb686e92bb8891</a></li>
+  <li><strong>[19]</strong> Hacker News：Show HN NAK — <a href="https://news.ycombinator.com/item?id=50904484">https://news.ycombinator.com/item?id=50904484</a></li>
+  <li><strong>[20]</strong> NAK 介绍文章 — <a href="https://petros-papatheodorou.dev/writing/nak/introducing-nak/">https://petros-papatheodorou.dev/writing/nak/introducing-nak/</a></li>
+  <li><strong>[21]</strong> CNX Software：AGM Micro AG32 — <a href="https://www.cnx-software.com/2026/12/15/agm-micro-ag32-a-248-mhz-risc-v-mcu-with-cpld-programmable-logic-optional-8mb-psram/">https://www.cnx-software.com/2026/12/15/agm-micro-ag32-a-248-mhz-risc-v-mcu-with-cpld-programmable-logic-optional-8mb-psram/</a></li>
+  <li><strong>[22]</strong> AGMCU GitHub 仓库 — <a href="https://github.com/AGMCU/AGMCU">https://github.com/AGMCU/AGMCU</a></li>
+  <li><strong>[23]</strong> CXOToday：Bosch TrusteD-V 与 SiFive 合作 — <a href="https://cxotoday.com/media-coverage/bosch-global-software-technologies-trusted-v-collaborates-with-sifive-to-advance-risc-v-adoption-in-safety-and-security-critical-markets">https://cxotoday.com/media-coverage/bosch-global-software-technologies-trusted-v-collaborates-with-sifive-to-advance-risc-v-adoption-in-safety-and-security-critical-markets</a></li>
+  <li><strong>[24]</strong> ET：Bosch, SiFive partner to advance RISC-V in safety-critical sectors — <a href="https://electronics.economictimes.indiatimes.com/news/semiconductors/bosch-sifive-partner-to-advance-risc-v-in-safety-critical-sectors/136748319">https://electronics.economictimes.indiatimes.com/news/semiconductors/bosch-sifive-partner-to-advance-risc-v-in-safety-critical-sectors/136748319</a></li>
+  <li><strong>[25]</strong> Machine Maker：Bosch and SiFive Collaborate — <a href="https://themachinemaker.com/news/bosch-and-sifive-collaborate-to-advance-risc-v-solutions-for-critical-industries">https://themachinemaker.com/news/bosch-and-sifive-collaborate-to-advance-risc-v-solutions-for-critical-industries</a></li>
+  <li><strong>[26]</strong> 电子工程专辑：RISC-V 的竞争进入深水区 — <a href="https://www.eet-china.com/mp/a546796.html">https://www.eet-china.com/mp/a546796.html</a></li>
+  <li><strong>[27]</strong> IT 时代网 / 搜狐：匠芯创 RISC-V 工业控制芯片规模化落地 — <a href="https://www.sohu.com/a/1114973130_121423427">https://www.sohu.com/a/1114973130_121423427</a></li>
+  <li><strong>[28]</strong> XUANTIE-RV/damo-rv-priv-ats #44 — <a href="https://github.com/XUANTIE-RV/damo-rv-priv-ats/pull/44">https://github.com/XUANTIE-RV/damo-rv-priv-ats/pull/44</a></li>
+  <li><strong>[29]</strong> damo-rv-priv-ats 提交 — <a href="https://github.com/XUANTIE-RV/damo-rv-priv-ats/commit/9f364b35f5391d4228dd28ed410151eb949506da">https://github.com/XUANTIE-RV/damo-rv-priv-ats/commit/9f364b35f5391d4228dd28ed410151eb949506da</a></li>
+  <li><strong>[30]</strong> spacemit-com/llama.cpp #113 — <a href="https://github.com/spacemit-com/llama.cpp/pull/113">https://github.com/spacemit-com/llama.cpp/pull/113</a></li>
+  <li><strong>[31]</strong> spacemit-com/model-zoo-vlm #5 — <a href="https://github.com/spacemit-com/model-zoo-vlm/pull/5">https://github.com/spacemit-com/model-zoo-vlm/pull/5</a></li>
+  <li><strong>[32]</strong> spacemit-com/model_zoo_rl #20 — <a href="https://github.com/spacemit-com/model_zoo_rl/pull/20">https://github.com/spacemit-com/model_zoo_rl/pull/20</a></li>
+  <li><strong>[33]</strong> spacemit-com/docs-ros #248 — <a href="https://github.com/spacemit-com/docs-ros/pull/248">https://github.com/spacemit-com/docs-ros/pull/248</a></li>
+  <li><strong>[34]</strong> spacemit-com/ai-sdk 提交 — <a href="https://github.com/spacemit-com/ai-sdk/commits/main">https://github.com/spacemit-com/ai-sdk/commits/main</a></li>
+  <li><strong>[35]</strong> spacemit-robotics/perception #16 — <a href="https://github.com/spacemit-robotics/perception/pull/16">https://github.com/spacemit-robotics/perception/pull/16</a></li>
+  <li><strong>[36]</strong> spacemit-robotics/perception #17 — <a href="https://github.com/spacemit-robotics/perception/pull/17">https://github.com/spacemit-robotics/perception/pull/17</a></li>
+</ul>
+
+<h3 id="信源核查表">信源核查表</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>信源</th>
+      <th>结果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Google News</td>
+      <td>有命中</td>
+    </tr>
+    <tr>
+      <td>Phoronix</td>
+      <td>无相关</td>
+    </tr>
+    <tr>
+      <td>CNX</td>
+      <td>1 条</td>
+    </tr>
+    <tr>
+      <td>LinuxGizmos</td>
+      <td>无相关</td>
+    </tr>
+    <tr>
+      <td>riscv.org</td>
+      <td>无新增</td>
+    </tr>
+    <tr>
+      <td>riscv100.top</td>
+      <td>1 条补录</td>
+    </tr>
+    <tr>
+      <td>GitHub 组织</td>
+      <td>多仓推送</td>
+    </tr>
+    <tr>
+      <td>openRuyi 新闻页</td>
+      <td>无新版本</td>
+    </tr>
+    <tr>
+      <td>会员官网</td>
+      <td>391 家无实质更新</td>
+    </tr>
+  </tbody>
+</table>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ch/post.html#news-list" class="btn btn-main news-list-link">返回新闻列表</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>联系我们</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>邮箱:</strong> contact@kubuds.cn<br>
+            <strong>地址:</strong> 上海市宝山区高逸路88号1幢1层108室<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>链接</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-4 col-md-4 ">
+          <h4>关注我们</h4>
+          <img src="/assets/img/contact/qrcode_wechat_public_account_100px.webp" class="img-fluid text-left"
+            alt="weixin_public_qrcode">
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 上海苦芽科技有限公司</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>

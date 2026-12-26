@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="上海苦芽科技有限公司">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v" href="/rss/risc-v.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v · 周报" href="/rss/risc-v/weekly.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ch/index.html">苦芽</a></h2> -->
+      <a class="navbar-brand" href="/ch/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ch/">首页</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">服务与支持 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ch/service/simulator.html">模拟器</a></li>
+              <li><a class="dropdown-item" href="/ch/service/os.html">操作系统</a></li>
+              <li><a class="dropdown-item" href="/ch/service/toolchain.html">软件工具链</a></li>
+              <li><a class="dropdown-item" href="/ch/service/chip.html">嵌入式芯片</a></li>
+
+              <li><a class="dropdown-item" href="/ch/service/ide.html">集成开发环境</a></li>
+              <li><a class="dropdown-item" href="/ch/service/aisys.html">AI软件栈服务</a></li>
+              <li><a class="dropdown-item" href="/ch/service/consultation.html">专家咨询</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">解决方案 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ch/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ch/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ch/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ch/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">社区 <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ch/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ch/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ch/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ch/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ch/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ch/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ch/post.html" style="white-space: nowrap;">新闻与活动</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ch/about.html" style="white-space: nowrap;">关于我们</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ch/career.html">招贤纳士</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              中文 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/risc-v/weekly/2026/W50.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/risc-v/weekly/2026/W50.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/risc-v/weekly/2026/W50.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ko/risc-v/weekly/2026/W50.html">
+                  한국어</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/risc-v/weekly/2026/W50.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RISC-V周报（2026-12-07 ~ 2026-12-11） - 苦芽</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ch/">首页</a></li>
+                                <li class="breadcrumb-item"><a href="/ch/post.html#news-list" class="news-list-link">新闻与活动</a>
+                                </li>
+                                <li class="breadcrumb-item active">RISC-V周报（2026-12-07 ~ 2026-12-11）</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RISC-V周报（2026-12-07 ~ 2026-12-11）</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-11</span>
+                                    <span class="post-author">苦芽科技</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>报告周期</strong>：2026-12-07 至 2026-12-11（本周五个工作日）</p>
+
+<hr />
+
+<h2 id="第一部分--简报">第一部分 · 简报</h2>
+
+<blockquote>
+  <p>本节为本周要点筛选，默认 800 字以内（本期 798 字）；完整条目、逐笔清单与信源见第二部分存档。</p>
+</blockquote>
+
+<p>本周 RISC-V 的进展集中在产业大会、标准落地与发行版收口，另有香山昆明湖 V3 的 SPEC 成绩上线。</p>
+
+<ul>
+  <li><strong>产业大会交底</strong>：12-10 至 11 上海张江，到会 1600 余人；发布年度产品与方案、产业路线图、开放算力平台；报告称 RISC-V 已占全球处理器市场 25%，2027 年出货 500 亿颗，2028 年服务器渗透率 15%。</li>
+  <li><strong>标准与测评落地</strong>：标准社区首批 6 项团体标准（9-10 起实施），12 款产品参测；兼容性含平头哥 TH1520、赛昉 JH-B100、蓝芯 LX500，性能含达摩院 C950、A210、奕斯伟 EIC7702。</li>
+  <li><strong>服务器操作系统</strong>：中兴新支点 CGSL V7.04 发布，称国内首个 RISC-V 商用服务器 OS，支持 RVA23 并对珠峰 200 调优，编译器提升 17%；中兴把 All in RISC-V 定为主战略。</li>
+  <li><strong>发行版统一基线</strong>：RevyOS 7.3 用一份 Debian defconfig 覆盖 8 个 SoC 家族，含知合 A210、奕斯伟 EIC7700、超睿 DP1000；openRuyi 次日打出 7.3.8-3，两条仓基线对齐。</li>
+  <li><strong>榜单新记录</strong>：riscv100.top 公布昆明湖 V3 RTL 的 SPEC CPU2006 Speed，XSCC 2.0 的 int 23.533、fp 26.756，较 XSCC 1.1 提升 25.5% 与 24.1%；另有 K3 X100 一条补录。</li>
+  <li><strong>端侧进产品规格</strong>：Purism Librem 5 v2 改用进迭 K3（RVA23、8 核、1599 美元不变）；全志 V883 用 4 颗 C907 加 1 颗 E907 做工业视觉；倪光南称 K3 与 A210 经 6 个月机器人验证。</li>
+  <li><strong>云端整柜</strong>：奕行 32 PFLOPS 单柜、9 月交付 64 节点超节点；InspireSemi 1536 核芯片进台积电制造。</li>
+</ul>
+
+<p><strong>本周判断</strong>：份额与出货已成共识，产值与交付才是下一道坎。可核对节点是珠峰 200 年底发布、路线图时间表与开放算力平台首批名单。</p>
+
+<hr />
+
+<h2 id="第二部分--存档">第二部分 · 存档</h2>
+
+<blockquote>
+  <p>以下为本周完整正文，结构、口径与往期周报一致；简报中的每条判断都可以在这里找到逐条依据与信源。</p>
+</blockquote>
+
+<p><strong>素材来源</strong>：本周 5 期 RISC-V 日报，日期为 2026-12-07 至 2026-12-11。其中 12-07 为周一 72 小时窗口，覆盖 12-04 05:00 起，故部分条目日期早于周一，正文已标注。其余四期各为 24 小时窗口。另有 GitHub 组织与重点仓库 168 小时核查、openRuyi 双源核查、会员企业官网巡检与 riscv100.top 现场复核作为补强。</p>
+
+<p><strong>编制说明</strong>：条目事实、版本号与日期取自上述日报原文或本次实测核查。厂商口径、单一来源与未经第三方验证的数字，正文逐条注明。周期结束后的动作单列在附录，不计入正文。</p>
+
+<h2 id="risc-v-100-榜单本周动态">RISC-V 100 榜单本周动态</h2>
+
+<p>本周 riscv100.top 判为显著变化。12 月 11 日的 What’s New 新增两条公告，公布香山昆明湖 V3 RTL 的 SPEC CPU2006 Speed 成绩。跨架构与 RISC-V 两个频道同时上线三条记录，记录日期均为 2026-12-04。</p>
+
+<p>第一条记录，团队为香山编译器团队（XSCC），编译器组合是 XSCC 2.0 on XiangShan-KMHv3，分数 int 23.533、fp 26.756，口径 Speed/Base/GHz，状态 completed。较该平台上一记录（2026-06-14，XSCC 1.1），int 提升 25.5%，fp 提升 24.1%。</p>
+
+<p>第二条记录，XSCC 1.1 on OpenXiangShan-KMHv3-3c75c53c9，分数 int 23.056、fp 26.361。脚本以同日 GCC 16.1.0 记录为基数，给出 int +13.1%、fp +6.4%。</p>
+
+<p>第三条记录，团队为 GCC 社区与香山，编译器 GCC 16.1.0 on OpenXiangShan-KMHv3-3c75c53c9，分数 int 20.383、fp 24.772。脚本未给出该条的对比基数。</p>
+
+<p>另有一条补录。12 月 8 日，What’s New 报出 SpacemiT X100 的 GCC 16.1.0 SPEC CPU2026 Rate（8 copies），记录日期 2026-11-01，int 2.617、fp 2.4。脚本以同平台 2026-10-10 的 XSCC 2.0 记录为基数，给出 int +523.1%、fp +408.5%。两条记录的编译器与口径不同，百分比只作记录索引。</p>
+
+<p>其余方面本周无变化：委员会无增删，SPEC CPU2017 榜单无新记录。</p>
+
+<p><strong>日期</strong>：2026-12-04、2026-11-01　<strong>来源</strong>：<a href="https://riscv100.top/cross-arch/spec06/">https://riscv100.top/cross-arch/spec06/</a>、<a href="https://riscv100.top/riscv/spec06/">https://riscv100.top/riscv/spec06/</a>、<a href="https://riscv100.top/cross-arch/spec26/">https://riscv100.top/cross-arch/spec26/</a>。</p>
+
+<h2 id="一本周要闻">一、本周要闻</h2>
+
+<h3 id="2026-risc-v-产业发展大会在沪开幕给出-25-份额与-500-亿颗出货预测12-10">2026 RISC-V 产业发展大会在沪开幕，给出 25% 份额与 500 亿颗出货预测（12-10）</h3>
+
+<p>12 月 10 日，2026 RISC-V 产业发展大会在上海张江科学会堂开幕。会期两天，主办方为中电标协 RISC-V 工委会与上海张江高科技园区开发股份有限公司。现场到会超过 1600 人。</p>
+
+<p>工信部电子信息司司长杨旭东、上海市政府副秘书长张英到会致辞。杨旭东把路径概括为标准筑基、创新引领、应用兑现、协同共赢。张英提到上海已设 RISC-V 生态街区，并成立上海开放处理器产业创新中心。</p>
+
+<p>大会集中发布三项年度成果：2026 年度 RISC-V 产品与解决方案、RISC-V 产业路线图、RISC-V 开放算力平台。</p>
+
+<p>《中国 RISC-V 产业发展研究报告（2026）》给出三组坐标。RISC-V 已占全球处理器市场 25% 的份额。2027 年全球年出货量预计达 500 亿颗。2028 年服务器领域渗透率有望达到 15%。</p>
+
+<p>产品征集共形成 39 项年度产品与解决方案，分属五个类别。工委会执行秘书长周萌说，芯片、整机、软件三个层次都已成规模，RISC-V 正从嵌入式走向云边端。</p>
+
+<p>RISE 亚太站点共建同日在会上启动。参与方为中国科学院软件研究所、上海开放处理器产业创新中心与达摩院（上海）科技有限公司。</p>
+
+<p>开放算力平台由工委会牵头，联合芯片、整机、基础软件、应用系统与测试评估各方。定位是面向全球开源生态开放接入的算力基础设施，并规划以国际站点互联接入全球开发者网络。</p>
+
+<p>会议议程含 1 天主论坛、9 场分论坛与 2000 平方米展区，专题报告超过 100 场。</p>
+
+<p>判断：份额、出货与渗透率三组数字均出自工委会口径，尚无第三方复核。可核对的下一步是路线图的时间表，以及开放算力平台的首批接入名单。</p>
+
+<p><strong>日期</strong>：2026-12-10　<strong>来源</strong>：<a href="https://www.cls.cn/detail/2559081">https://www.cls.cn/detail/2559081</a>。另见：<a href="https://www.jfdaily.com/sgh/detail?id=4109751">https://www.jfdaily.com/sgh/detail?id=4109751</a>。另见：<a href="https://www.laoyaoba.com/n/1154415">https://www.laoyaoba.com/n/1154415</a>。</p>
+
+<h3 id="risc-v-标准社区发布首批-6-项团体标准12-款产品参测12-10">RISC-V 标准社区发布首批 6 项团体标准，12 款产品参测（12-10）</h3>
+
+<p>12 月 10 日，工委会牵头建设的 RISC-V 标准社区在沪发布。首批纳入 6 项团体标准，均自今年 9 月 10 日起实施。范围含芯片兼容性、性能、可靠性和安全性测试，以及芯片企业与 IP 核企业能力评价。</p>
+
+<p>兼容性测试与高性能处理器产品测试各有 6 款产品参测。平头哥 TH1520、赛昉科技 JH-B100、蓝芯算力 LX500 进入兼容性测试。达摩院 C950、A210 与奕斯伟计算 EIC7702 进入性能测试。</p>
+
+<p>判断：标准文本落地比发布会更难。这次给出的是可参测的产品名单与实施日期，属可核对的部分。性能测试的基准、工况与报告是否公开，决定这套标准能不能被下游采信。</p>
+
+<p><strong>日期</strong>：2026-12-10　<strong>来源</strong>：<a href="https://www.cls.cn/detail/2559081">https://www.cls.cn/detail/2559081</a>。另见：<a href="https://www.doit.com.cn/itnews/879599421775941.html">https://www.doit.com.cn/itnews/879599421775941.html</a>。</p>
+
+<h3 id="中兴新支点-cgsl-v704-发布把-all-in-risc-v-定为主战略12-0812-10">中兴新支点 CGSL V7.04 发布，把 All in RISC-V 定为主战略（12-08、12-10）</h3>
+
+<p>12 月 8 日，IT之家、快科技等报道，中兴通讯的新支点服务器操作系统 NewStart CGSL V7.04 正式发布。报道称其是国内首个面向 RISC-V 架构的商用服务器操作系统。</p>
+
+<p>版本原生兼容 x86_64、aarch64 与 RISC-V 三种架构，完整支持 RISC-V RVA23 规范。中兴与自研 RISC-V 处理器珠峰 200 做了联合调优，针对内核做微架构级代码生成优化，支持自定义指令与指令融合。官方给出的自研编译器性能提升为 17%，并对核心计算函数做了向量化改造。</p>
+
+<p>虚拟化侧补强了 RISC-V 的虚拟化栈，面向云平台与智算集群。公开资料给出的落点包括政务云、能源电力、金融与交通，其中南方电网的全栈信创千卡智算中心采用该操作系统承载算力调度。</p>
+
+<p>12 月 10 日，中兴通讯副总裁唐雄在会上宣布，公司把 All in RISC-V 确立为芯片领域最主要的战略。现有全场景应用都要提前完成 RISC-V 适配。端侧与云侧并行推进，云端 AI 被点名为必须拿下的战场。</p>
+
+<p>砺睿微的珠峰 200 在 10 月首次展出，基于 RVA23，支持 Hypervisor、AIA 与 RVV 1.0。目标负载含 Agent CPU 集群、推理超节点 Host CPU 与企业级智算混合推理，预计年底正式发布。自研 RISC-V 内核的定海 DPU 已在运营商、政企与互联网规模化商用。</p>
+
+<p>需要说明的是，「国内首个」出自报道引述的公开信息，尚无第三方逐项核验。</p>
+
+<p>判断：操作系统与芯片同厂协同，是这条消息的实际内容。编译器 +17% 与向量化改造属厂商口径。可核对的是珠峰 200 年底发布时的规格，以及 CGSL 在第三方整机上的安装验证。</p>
+
+<p><strong>日期</strong>：2026-12-08、2026-12-10　<strong>来源</strong>：<a href="https://news.mydrivers.com/1/1171/1171734.htm">https://news.mydrivers.com/1/1171/1171734.htm</a>。另见：<a href="https://www.cww.net.cn/article?id=618625">https://www.cww.net.cn/article?id=618625</a>。</p>
+
+<h3 id="purism-把-librem-5-v2-换成进迭-k3rva23-写进手机产品规格12-03">Purism 把 Librem 5 v2 换成进迭 K3，RVA23 写进手机产品规格（12-03）</h3>
+
+<p>12 月 3 日，Purism 发布新闻稿，宣布 Librem 5 v2 采用进迭时空的 K3（RVA23）处理器，替换原定的 K1，售价不变。中英文媒体在 12 月 5 日至 7 日集中跟进。</p>
+
+<p>新闻稿给出的产品逻辑是双模式。电池供电时，移动模式只用 8 颗 X100 核中的 4 颗。接上坞站进入桌面模式后，放开全部 8 个核。Purism 的 CTO Jonathon Hall 称，K3 让公司向更强的 RISC-V 平台推进，同时保持价格不变。</p>
+
+<p>K3 的硬件口径可参照 Phoronix 的实机评测。该机为 8 个 X100 通用核，最高 2.4GHz，符合 RVA23；另有 8 个 A100 AI 核，标称约 60 TOPS；内存按厂商资料最高 32GB LPDDR5。</p>
+
+<p>12 月 7 日的后续报道补了三处细节。电池容量从 3500mAh 提到 4500mAh。众筹截止到 2027 年 2 月 15 日，目标 2500 台，交付目标为 2028 年 4 月至 5 月。价格维持 1599 美元，机身保留三个物理断电开关。</p>
+
+<p>判断：在公开可查的 Linux 手机计划里，这是第一次把 RVA23 级芯片写进产品规格。可核对的下一步，是 Purism 会不会给出 K3 板卡的图形与调制解调器支持清单。</p>
+
+<p><strong>日期</strong>：2026-12-03　<strong>来源</strong>：<a href="https://puri.sm/posts/purism-to-bring-risc-v-k3-to-the-librem-5-v2-at-no-additional-cost/">https://puri.sm/posts/purism-to-bring-risc-v-k3-to-the-librem-5-v2-at-no-additional-cost/</a>。另见：<a href="https://www.phoronix.com/review/spacemit-k3-pico-itx">https://www.phoronix.com/review/spacemit-k3-pico-itx</a>。</p>
+
+<h3 id="revyos-73-分支改用统一-debian-defconfig一次覆盖-8-个-soc-家族12-07">RevyOS 7.3 分支改用统一 Debian defconfig，一次覆盖 8 个 SoC 家族（12-07）</h3>
+
+<p>12 月 7 日晚，RevyOS 的 linux 仓库在 revyos/7.3.y 分支推入 20 个提交，时间集中在 23:16。</p>
+
+<p>提交分三组：内核配置、Debian 打包与厂商补丁。配置组新增 debian_defconfig，逐项打开各平台支持。列入的平台有知合 A210、奕斯伟 EIC7700、超睿 DP1000、进迭 SpacemiT K3 与 K1、玄铁 TH1520、算能 SG2042 与 SG2044。另有 Picoheart errata、ARM SCMI 与 linuxboot 配置。</p>
+
+<p>EFI framebuffer 切到 efidrm，并启用对应的 DRM 选项。CI 组新增交叉与原生两种构建。</p>
+
+<p>同批还有三条带 RUYI 前缀的内核补丁。其一，riscv 的 cpufeature 在 srmcfg 不可访问时禁用 Ssqosid。其二，RISC-V KVM 不再信任进迭 SpacemiT X100 上报的 HTVAL。其三，奕斯伟的 DTS 为 HiFive Premier P550 补上 1.6 GHz 的 CPU OPP。</p>
+
+<p>12 月 8 日 14:45，openRuyi 的 linux 仓库打出 ruyi/v7.3.8-3 标签。同一分钟，RevyOS 的 7.3 分支用同一批 20 个提交重新落地。两条仓的 7.3 基线已完成对齐。</p>
+
+<p>判断：一份配置覆盖 8 个 SoC 家族，把平台支持从分支改成配置项，下游做镜像的成本会降。实际效果取决于 CI 是否覆盖各平台的启动与外设，目前公开的只有构建两种。</p>
+
+<p><strong>日期</strong>：2026-12-07、2026-12-08　<strong>来源</strong>：<a href="https://github.com/revyos/linux/commits/revyos/7.3.y">https://github.com/revyos/linux/commits/revyos/7.3.y</a>。另见：<a href="https://github.com/openRuyi-Project/linux/tags">https://github.com/openRuyi-Project/linux/tags</a>。</p>
+
+<h3 id="芯明与奕斯伟计算共建-risc-v-物理-ai-开发底座12-09">芯明与奕斯伟计算共建 RISC-V 物理 AI 开发底座（12-09）</h3>
+
+<p>12 月 9 日，芯明智能科技有限公司与北京奕斯伟计算技术股份有限公司宣布战略合作。方向是共建 RISC-V 物理 AI 开发底座。</p>
+
+<p>双方划了四个合作方向：联合定义 RISC-V 机器人系统方案、RISC-V 平台适配与优化、场景化联合参考设计、供应链协同与生态共建。</p>
+
+<p>方案口径是“RISC-V 主控 + 端侧空间感知”。奕斯伟计算出 RISC-V 芯片与算力平台，芯明出 3D 深度感知、SLAM 与端侧 AI 的芯片和模组。</p>
+
+<p>场景点名了四类：商用清洁、家庭服务、智能割草、仓储物流。双方会出参考设计与功能样机，并附接口、性能指标与配置清单。适配层面由联合技术小组负责，范围含设备驱动、板级支持包与 SDK。</p>
+
+<p>两家给出的动机是现状中的重复适配。机器人厂商通常分别开发感知模组和主控平台，感知数据要经多次搬运与转换才进主控。</p>
+
+<p>判断：这次合作把国产 RISC-V 主控的竞争点从芯片参数推到系统方案。依据是四个方向里有三个落在驱动、BSP、SDK 与参考设计上，芯片供货只是其中一环。可核对的是样机时间表与首批采用方。</p>
+
+<p><strong>日期</strong>：2026-12-09　<strong>来源</strong>：<a href="https://news.pedaily.cn/20261209/145197.shtml">https://news.pedaily.cn/20261209/145197.shtml</a>。另见：<a href="http://www.investorscn.com/2026/12/09/138749">http://www.investorscn.com/2026/12/09/138749</a>。</p>
+
+<h3 id="openkylinlinux-riscv64-原生包四个月从-2-个到-810-个12-08">openKylin：linux-riscv64 原生包四个月从 2 个到 810 个（12-08）</h3>
+
+<p>12 月 8 日，openKylin 发布消息，RISC-V 国际基金会的官方周刊把 openKylin 与 RISE、conda-forge 的合作列为重点报道。</p>
+
+<p>数据截至 2026 年 11 月：linux-riscv64 平台的原生软件包从 2 个增至 810 个，累计 3416 个二进制产物；44 项代码改进已合入上游，另有 13 项在审。</p>
+
+<p>硬件侧由超睿 UR-DP1000 平台提供原生构建与测试资源。openKylin 给出的例子是 coreutils 的原生构建耗时从 1826 秒降到 603 秒。</p>
+
+<p>判断：810 个包是社区口径的累计数，关键在覆盖了哪些桌面与开发依赖。构建耗时下降说明原生构建链可用，还不等于发行版整体可用。</p>
+
+<p><strong>日期</strong>：2026-12-08　<strong>来源</strong>：<a href="https://www.openkylin.top/news/4258-cn.html">https://www.openkylin.top/news/4258-cn.html</a>。</p>
+
+<h2 id="二指令集与架构生态">二、指令集与架构生态</h2>
+
+<h3 id="香山一周约-35-笔rob-重构tracertl-前端与访存时序收口">香山一周约 35 笔：ROB 重构、TraceRTL 前端与访存时序收口</h3>
+
+<p>12 月 7 日至 11 日，XiangShan 主仓在 kunminghu-v3 分支合计约 35 笔提交，按日集中在访存、提交与前端三条路径。</p>
+
+<p>12 月 7 日 1 笔，改 CSR 侧 hvictl 对 VS 中断注入的处理，提交标题列出 IID 0、2、6、10 等编号。</p>
+
+<p>12 月 8 日 9 笔，集中在访存路径。dcache 在多拍 refill 时关闭 probe 窗口；MDP 为 NO_SPEC_LOAD 找更老的 store；MMU 修正 L3 页缓存替换。另有 LoadUnit 保留 prefetch.w 的写意图，StoreQueue 对齐 VSQ 退休请求数，以及用 clang 构建 xspdb 的 CI 改动。</p>
+
+<p>12 月 9 日 14 笔，主体是 ROB 重构，共 9 笔。改动整理提交头、退休指针、写回输入与异常控制，并移除出队冲刷后的三周期提交停顿。另有两处修正：minstret 不再把写 CSR 的指令本身计入；GSIM 的 rtc_clock 改用 ClockGate 生成，保持计时速率。</p>
+
+<p>12 月 10 日 4 笔，dcache 的 misstrack 逻辑重构（#7120），提交说明写的是改善时序与面积；missqueue 的 store 冲突检查改用并行流水寄存器。数据侧为 chiselDB 增加 GSIM 支持（#7154），xspdb 适配新的 xspcomm 运行时（#7149）。</p>
+
+<p>12 月 11 日 7 笔，最重的是 TraceRTL 跟踪驱动前端（#6774），为取指加了一条按迹驱动的通路。CSR 侧修了三处：GPA 展开按 vsatp Bare 模式门控；中断元数据改为随 ROB 传递（#7143）；dret 执行时不再更新 dcsr。访存侧优化 MissQueue 入队（#7180），并修 MDP 未发射 store 计算的溢出（#6990）。前端把 BPU 到 FTQ 的入队接口拓宽到多预测。</p>
+
+<p>判断：这一周的重点不是加功能，而是给后端收敛让路。ROB 重构去停顿、dcache 改时序、MissQueue 改流水，都是面积与频率的活。TraceRTL 则是把指令流变成可追踪对象，属验证基建。</p>
+
+<p><strong>日期</strong>：2026-12-07 至 2026-12-11　<strong>来源</strong>：<a href="https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3">https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3</a>。</p>
+
+<h3 id="香山验证链ame-补到-int4-与-tf32nemu-加-cfi-影子栈">香山验证链：AME 补到 INT4 与 TF32，NEMU 加 CFI 影子栈</h3>
+
+<p>12 月 7 日，NEMU 连补三条 AME 矩阵扩展：msetcfg 处校验 mcfg 编码（#1320），整数 mmacc 饱和时置 msat（#1322），mla 与 msa 族强制矩阵寄存器类（#1326）。</p>
+
+<p>12 月 8 日，NEMU 增加对打包 INT4 与 TF32 矩阵操作数的建模（#1329），并修向量载入陷阱在 vstart 非零时未置脏 VS 的问题（#1301）。difftest 同日跟进，验证打包 INT4、带保护的 FP16 与 TF32 归约。</p>
+
+<p>12 月 9 日，NEMU 增加 COVE 与 CFI 影子栈支持（#1211）。GEM5 的 xs-dev 分支推入 11 个提交，其中 matrix 模块实现 CUTE 执行后端（#1369），RISC-V 侧修 16 位输入的 RVV widening 转换（#1372）。difftest 为 chiselDB 增加 GSIM 支持（#1068）。</p>
+
+<p>12 月 10 日，difftest 推入 3 笔，都在 FPGA 与 Verilator 两条验证路径上。#1058 让较短的 FAST 执行回退到 SLOW，#1053 防止信号导致 XDMA 接收失步，#1073 抑制 Verilator 的 UNOPTTHREADS 告警。NEMU 把矩阵扩展的寄存器表述统一为 msync（#1334），属术语统一。</p>
+
+<p>12 月 11 日，difftest 增加影子栈指针同步（#1063），让 MMA 对齐 FPEv3 的浮点对齐（#1075），并去掉基于时间戳的模型清理（#1074）。NEMU 把矩阵扩展的 lite 配置改名为 minimal（#1336）。</p>
+
+<p>判断：AME 的工作从补指令走到补数据格式与归约语义，说明矩阵扩展的验证面在扩大。CFI 影子栈对应控制流完整性，是 RISC-V 进入服务器与车规场景的前置项。术语与配置改名属整理，不影响行为。</p>
+
+<p><strong>日期</strong>：2026-12-07 至 2026-12-11　<strong>来源</strong>：<a href="https://github.com/OpenXiangShan/NEMU/commits/master">https://github.com/OpenXiangShan/NEMU/commits/master</a>。另见：<a href="https://github.com/OpenXiangShan/difftest/commits/master">https://github.com/OpenXiangShan/difftest/commits/master</a>。另见：<a href="https://github.com/OpenXiangShan/GEM5/commits/xs-dev">https://github.com/OpenXiangShan/GEM5/commits/xs-dev</a>。</p>
+
+<h3 id="core-v-hpdcache修-scrubber-错误处理测试台启用自动擦洗12-09">CORE-V HPDcache：修 scrubber 错误处理，测试台启用自动擦洗（12-09）</h3>
+
+<p>12 月 9 日，openhwfoundation 的 cv-hpdcache 推入两笔提交。一笔修第一阶段由 scrubber 检出的错误处理路径，另一笔让测试台在配置支持时启用自动错误擦洗。</p>
+
+<p>该仓是 CORE-V 系列的高性能数据缓存 IP，默认分支为 master。</p>
+
+<p>判断：缓存 ECC 擦洗属长期运行可靠性的一部分。改动不大，但这类修复通常来自真实场景的告警路径，值得记录。</p>
+
+<p><strong>日期</strong>：2026-12-09　<strong>来源</strong>：<a href="https://github.com/openhwfoundation/cv-hpdcache/commit/963b0870c3d92d18a6a7477a6ad2db2a1f41ebc7">https://github.com/openhwfoundation/cv-hpdcache/commit/963b0870c3d92d18a6a7477a6ad2db2a1f41ebc7</a>。</p>
+
+<h3 id="玄铁测试集接入-github-actionszero_stage_boot-为-c920-v5-打开-lpe">玄铁：测试集接入 GitHub Actions，zero_stage_boot 为 C920 V5 打开 LPE</h3>
+
+<p>12 月 7 日，玄铁的 zero_stage_boot 仓库新增一条提交「C920V5: Enable LPE」。改动只有一行：在 setup_features() 里把 C920 V5 的 MHINT 掩码从 0x31ea12c 改为 0x31ea32c。</p>
+
+<p>该仓库是 OpenSBI 之前的处理器初始化代码，负责 DDR 初始化之后的 CSR 设置。它按各 hart 的 CPUID 版本分别初始化，因此支持 4 颗 C908 加 2 颗 C910 这类混合配置。</p>
+
+<p>12 月 9 日，damo-rv-ats 的 Makefile 加上 CROSS_COMPILE 工具链前缀（#10）。12 月 10 日，该仓合并 #13，为测试集加上 GitHub Actions CI。</p>
+
+<p>该仓是 DAMO RISC-V 架构测试集，采用自校验方式：每条用例内置软件金标准，与目标机结果逐元素比对。当前覆盖 667 个用例，包括 RVV 1.0 的整数、浮点与访存配置三组，以及 Zvbb、Zvbc、Zvkg、Zvkned、Zvknh、Zvksed、Zvksh 七个向量位操作与密码扩展。</p>
+
+<p>判断：把自校验测试集接进 CI，是把一次性验证变成常规回归。667 个用例的覆盖面已经可查，下一步看有没有对外发布的通过率与硬件清单。</p>
+
+<p><strong>日期</strong>：2026-12-07 至 2026-12-10　<strong>来源</strong>：<a href="https://github.com/XUANTIE-RV/zero_stage_boot/commits/master">https://github.com/XUANTIE-RV/zero_stage_boot/commits/master</a>。另见：<a href="https://github.com/XUANTIE-RV/damo-rv-ats">https://github.com/XUANTIE-RV/damo-rv-ats</a>。</p>
+
+<h2 id="三操作系统与发行版">三、操作系统与发行版</h2>
+
+<h3 id="openruyi-一周三层推进桌面栈rust-基础设施与-ai-栈">openRuyi 一周三层推进：桌面栈、Rust 基础设施与 AI 栈</h3>
+
+<p>12 月 4 日，openRuyi 打包仓出现一批 SPECS 提交，主体是 kf6 系列升到 KDE Frameworks 6.32.0。涉及 kirigami、ki18n、solid、sonnet、syntax-highlighting、qqc2-desktop-style、purpose、prison、threadweaver、syndication、baloo 等包。同一批里另有 libwebsockets 升到 5.1.0。</p>
+
+<p>12 月 7 日，llvm23 更新到 23.1.7。同一窗口新增一批 Rust 包：rustls 0.24.0-dev.1、rustls-webpki 0.104.0-alpha.7、rustls-pemfile 2 与 rustls-pki-types 1.15.1。SSH 侧补 ssh-key 0.7.0-rc.11、ssh-cipher 0.3 与 ssh-encoding 0.3。椭圆曲线侧补 p256、p384、p521 的 0.14 系列，以及 rsa 0.10.0-rc.18。</p>
+
+<p>12 月 8 日，新增 async-profiler，以及一批 Rust 数据库与 ORM 包：sqlx 0.9 系列、sea-query 1、sea-schema 0.18、sea-orm 2、libsqlite3-sys 0.30 等。次日中午又新增 easybox 与一串 QUIC、TLS 依赖。easybox 是 Rust 写的多调用工具箱，首发只启用 base32、md5sum、sha256sum 三个 applet。</p>
+
+<p>12 月 10 日晚至 11 日凌晨，llvm-snapshot 升到 20261204，python-torch 升到 2.15，torchvision 跟到 0.29.2。python-vllm 与 python-tilelang-ruyiai 两笔改动都指向 Python 3.15 适配。服务侧同批升级：haproxy 3.5.0、unbound 1.26.3（安全修复）、keepalived 2.4.3、dnsmasq 2.93、dhcpcd 10.5.3、dropbear 2026.94、librdkafka 2.16.0。</p>
+
+<p>判断：一周内桌面、系统基础设施与 AI 栈三层都有动作，节奏比上周更快。Python 3.15 的适配属提前量，说明 AI 栈的维护跟着上游解释器走。可核对的是 vLLM 与 TileLang 在 RISC-V 上的实测是否随版本更新。</p>
+
+<p><strong>日期</strong>：2026-12-04 至 2026-12-11　<strong>来源</strong>：<a href="https://github.com/openRuyi-Project/openRuyi/commits/main">https://github.com/openRuyi-Project/openRuyi/commits/main</a>。</p>
+
+<h3 id="openruyi-内核打出-738-3与-revyos-的-73-基线对齐">openRuyi 内核打出 7.3.8-3，与 RevyOS 的 7.3 基线对齐</h3>
+
+<p>12 月 8 日 14:45，openRuyi 的 linux 仓库新增 ruyi/v7.3.8-3 标签。12 月 7 日，同一仓库先打出 7.3.8-1 与 7.3.8-2；8 日再打 7.3.8-3。</p>
+
+<p>同一分钟，RevyOS 的 revyos/7.3.y 分支用 20 个提交重新落地。提交标题与上一期报告所列相同，仍以 debian_defconfig 与三家厂商补丁为主。从时间戳与提交标题看，两条仓的 7.3 基线已完成对齐。</p>
+
+<p>openRuyi 的 kernel-team-tools 同步把 TAG_NAME 提到 v7.3.8-3，manifest 增加 7.3.8-3 条目。</p>
+
+<p>判断：两个 RISC-V 发行版共用内核基线，是今年少见的协同动作。需要确认的是两边补丁集合是否完全一致，以及后续安全更新由谁先合。</p>
+
+<p><strong>日期</strong>：2026-12-07、2026-12-08　<strong>来源</strong>：<a href="https://github.com/openRuyi-Project/linux/tags">https://github.com/openRuyi-Project/linux/tags</a>。另见：<a href="https://github.com/openRuyi-Project/kernel-team-tools/commits/master">https://github.com/openRuyi-Project/kernel-team-tools/commits/master</a>。</p>
+
+<h3 id="进迭-k3-固件补-cppc-dvfsbianbu-发-409">进迭 K3 固件补 CPPC DVFS，Bianbu 发 4.0.9</h3>
+
+<p>12 月 8 日，进迭时空的 esos 仓库在 k3-br-v1.0.y 分支推入 20 个提交，时间集中在 16:31。主线是 K3 的电源与频率管理：CPPC 实现 CPU DVFS，支持 A100 簇，并按 hart 提供 CPPC 寄存器值；新增 MPS MP2973 多相供电控制器支持，修正其 VOUT_COMMAND 编码。其余改动包括把 CPU 时钟父节点标为 critical、I2C 传输超时重试、OSC14M 稳定等待上限，以及 AI Book 的单 regulator 配置。</p>
+
+<p>同日，docs-bianbu 仓库加入 Bianbu v4.0.9 发布说明（PR #122）。model-zoo-vision 新增 DINOv2 ViT-S/14 图像嵌入（PR #125），ai-sdk 同步更新 vision 子模块。llama.cpp 的 mtmd-backend 分支合并上游同步 PR #108。mpp 增加 AI/AO 音频采集、播放与重采样。</p>
+
+<p>判断：CPPC 是服务器与笔记本常见的电源管理接口。国产 SoC 把它做进固件，意味着整机可以做细粒度的功耗曲线，而不只靠内核调频。Bianbu 的更新偏模型与多媒体，属例行补位。</p>
+
+<p><strong>日期</strong>：2026-12-08　<strong>来源</strong>：<a href="https://github.com/spacemit-com/esos/commits/k3-br-v1.0.y">https://github.com/spacemit-com/esos/commits/k3-br-v1.0.y</a>。另见：<a href="https://github.com/spacemit-com/docs-bianbu/commits/main">https://github.com/spacemit-com/docs-bianbu/commits/main</a>。</p>
+
+<h2 id="四芯片与硬件">四、芯片与硬件</h2>
+
+<h3 id="云端两则奕行-32-pflops-单柜与-inspiresemi-1536-核进台积电">云端两则：奕行 32 PFLOPS 单柜与 InspireSemi 1536 核进台积电</h3>
+
+<p>12 月 8 日，IT时代网报道奕行智能的 RISC-V 云端 AI 芯片奕启 EvEpoch。其 X32 超节点把 32 张 E200-L 液冷模组在逻辑上整合为一套系统，单柜浮点算力 32 PFLOPS，总聚合带宽 25.6TB/s，时延为百纳秒级，支持数十至数千颗芯片全对等互联。公司的技术路线是 RISC-V 指令集加类 TPU 的 DSA 架构，首代 Epoch 芯片已在 2026 年第一季度规模量产。</p>
+
+<p>12 月 10 日，奕行智能董事长兼 CEO 刘珲在会上说，业界首个 RISC-V AI 算力超节点已于 9 月交付。该集群为 64 节点正交无背板结构，搭载 E200-L 液冷 OAM 模组，连接 64 颗 Epoch 芯片，芯片间为百纳秒级互联。按公司披露，集群建在河北石家庄一家运营商数据中心。</p>
+
+<p>12 月 8 日，InspireSemi 发布消息称，公司在 SC26 上正式发布 Thunderbird 加速平台。每颗芯片含 1,536 个 RISC-V 核，全部支持原生 FP64，单芯片 6 TFLOPS。公司称芯片上个月完成流片，目前已在台积电进入制造。A0 原型给出 80 GFLOPS/W 与平均 23 个时钟周期的延迟。首款旗舰卡放 4 颗芯片，最多 384GB 内存，合计 6,144 个核。</p>
+
+<p>判断：两条都把互联与功耗放在算力之前，这是与 GPU 路线竞争时必须回答的问题。数字均为厂商口径，未给出第三方复测与完整软件栈清单。</p>
+
+<p><strong>日期</strong>：2026-12-08、2026-12-10　<strong>来源</strong>：<a href="https://www.sohu.com/a/1111874075_121423427">https://www.sohu.com/a/1111874075_121423427</a>。另见：<a href="https://www.hpcwire.com/off-the-wire/inspiresemi-thunderbird-chip-in-production-at-tsmc-as-sc26-launch-doubles-customer-pipeline">https://www.hpcwire.com/off-the-wire/inspiresemi-thunderbird-chip-in-production-at-tsmc-as-sc26-launch-doubles-customer-pipeline</a>。</p>
+
+<h3 id="全志-v8834-核-c907-加-1-核-e9074-tops-npu-打工业视觉12-04">全志 V883：4 核 C907 加 1 核 E907，4 TOPS NPU 打工业视觉（12-04）</h3>
+
+<p>12 月 4 日，CNX Software 报道全志 V883 工业视觉 SoC。CPU 是 4 个玄铁 C907，最高 1.8GHz；另有一颗玄铁 E907 做 MCU，主频 600MHz。NPU 标称 4 TOPS（INT8），VPU 支持 H.265 4K@75fps 编码与 4K@60fps 解码。</p>
+
+<p>ISP 支持 4K@30 的 AI-ISP、多光谱融合、电子防抖、PDAF 与 3F-WDR/LOFIC。接口侧有 USB 3.1、千兆网、2 路 CAN FD、10 路 UART。AHD 输入最多 8 路 1080p 或 16 路 720p。另有 V883M 变体，据 SBCWiki 的整理，NPU 3 TOPS，与 V883P 引脚兼容。软件走 Tina Linux。</p>
+
+<p>判断：这是玄铁 C907 在国产视觉 SoC 里的一次批量落地。应用核与 MCU 都用 RISC-V，省掉一颗外挂 MCU，BOM 与固件都更简单。可核对的是量产时间，以及 C907 的向量能力在 ISP 与 NPU 之间怎么分工。</p>
+
+<p><strong>日期</strong>：2026-12-04　<strong>来源</strong>：<a href="https://www.cnx-software.com/2026/12/04/allwinner-v883-soc-features-five-risc-v-cores-and-a-4-tops-npu-for-industrial-4k-ai-vision-applications/">https://www.cnx-software.com/2026/12/04/allwinner-v883-soc-features-five-risc-v-cores-and-a-4-tops-npu-for-industrial-4k-ai-vision-applications/</a>。</p>
+
+<h3 id="知合-a210-进入发行版统一配置睿芯-d35-量产补录12-0712-08">知合 A210 进入发行版统一配置，睿芯 D35 量产补录（12-07、12-08）</h3>
+
+<p>知合 A210 在 6 月公布规格，本期因 RevyOS 的 defconfig 再次进入视野。处理器为 8 核 RV64GCV：4 颗 C920 最高 2.3 GHz，共享 1MB L2；4 颗 C908 最高 1.9 GHz，共享 512KB L2。符合 RVA23 Profile，带向量扩展。</p>
+
+<p>NPU 标称 12 TOPS（INT8），支持 INT4、INT16、FP8、FP16 与 BF16。官方称单芯片跑 DeepSeek-7B 约 8 token/s，四芯片级联约 25 token/s。参考设计 A210 SODIMM V2 是 260 针 SO-DIMM 模块，容量 4GB 到 16GB LPDDR4x。</p>
+
+<p>同批进入 RevyOS 配置的还有奕斯伟 EIC7700（4 颗 SiFive P550，NPU 约 13.3 TOPS）与超睿 DP1000（8 颗 UR-CP100，30W TDP）。</p>
+
+<p>12 月 7 日，快科技报道苏州睿芯的高光 D35 数据流 AI 芯片已量产交付。芯片采用 12nm 工艺，集成 12 核 RISC-V 处理器，主频 2.0GHz，另有专用数据流处理单元。算力为 256 TOPS INT8、32 TFLOPS FP16、5.2 TFLOPS FP32，内存带宽 204.8GB/s，单芯片最大 128GB LPDDR5，典型功耗 20 至 100W。</p>
+
+<p>判断：A210 与 D35 分属两条路线。前者是通用 RVA23 加 NPU，适合机器人主控；后者是数据流架构，算力密度更高。两家给出的性能都是厂商口径，缺少第三方基准。</p>
+
+<p><strong>日期</strong>：2026-12-07、2026-12-08　<strong>来源</strong>：<a href="https://lunar.computer/zhihe-a210-octa-core-risc-v-soc-arrives-rva23-20260617">https://lunar.computer/zhihe-a210-octa-core-risc-v-soc-arrives-rva23-20260617</a>。另见：<a href="https://news.qq.com/rain/a/20261207A05X1P00">https://news.qq.com/rain/a/20261207A05X1P00</a>。</p>
+
+<h3 id="efinixsapphire-软核升到-rv64单实例最多-4-核12-09">Efinix：Sapphire 软核升到 RV64，单实例最多 4 核（12-09）</h3>
+
+<p>12 月 9 日，EE Journal 报道 Efinix 推出 Sapphire 的 64 位版本。</p>
+
+<p>单实例可放 1 至 4 个 RV64 核，每核七级流水。典型实现约占 4 万个逻辑单元。可选项含 FPU、动态分支预测、软硬件预取、可配置的一二级缓存，以及支持 Linux 的 MMU。外设给到 GPIO、定时器、看门狗、I2C、SPI、UART 与 AXI/APB，外部存储支持 DDR3、HyperRAM 与 LPDDR4x。</p>
+
+<p>覆盖范围是 Titanium 与 Topaz 全系，以及 T20 以上的 Trion。Trion 为 40nm，Topaz 与 Titanium 为 16nm。</p>
+
+<p>判断：32 位软核在可寻址内存与缓存上碰到上限，RV64 加 MMU 让 FPGA 能跑 Linux。这把 RISC-V 在 FPGA 里的用法从裸机控制扩到带操作系统的边缘设备。</p>
+
+<p><strong>日期</strong>：2026-12-09　<strong>来源</strong>：<a href="https://www.eejournal.com/article/a-quantum-leap-for-risc-v-fpgas/">https://www.eejournal.com/article/a-quantum-leap-for-risc-v-fpgas/</a>。</p>
+
+<h3 id="开发板与开源硬件两块低价板一张调试卡与两处固件修复">开发板与开源硬件：两块低价板、一张调试卡与两处固件修复</h3>
+
+<p>12 月 4 日，M5Stack 发布 CoreP4X 开发套件，12 月 7 日由 LinuxGizmos 与 Hackster 报道。核心模块 Stamp-P4X 用乐鑫 ESP32-P4NRW32X：双核 32 位 RISC-V 主处理器 400 MHz，另有一颗 40 MHz 低功耗核。配 16MB flash 与 32MB PSRAM。正面是 2.64 英寸 480×480 LCD，走两 lane MIPI DSI。网络为 10/100M 以太网，WiFi 需另购 Stamp-AddOn C6 模块。售价 59 美元。</p>
+
+<p>12 月 7 日，CNX Software 报道 WeAct 的 ESP32-S31 Core Board。板子尺寸 55.7×40mm，配 16MB PSRAM 与 16MB flash，支持 WiFi 6、蓝牙 5.4 LE 与 802.15.4。44 个 GPIO 从三组 2.54mm 排针引出，售价 11.25 美元含运费。</p>
+
+<p>Riscfruit Laboratory 的 FramePico2 扩展卡进入 Crowd Supply 预发布。卡片尺寸 26 × 30 毫米，核心是 RP2354A，可选双 Cortex-M33 或双 Hazard3 RISC-V 核，主频最高 150 MHz，片上带 520 KB SRAM 与 2 MB QSPI Flash。众筹页面需满 150 名订阅者才会启动。</p>
+
+<p>12 月 4 日，CNX Software 报道开源硬件项目 Cogless。主控是 WCH 的 CH32M007G8R6，青稞 RISC-V 核 48MHz。硬件按 CERN-OHL-S v2 开源，固件 GPL-3.0。固件已支持无感六步换向、电机自整定、硬件过流关断，48kHz PWM 下约 80000 电转速。作者自述尚未做带桨满功率测试。</p>
+
+<p>12 月 9 日，Sipeed 的 SPI2HDMI_demo 仓新增 s2h_throttle()，为高而窄的填充在快速主机上做节流。示例覆盖 CH32V003、CH32V004 两颗 RISC-V MCU。12 月 10 日，NanoKVM 合入两笔修复，一笔让出厂模式下的设备延后到重启后再启动，另一笔在设备支持时关闭 HID 中断 OUT 端点。</p>
+
+<p>12 月 7 日，进迭时空的 docs-product 仓库把 CoM260 数据手册更到 V1.4，把工作温度标为消费级 -20 至 40 摄氏度，并补上 5V 供电改造说明。同一批文档还加入 Cluster Server RV2768 的中英文用户手册。</p>
+
+<p>判断：低价板集中在 HMI 与原型验证，两类芯片都不是通用计算路线。CoM260 的温度区间是整机选型时更该核对的一项，比版本号更实用。</p>
+
+<p><strong>日期</strong>：2026-12-04 至 2026-12-10　<strong>来源</strong>：<a href="https://linuxgizmos.com/esp32-p4-debuts-in-m5stack-corep4x-with-ethernet-and-audio-interfaces">https://linuxgizmos.com/esp32-p4-debuts-in-m5stack-corep4x-with-ethernet-and-audio-interfaces</a>。另见：<a href="https://www.cnx-software.com/2026/12/07/weact-esp32-s31-core-board-a-compact-wifi-6-ble-5-4-and-zigbee-thread-board-with-44-gpio-pins/">https://www.cnx-software.com/2026/12/07/weact-esp32-s31-core-board-a-compact-wifi-6-ble-5-4-and-zigbee-thread-board-with-44-gpio-pins/</a>。另见：<a href="https://riscfruit.com/products/devboards/expansion-cards/framepico2">https://riscfruit.com/products/devboards/expansion-cards/framepico2</a>。</p>
+
+<h2 id="五开源社区与产业活动">五、开源社区与产业活动</h2>
+
+<h3 id="大会发言玄铁累计出货-60-亿颗中国芯片产值占比-31">大会发言：玄铁累计出货 60 亿颗，中国芯片产值占比 3.1%</h3>
+
+<p>12 月 10 日，达摩院孟建熠在会上给出两组数据。全球 RISC-V 年出货增长率接近 50%，市场占有率已达 25%。玄铁处理器累计出货超过 60 亿颗。</p>
+
+<p>他把 Agentic AI 视为高性能 RISC-V 的新机会。CPU 负责编排与工具，GPU 负责高强度生成，Agent 任务需要高性能与更低 TCO 的 CPU。他也提了两项挑战：嵌入式的突破尚未自动转化为 AI、服务器、PC 等大宗市场的竞争力；共性底座重复造轮子，上层同质化、底层碎片化。</p>
+
+<p>同日，奕斯伟计算何宁说，RISC-V 规模已经形成，价值尚未兑现。他给的数据是：2025 年全球出货 70 亿颗，中国占 46%。中国 RISC-V 芯片产值只占全国 IC 设计业销售额的 3.1%。他把供给滞后归到品类、场景、生态、周期四个结构性原因。</p>
+
+<p>灵睿智芯创始人兼 CEO 刘洋在会上发布一款服务器级 CPU 内核，定位是智能体原生。规格含 SMT4 同时多线程、20 级流水与 10 发射，以及企业级 RAS 机制。公司称 SMT4 为国内唯一。</p>
+
+<p>判断：60 亿颗与 3.1% 放在一起看，说明出货量与产值并不同步。前者集中在 MCU 与嵌入式，后者才是服务器与 PC。这也是大会把 Agentic AI 与物理 AI 当成下一阶段入口的原因。</p>
+
+<p><strong>日期</strong>：2026-12-10　<strong>来源</strong>：<a href="https://www.cls.cn/detail/2559081">https://www.cls.cn/detail/2559081</a>。另见：<a href="https://www.163.com/dy/article/LDPOGQHH0550B1DU.html">https://www.163.com/dy/article/LDPOGQHH0550B1DU.html</a>。</p>
+
+<h3 id="倪光南k3-与-a210-经-6-个月机器人验证物理-ai-成会场主线">倪光南：K3 与 A210 经 6 个月机器人验证，物理 AI 成会场主线</h3>
+
+<p>12 月 10 日，倪光南在会上作视频报告，题目是 RISC-V 端侧 AI 芯片与智能机器人产业。他给的数据是：全球端侧 AI 出货量 5 年增长超过 10 倍，2026 年一季度同比增长 78%，AI 正从云端向边缘下沉。</p>
+
+<p>他点名进迭时空 K3 与达摩院 A210。两款芯片经 6 个月在机器人上的全方位验证，已取代跨国公司芯片，有望成为国产智能机器人主控。他预计 2031 年全球 RISC-V SoC 出货 360 亿颗，市场占有率突破 30%。中国市场规模将从 2025 年约 240 亿美元增至 864 亿美元。</p>
+
+<p>会场上，物理 AI 与智能机器人被多次称为 RISC-V 的 iPhone 时刻。奕斯伟把新兴场景的需求归到可扩展、可组合、可迁移三项能力。灵睿智芯把 Agent 负载归到控制密集与 IO 密集。奕行智能把超节点指向 MoE 推理。</p>
+
+<p>判断：机器人主控的替换结论来自 6 个月验证，但没有公开的对比平台与测试项。物理 AI 成为主线，说明厂商把下一轮需求押在机器人，而不是手机或 PC。</p>
+
+<p><strong>日期</strong>：2026-12-10　<strong>来源</strong>：<a href="https://www.cls.cn/detail/2559081">https://www.cls.cn/detail/2559081</a>。另见：<a href="https://www.doit.com.cn/itnews/879599421775941.html">https://www.doit.com.cn/itnews/879599421775941.html</a>。</p>
+
+<h3 id="通明湖论坛-risc-v-分论坛发布智算集群生态研究报告12-04">通明湖论坛 RISC-V 分论坛：发布智算集群生态研究报告（12-04）</h3>
+
+<p>12 月 4 日，2026 通明湖论坛的 RISC-V 分论坛在北京通明湖会展中心举行，12 月 8 日由京报网刊出。分论坛由北电数智与北京开源芯片研究院共同主办，主题是 RISC-V 作为 AI 时代开放算力的中国路径。</p>
+
+<p>会上发布《迈向规模化场景的 RISC-V 智算集群高性能计算生态研究报告》，由中国电子信息产业发展研究院、北电数智与北京开源芯片研究院联合编制。报告认为竞争重点正从架构自主转向软件、工具与交付体系。</p>
+
+<p>演讲侧，倪光南以视频方式谈 RISC-V 端侧 AI 芯片与物理 AI；北京开源芯片研究院院长唐丹谈指令集生态；进迭时空汤林鹏谈通智融合；中科院软件所屈晟谈 openRuyi；算能康晓啸谈从通用计算到智算加速；中国电信武宇亭谈多智能体协同。</p>
+
+<p>判断：报告的判断与本周大会的口径一致，都把软件与交付当成下一阶段的竞争点。可核对的是报告是否给出集群规模、互联协议与软件栈的量化对比。</p>
+
+<p><strong>日期</strong>：2026-12-04　<strong>来源</strong>：<a href="https://news.bjd.com.cn/2026/12/08/12059495.shtml">https://news.bjd.com.cn/2026/12/08/12059495.shtml</a>。</p>
+
+<h3 id="mips-by-gf-加入-rapidus-core瞄准先进制程-risc-v12-08">MIPS by GF 加入 Rapidus CORE，瞄准先进制程 RISC-V（12-08）</h3>
+
+<p>12 月 8 日，MIPS by GF 与日本 Rapidus 签署 MOU，以 IP Associate 身份加入 Rapidus CORE。双方要打通一条路径：客户用 Rapidus 的先进制程，做按工作负载优化的 RISC-V 芯片。</p>
+
+<p>MIPS 带来即将推出的多核 ARC-V RPX-500 主机处理器，以及 Acies、Actus、Aegis 三个物理 AI 平台。Rapidus CORE 截至 12 月 8 日已有 37 家合作伙伴。</p>
+
+<p>MOU 为非排他性质，不涉及量产订单，也未确认投片量。</p>
+
+<p>判断：这条的价值在制程一侧。RISC-V 此前多在成熟制程落地，与先进制程代工的绑定属新变量。MOU 不等于订单，短期不改变格局。</p>
+
+<p><strong>日期</strong>：2026-12-08　<strong>来源</strong>：<a href="https://mips.com/press-releases/mips-joins-rapidus-core-expanding-physical-ai-ecosystem-to-explore-next-gen-high-performance-compute-opportunities">https://mips.com/press-releases/mips-joins-rapidus-core-expanding-physical-ai-ecosystem-to-explore-next-gen-high-performance-compute-opportunities</a>。另见：<a href="https://www.dramx.com/News/made-sealing/20261210-41596.html">https://www.dramx.com/News/made-sealing/20261210-41596.html</a>。</p>
+
+<h3 id="ashlingtara-把智能体接进嵌入式调试v2-定档-2027-q212-10">Ashling：Tara 把智能体接进嵌入式调试，v2 定档 2027 Q2（12-10）</h3>
+
+<p>12 月 10 日，riscv.org 博客刊出对 Ashling CEO Hugh O’Keeffe 的访谈，主题是新工具 Tara。</p>
+
+<p>Tara 在 11 月 23 日发布，前身是 2023 年的 TraceLLM。v1 覆盖三条工作流：崩溃调试、板级 bring-up、跟踪与性能分析。工具走模型中立路线，推理模型可按项目替换。它通过调试口读寄存器、内存与跟踪数据，在目标板上复跑失败场景，并给出证据。</p>
+
+<p>v2 计划 2027 年二季度推出，范围扩到驱动生成、IJTAG 访问，以及原理图、BOM、数据手册与勘误表理解。</p>
+
+<p>判断：把模型接进调试口，解决的是「证据从哪来」。能否被采信，取决于它给出的证据能否复现，而不是模型本身多强。</p>
+
+<p><strong>日期</strong>：2026-12-10　<strong>来源</strong>：<a href="https://riscv.org/blog/v-questions-with-ashling-hugh-okeeffe/">https://riscv.org/blog/v-questions-with-ashling-hugh-okeeffe/</a>。</p>
+
+<h3 id="sifive-与西门子innexis-developer-pro-首次支持-risc-v12-07">SiFive 与西门子：Innexis Developer Pro 首次支持 RISC-V（12-07）</h3>
+
+<p>12 月 7 日，Design And Reuse 转载 SiFive 的一篇博客，谈 RISC-V 当主 CPU 的系统建模。文中给出三条依据：软件生态变宽、单线程性能上升、可一致性互联的核数增加。</p>
+
+<p>西门子的 Innexis Developer Pro 在此版本首次支持 RISC-V，建模对象是 SiFive HiFive Unleashed A001。该板基于 FU540-C000，含 1 颗 E51 与最多 4 颗 U54，模型覆盖 PLIC、L2-LIM、DDR 控制器与 DMA。工具支持虚拟、混合与全 RTL 三种模式。</p>
+
+<p>SiFive 称累计出货的含其 IP 的 SoC 已超过 100 亿颗，但多数 RISC-V 核只是协处理器。</p>
+
+<p>判断：EDA 与系统建模工具的支持，是 RISC-V 从协处理器转主 CPU 的必要条件。这条只有工具层面的证据，产品侧还没有同量级的案例。</p>
+
+<p><strong>日期</strong>：2026-12-07　<strong>来源</strong>：<a href="https://www.sifive.cn/blog/enabling-risc-v-as-the-primary-cpu-in-highly-complex-soc-architectures">https://www.sifive.cn/blog/enabling-risc-v-as-the-primary-cpu-in-highly-complex-soc-architectures</a>。</p>
+
+<h3 id="社区侧三则minecraft-里的-risc-v浏览器里的-alpine会员官网巡检">社区侧三则：Minecraft 里的 RISC-V、浏览器里的 Alpine、会员官网巡检</h3>
+
+<p>12 月 8 日，Tom’s Hardware 报道 Pure Engineering 的作品：在 Minecraft 里搭出一台可运行的 RISC-V 计算机。CPU 核占用 572,659 个方块，整机 842,843 个方块，运行于原版 Java 版 1.21.4。团队先用 Verilog 描述核心，再写编译器把 RTL 转成方块与红石电路，没有手工布线。</p>
+
+<p>12 月 7 日，Hacker News 出现演示项目 Solinux。它把 TinyEMU 编译成 WebAssembly，在 SolidRT 窗口里启动 Alpine Linux 的 riscv64 版本，终端走 GPU 渲染。客户机带网络，apk add 可用。启动引导与内核取自 Bellard 2018 年的 TinyEMU 镜像，内核为 Linux 4.15，属演示而非生产工具。</p>
+
+<p>会员企业官网巡检方面，本周 391 家会员站点每日巡检，失败 68 至 74 家，可见更新均为公告轮换与首页改版，无实质产品发布。</p>
+
+<p>判断：前两条是社区传播案例，价值在方法而不是产物。Minecraft 项目的可复用点是 Verilog 到红石的编译器，Solinux 的可复用点是把 RISC-V 客户机塞进浏览器。</p>
+
+<p><strong>日期</strong>：2026-12-07、2026-12-08　<strong>来源</strong>：<a href="https://www.tomshardware.com/software/programming/engineers-compile-working-risc-v-cpu-in-minecraft-with-842-843-blocks-automated-software-compiles-core-design-into-redstone-circuits-without-hand-wiring">https://www.tomshardware.com/software/programming/engineers-compile-working-risc-v-cpu-in-minecraft-with-842-843-blocks-automated-software-compiles-core-design-into-redstone-circuits-without-hand-wiring</a>。另见：<a href="https://github.com/antoinevanwel/solinux">https://github.com/antoinevanwel/solinux</a>。</p>
+
+<h2 id="六趋势观察">六、趋势观察</h2>
+
+<ul>
+  <li>
+    <p><strong>叙事从份额转向兑现</strong>：25% 的全球份额已写进官方报告，何宁紧接着指出中国 RISC-V 芯片产值只占 IC 设计业的 3.1%。两个数字并不矛盾：出货集中在 MCU 与嵌入式，单价低；服务器与 PC 才是产值所在。下一阶段的判断依据应是产值与整机交付，而不是出货颗数。</p>
+  </li>
+  <li>
+    <p><strong>标准与测评有了可参测的实物</strong>：标准社区一次给出 6 项团体标准、实施日期与 12 款参测产品，名单里既有平头哥 TH1520，也有达摩院 C950 与 A210。这比发布白皮书进一步。缺口在测试报告是否公开，以及基准与工况能否复现。</p>
+  </li>
+  <li>
+    <p><strong>发行版收敛到统一内核配置</strong>：RevyOS 用一份 debian_defconfig 收进 8 个 SoC 家族，openRuyi 的 7.3.8-3 与它同分钟对齐。两条仓共用基线，意味着下游不必为每个平台维护分支。代价是任何一处回归会影响全部平台，CI 覆盖成为关键。</p>
+  </li>
+  <li>
+    <p><strong>云端从单芯片走到整柜与超节点</strong>：奕行给出 32 PFLOPS 单柜与 64 节点交付案例，InspireSemi 把 6,144 个核放进一张卡。两者都把互联、时延与功耗放在算力之前。这类系统能否成立，取决于 MoE 推理的实际吞吐，而不是峰值数字。</p>
+  </li>
+  <li>
+    <p><strong>端侧三条腿同时落地</strong>：Purism 把 K3 写进手机规格，全志 V883 用 4 颗 C907 做工业视觉，倪光南称 K3 与 A210 经 6 个月机器人验证。三条腿分别是手机、工业与机器人，共同点是 RVA23 平台开始进入产品规格表。</p>
+  </li>
+  <li>
+    <p><strong>香山把成绩与实现同时推进</strong>：riscv100.top 本周公布昆明湖 V3 RTL 的 SPEC CPU2006 Speed 成绩，XSCC 2.0 的 int 为 23.533。同期主仓在做 ROB 重构、dcache 时序优化与 TraceRTL 前端。成绩公开与后端收敛同时进行，说明香山开始用可对标的数字说话。</p>
+  </li>
+</ul>
+
+<h2 id="附录素材与核查说明">附录：素材与核查说明</h2>
+
+<p><strong>素材</strong>：本周 5 期 RISC-V 日报，日期为 2026-12-07、12-08、12-09、12-10、12-11。其中 12-07 为周一 72 小时窗口，覆盖 12-04 05:00 至 12-07 05:00；另外四期均为 24 小时窗口。周期内无缺失日期。</p>
+
+<p><strong>补强核查</strong>：下表逐项列出本周的补强核查结果。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>核查项</th>
+      <th>结果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GitHub 组织（168 小时）</td>
+      <td>XUANTIE-RV 5 仓、sophgo 13 仓、openRuyi-Project 16 仓、spacemit-robotics 15 仓、sipeed 12 仓、openhwfoundation 7 仓、radxa-linkr 4 仓、revyos 2 仓；eswincomputing 与 Nuclei-Software 无推送</td>
+    </tr>
+    <tr>
+      <td>接口限流</td>
+      <td>espressif、spacemit-com、revyos 三家的组织接口在复核时被限流，相关动态以日报素材为准</td>
+    </tr>
+    <tr>
+      <td>重点仓库</td>
+      <td>香山 kunminghu-v3、NEMU、difftest、GEM5 的 xs-dev、openRuyi 的 main 与 linux、RevyOS 的 revyos/7.3.y 本周均有提交</td>
+    </tr>
+    <tr>
+      <td>openRuyi 双源</td>
+      <td>官网新闻页最新公告仍为 2026-11-12；主仓一周连续提交，内核打出 7.3.8-1 至 7.3.8-3 三个标签</td>
+    </tr>
+    <tr>
+      <td>会员官网巡检</td>
+      <td>391 家，每日失败 68 至 74 家；变化均为公告轮换与营销更新，无实质产品发布</td>
+    </tr>
+    <tr>
+      <td>riscv100.top</td>
+      <td>12-12 现场复核：新增昆明湖 V3 RTL 的 SPEC CPU2006 Speed 三条记录；另有一条 K3 X100 补录</td>
+    </tr>
+    <tr>
+      <td>周期后动态</td>
+      <td>12-12 上午香山、sophgo 与 spacemit-robotics 仍有推送，属报告周期之后，未计入正文</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>局限说明</strong>：本周多期日报的 GitHub 活跃度判定以组织页与仓库 Atom 提交流为主，匿名 API 每小时 60 次限流，多期曾耗尽。非默认分支与非重点仓库的推送可能被低估。尤其 espressif、spacemit-com 与 revyos 的组织级接口在本次复核中被限流，相关结论以日报素材为限。大会的 25% 份额、500 亿颗出货、2028 年 15% 渗透率与 60 亿颗累计出货，均为工委会或厂商口径，无第三方复核。中兴 CGSL 的「国内首个」为报道引述。奕行、InspireSemi、睿芯与知合的性能数字均为厂商口径。倪光南的 6 个月验证未公布对比平台与测试项。riscv100.top 的昆明湖 V3 RTL 成绩为 RTL 级 Speed/Base 口径，不能与硅后实测直接对比；K3 X100 的补录记录日期为 11-01，百分比跨了不同编译器，只作记录索引。Minecraft 与 Solinux 两则属社区演示，不构成产品进展。</p>
+
+<p><strong>建议下一期区间</strong>：2026-12-14 至 2026-12-18。需要跟进的事项包括：珠峰 200 年底发布的规格、RISC-V 产业路线图的时间表、开放算力平台的首批接入名单、Purism 的图形与调制解调器支持清单，以及 riscv100.top 是否补齐昆明湖 V3 的 GCC 16.1.0 与 XSCC 1.1 对照。</p>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ch/post.html#news-list" class="btn btn-main news-list-link">返回新闻列表</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>联系我们</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>邮箱:</strong> contact@kubuds.cn<br>
+            <strong>地址:</strong> 上海市宝山区高逸路88号1幢1层108室<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>链接</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-4 col-md-4 ">
+          <h4>关注我们</h4>
+          <img src="/assets/img/contact/qrcode_wechat_public_account_100px.webp" class="img-fluid text-left"
+            alt="weixin_public_qrcode">
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 上海苦芽科技有限公司</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>

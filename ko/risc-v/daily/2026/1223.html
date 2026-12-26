@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Shanghai Kubuds Technology Co., LTD">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/ko/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v" href="/rss/ko/risc-v.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v · 日报" href="/rss/ko/risc-v/daily.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ko/index.html">Kubuds</a></h2> -->
+      <a class="navbar-brand" href="/ko/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ko/">홈</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">서비스 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/service/simulator.html">시뮬레이터</a></li>
+              <li><a class="dropdown-item" href="/ko/service/os.html">운영체제</a></li>
+              <li><a class="dropdown-item" href="/ko/service/toolchain.html">툴체인</a></li>
+              <li><a class="dropdown-item" href="/ko/service/chip.html">임베디드 칩</a></li>
+
+              <li><a class="dropdown-item" href="/ko/service/ide.html">IDE</a></li>
+              <li><a class="dropdown-item" href="/ko/service/aisys.html">AI 시스템</a></li>
+              <li><a class="dropdown-item" href="/ko/service/consultation.html">컨설팅</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">솔루션 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">커뮤니티 <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ko/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ko/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ko/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ko/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ko/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ko/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/post.html" style="white-space: nowrap;">뉴스 및 이벤트</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/about.html" style="white-space: nowrap;">회사 소개</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ko/career.html">채용 정보</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              한국어 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/risc-v/daily/2026/1223.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/risc-v/daily/2026/1223.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/risc-v/daily/2026/1223.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/risc-v/daily/2026/1223.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/risc-v/daily/2026/1223.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RISC-V 데일리 리포트 (2026-12-23) - Kubuds</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ko/">홈</a></li>
+                                <li class="breadcrumb-item"><a href="/ko/post.html#news-list" class="news-list-link">뉴스 및 이벤트</a>
+                                </li>
+                                <li class="breadcrumb-item active">RISC-V 데일리 리포트 (2026-12-23)</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RISC-V 데일리 리포트 (2026-12-23)</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-23</span>
+                                    <span class="post-author">Kubuds</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>모니터링 기간</strong>: 2026-12-22 05:00 ~ 2026-12-23 05:00(베이징 시간, 24시간).
+<strong>출처</strong>: Google News(프록시 경유), HN, Phoronix, CNX, LinuxGizmos, riscv.org, riscv100.top, GitHub 등.</p>
+
+<hr />
+
+<h2 id="이번-호-인덱스">이번 호 인덱스</h2>
+
+<ul>
+  <li>오늘의 핵심: openRuyi 27 LTS RC0 릴리스, 최초 LTS 프리뷰 버전(12-22).</li>
+  <li>
+    <ol>
+      <li>오픈소스 커뮤니티와 소프트웨어 생태계.
+        <ul>
+          <li>openRuyi 패키징 저장소, ROCm을 7.14.1로 업그레이드, hipfile과 stinkytofu 신규 추가(12-22).</li>
+          <li>OpenAI, GPT-Ada 발표, 64비트 RISC-V 코어를 처음부터 설계(12-21).</li>
+          <li>arXiv: LLM 에이전트가 배치배선 도구를 자체 작성, 7개 RISC-V 설계에서 상용 EDA를 앞서(12-21).</li>
+          <li>openRuyi: go2spec, 중첩 Module 의존성 감지(12-22).</li>
+          <li>openRuyi: openRuyi-zero, 버전 태그 시 이미지 릴리스(12-22).</li>
+          <li>openRuyi: labwc 데스크톱 설정을 Noctalia로 마이그레이션(12-22).</li>
+          <li>riscv.org: Guodong Xu, 2027년 RISC-V Ambassador로 승격(12-22).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>제품과 생태계 동향.
+        <ul>
+          <li>Sophgo: sophon-demo, TTM R3 시계열 예측 예제 신규 추가(12-22).</li>
+          <li>Sophgo: LLM-TPU, Qwen3.5 공유 prompt 지원 병합(12-22).</li>
+          <li>Sipeed: NanoKVM 패키지 이미지 업데이트, NanoKVM-USB 의존성 경고 수정(12-22).</li>
+          <li>IndieSemic, Sabarmati S1 64비트 RISC-V 마이크로컨트롤러 공개(12-21).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>국내 팀 심층 분석.
+        <ul>
+          <li>XiangShan: Zihintntl 힌트 지원, 기본 Chisel 버전을 7.16.0-xiangshan-2로 전환(12-22).</li>
+          <li>XiangShan: IFU, 경계 횡단 점프 오디코딩 수정, XSCache와 difftest 소폭 최적화(12-22).</li>
+          <li>T-Head: 확장 규격에 XXTSmsic의 IPI 전달 문서 신규 추가(12-22).</li>
+          <li>SpacemiT: Qwen3-ASR, 설정 가능한 K3 A100 코어와 GGUF 오디오 인코더 지원(12-22).</li>
+          <li>SpacemiT: 모델 라이브러리, 비전과 음성 패치, VAD 1.0.2와 1.0.3 릴리스(12-22).</li>
+          <li>SpacemiT: llama.cpp, ONNX Runtime 플러그인 시도 후 롤백(12-22).</li>
+          <li>SpacemiT: K3 CoM260 V1.5 데이터시트, MIPI_CSI 클럭 방향 정정(12-22).</li>
+          <li>Espressif: ESP32P4의 LLVM 백엔드와 ESP-Claw 업데이트(12-22).</li>
+          <li>Nuclei: T0 SDK, SMP 예제 코어 유형과 ADC/DAC 헤더 파일 수정(12-22).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>Embodied AI와 로봇.
+        <ul>
+          <li>SpacemiT spacemit-robotics: GO2, 스테레오 비전 팔로잉과 로컬 Qwen3-ASR 지원(12-22).</li>
+          <li>SpacemiT spacemit-robotics: G1, 착석 기동과 항공 케이스 복귀 지원(12-22).</li>
+          <li>SpacemiT spacemit-robotics: perception, EIS용 OpenGL ES 프리뷰 백엔드 추가(12-22).</li>
+          <li>SpacemiT spacemit-robotics: simulation_mujoco, 명명 등식 제약 해제 지원(12-22).</li>
+          <li>SpacemiT spacemit-robotics: omni-agent 새 브랜치에서 로컬 확인과 취소 구현(12-22).</li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <ol>
+      <li>요약과 추세 관찰.</li>
+    </ol>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="오늘의-핵심-openruyi-27-lts-rc0-릴리스-최초-lts-프리뷰-버전">오늘의 핵심: openRuyi 27 LTS RC0 릴리스, 최초 LTS 프리뷰 버전</h2>
+
+<p>12월 22일, openRuyi 커뮤니티가 openRuyi 27 LTS RC0를 릴리스했다. 이는 openRuyi 최초의 장기 지원 버전(LTS) 프리뷰 버전이며, 커뮤니티는 정식 LTS가 15개월의 유지보수 지원을 제공할 것으로 예상한다고 밝혔다.</p>
+
+<p>커널 측면에서는 메인라인 업스트림 커널이 7.2.6에서 7.3.8로, LTS는 6.18.54에서 6.18.67로 업데이트되었다. 패치셋은 각각 ruyi/v7.3.8-3과 ruyi/v6.18.67-2로 업데이트되었다. 메인라인에는 ESWIN EIC7702 SOM560/D560, HiFive Premier P550의 1.6 GHz CPU OPP, SpacemiT K3의 PMIC와 MicroSD가 새로 추가되었다. T-Head TH1520의 ACLINT와 HS400 eMMC, Sophgo SRD3-10의 PHY 지연도 신규 항목에 포함되었다. LTS에는 StarFive JH7110의 cache 지원이 백포트되었다.</p>
+
+<p>커널 패치 세트가 vCPU의 물리 CPU 간 마이그레이션 시 RISC-V KVM의 TLB 동기화와 CSR 복원을 완료하고, SpacemiT X100의 HTVAL 동작에 맞게 적응했다. 패치 세트는 또한 PCI BAR write-combining mmap과 cm.push 명령어 처리를 개선했다. 구성 요소 측면에서는 RPM이 6.1.0으로, GCC 16이 16.2.1로, Go가 1.27.4로, Rust가 1.99.1로(LLVM 23 사용), DPDK가 26.11로 올라갔다. QEMU 11.1.2는 RISC-V KVM SMP 게스트의 라이브 마이그레이션을 개선했고, box64 0.4.4가 새로 추가됐다.</p>
+
+<p>AI 툴체인 측면에서는 PyTorch 2.15.0, torchvision 0.29.2, torchaudio 2.11.0이 동시에 업데이트됐다. 이번에 python-torch-ruyiai, python-tilelang-ruyiai와 buddy-mlir 0.1.4가 새로 추가됐다. Triton은 3.9.0으로 올라갔고, CPU 백엔드가 Buddy LLVM 툴체인에 연결됐다. 추론 측면에서는 vLLM 0.27.1, Ollama 0.40.7, llama-cpp 0.4.1이 동시에 업데이트됐다.</p>
+
+<p>기본 스택 측면에서는 OpenSSL이 3.6.3에서 4.1.0으로 업그레이드됐으며, openssl-3 3.6.5 호환 패키지가 유지됐다. Python 기본 버전은 3.15.2로 올라갔고, llvm-defaults는 LLVM 23으로 전환됐다. 데스크톱 측면에서는 KDE Plasma 6.8.2, Qt 6.12.1, LibreOffice 26.8.2와 Firefox 159.0이 포함됐다. 보안 측면에서는 이번에 114건의 보안 수정 관련 커밋이 병합됐으며, 93개 소스 패키지가 277개의 CVE와 372개의 GHSA 번호에 관련됐다.</p>
+
+<p>이 버전은 RC0 테스트 버전이다. Server, Container, Desktop, Zero 네 가지 버전의 이미지와 다운로드 정보는 releases.openruyi.cn의 2027-rc0 페이지를 참조하라.</p>
+
+<p><strong>출처</strong>: <a href="https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release">https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release</a>, <a href="https://github.com/openRuyi-Project/homepage/commit/a5631dcf3664722db24f8ab372f39a6c241047ad">https://github.com/openRuyi-Project/homepage/commit/a5631dcf3664722db24f8ab372f39a6c241047ad</a></p>
+
+<h2 id="1-오픈소스-커뮤니티와-소프트웨어-생태계">1. 오픈소스 커뮤니티와 소프트웨어 생태계</h2>
+
+<h3 id="openruyi-패키징-저장소-rocm을-7141로-업그레이드하고-hipfile과-stinkytofu-추가">openRuyi 패키징 저장소, ROCm을 7.14.1로 업그레이드하고 hipfile과 stinkytofu 추가</h3>
+
+<p>12월 22일 저녁, openRuyi-Project/openRuyi의 main 브랜치에 20건의 SPECS 커밋이 푸시됐다. ROCm 시리즈 전체가 7.14.1로 올라갔다. hipblas, hipblaslt, hipcub, hipfft, hiprand, hipsolver, hipsparse와 hipsparselt가 일괄 업그레이드됐다. miopen, rccl, rocblas, rocfft, rocprim, rocrand, rocsolver, rocsparse와 rocthrust도 동시에 업데이트됐다. rocm-bandwidth-test는 7.2.4로 올라갔다.</p>
+
+<p>이 커밋들에는 hipfile과 stinkytofu 두 패키지가 새로 추가됐다. stinkytofu의 spec은 이를 AMD GPU 어셈블리 중간 표현 및 최적화 도구로 설명하며, 소스는 ROCm/rocm-libraries의 therock-7.14.1 릴리스 패키지에서 가져왔다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/openRuyi-Project/openRuyi/commits/main">https://github.com/openRuyi-Project/openRuyi/commits/main</a>, <a href="https://github.com/openRuyi-Project/openRuyi/commit/c047efe0538b53656997e0da8269ddeb70274701">https://github.com/openRuyi-Project/openRuyi/commit/c047efe0538b53656997e0da8269ddeb70274701</a></p>
+
+<h3 id="openai-제로부터-64비트-risc-v-코어를-설계하는-gpt-ada-공개">OpenAI, 제로부터 64비트 RISC-V 코어를 설계하는 GPT-Ada 공개</h3>
+
+<p>12월 21일(미국 시간), OpenAI는 Voyager 계획과 첫 번째 모델 GPT-Ada를 공개했다. OpenAI의 평가는 서면 사양을 제시하여, 모델이 비순차 실행 64비트 RISC-V(RV64GC) CPU 코어를 처음부터 설계하고 고정된 면적 상한 내에서 비순차 레퍼런스 코어를 능가하도록 요구했으며, 마이크로아키텍처를 모델이 작성한 RTL으로 제출하게 했다.</p>
+
+<p>최고 추론 강도에서 GPT-Ada는 설계의 90%가 세 가지 기준을 모두 통과했다. 통과한 설계의 평균 추정 처리량은 레퍼런스 코어의 5.0배였으며, GPT-6.3 Astra는 2.1배, GPT-6.2 Astra는 1.6배였다. OpenAI는 EDA 도구로 성능을 추정하고 Spike 시뮬레이션으로 동작을 비교했으며, 해당 코어가 시뮬레이션에서 Linux를 부팅하고 메모리 테스트를 통과했다고 밝혔다. 현재까지 테이프아웃은 없다.</p>
+
+<p><strong>출처</strong>: <a href="https://openai.com/index/voyager">https://openai.com/index/voyager</a>, <a href="https://openai.com/zh-Hans-CN/index/voyager">https://openai.com/zh-Hans-CN/index/voyager</a></p>
+
+<h3 id="arxiv-llm-에이전트가-배치-배선-도구를-직접-작성해-7개-risc-v-설계에서-상용-eda를-능가">arXiv: LLM 에이전트가 배치 배선 도구를 직접 작성해 7개 RISC-V 설계에서 상용 EDA를 능가</h3>
+
+<p>12월 21일, arXiv에 새 논문 《LLM Agents Can Beat Commercial EDA Tool from Scratch》가 올라왔다. 논문은 GPT-6.3-Astra가 PPA와 검증 피드백만을 바탕으로 일곱 개의 RISC-V 설계를 위해 독립적인 C++ 배치 배선 도구를 작성했으며, 공정은 45 nm와 7 nm라고 밝혔다.</p>
+
+<p>논문은 이 도구들이 다섯 가지 PPA 지표 모두에서 OpenROAD와 한 주요 상용 흐름을 동시에 앞섰으며 DRC와 DRV 위반이 0건이라고 밝혔다. 14개 사례 중 12개가 setup timing을 충족했고, 상용 흐름은 10개였다. 논문은 또한 에이전트가 8시간 안에 배치 후 타이밍 최적화기를 만들었다고 보고했다. 이 도구는 12개 벤치마크에서 ISPD 2026 인간 챔피언을 앞섰다. 저자의 결론은 LLM 에이전트가 학술 EDA와 상용 EDA의 격차를 좁히고 있다는 것이다.</p>
+
+<p><strong>출처</strong>: <a href="https://arxiv.org/abs/2612.35488">https://arxiv.org/abs/2612.35488</a></p>
+
+<h3 id="openruyi-go2spec-중첩-module-의존성-감지">openRuyi: go2spec, 중첩 Module 의존성 감지</h3>
+
+<p>12월 22일, openRuyi-Project/go2spec에 중첩 Module 의존성을 감지하고 RPM 버전을 검증하는 커밋이 병합되었다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/openRuyi-Project/go2spec/commit/dca6c649516060df7946f88d8df16244356d9949">https://github.com/openRuyi-Project/go2spec/commit/dca6c649516060df7946f88d8df16244356d9949</a></p>
+
+<h3 id="openruyi-openruyi-zero-버전-태그-시-이미지-릴리스">openRuyi: openRuyi-zero, 버전 태그 시 이미지 릴리스</h3>
+
+<p>12월 22일, openRuyi-Project/openRuyi-zero의 build.yml에 버전 태그 시 이미지를 릴리스하는 규칙이 추가되었다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/openRuyi-Project/openRuyi-zero/commit/f6a8d19d3aff37028d254e34b153707a6eace68f">https://github.com/openRuyi-Project/openRuyi-zero/commit/f6a8d19d3aff37028d254e34b153707a6eace68f</a></p>
+
+<h3 id="openruyi-labwc-데스크톱-설정을-noctalia로-마이그레이션">openRuyi: labwc 데스크톱 설정을 Noctalia로 마이그레이션</h3>
+
+<p>12월 22일, openRuyi-Project/openruyi-desktop-setup-labwc가 20261222 버전을 커밋하며 labwc 데스크톱 설정을 Noctalia로 마이그레이션했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/openRuyi-Project/openruyi-desktop-setup-labwc/commit/ec97aeb5387e55b8f843daec10d676f3e0c3bef1">https://github.com/openRuyi-Project/openruyi-desktop-setup-labwc/commit/ec97aeb5387e55b8f843daec10d676f3e0c3bef1</a></p>
+
+<h3 id="riscvorg-guodong-xu-2027년-risc-v-ambassador로-승격">riscv.org: Guodong Xu, 2027년 RISC-V Ambassador로 승격</h3>
+
+<p>12월 22일, RISC-V International은 공식 홈페이지 블로그에 Guodong Xu의 2026년 회고를 게재했다. 그는 연중 개인 자격으로 온라인 RISC-V 행사를 조직했고, 중국·북미·유럽 세 지역 RISC-V 서밋에서 발표했으며, 2027년 RISC-V Ambassador로 승격되었다.</p>
+
+<p>글에서는 그가 SpacemiT K3의 Linux 커널 지원을 추진하는 데 참여했으며, 그가 제출한 RVA23U64 hwprobe 패치가 12월 12일 메인테이너에 의해 v7.5에 배정되었다고 언급했다.</p>
+
+<p><strong>출처</strong>: <a href="https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/">https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/</a></p>
+
+<h2 id="2-제품과-생태계-동향">2. 제품과 생태계 동향</h2>
+
+<h3 id="sophgo-sophon-demo에-ttm-r3-시계열-예측-예제-추가">Sophgo: sophon-demo에 TTM R3 시계열 예측 예제 추가</h3>
+
+<p>12월 22일, sophgo/sophon-demo의 release 브랜치에 TTM R3 시계열 예측 예제가 추가되었다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/sophgo/sophon-demo/commit/64e610c74e96852dfcbc814c87b7b0ebe6503327">https://github.com/sophgo/sophon-demo/commit/64e610c74e96852dfcbc814c87b7b0ebe6503327</a></p>
+
+<h3 id="sophgo-llm-tpu-qwen35-shared-prompt-지원-병합">Sophgo: LLM-TPU, Qwen3.5 shared prompt 지원 병합</h3>
+
+<p>12월 22일, sophgo/LLM-TPU가 PR #193을 병합하여 Qwen3.5의 shared prompt를 지원하게 되었다. 변경 사항은 독립적인 Python 예제와 –prompt 파일 인터페이스를 추가하고, 정적 다단계와 동적 히스토리 prefill을 지원하며, 각 질문 전에 KV 캐시와 선형 어텐션 상태를 복원한다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/sophgo/LLM-TPU/pull/193">https://github.com/sophgo/LLM-TPU/pull/193</a></p>
+
+<h3 id="sipeed-nanokvm-패키징-이미지-갱신-nanokvm-usb-의존성-경고-수정">Sipeed: NanoKVM 패키징 이미지 갱신, NanoKVM-USB 의존성 경고 수정</h3>
+
+<p>12월 22일, sipeed/NanoKVM에 새로운 패키징 이미지 CI가 병합되었고 nanokvm_update_edid 도구의 빌드 산출물은 무시하도록 했다. sipeed/NanoKVM-USB는 Dependabot 경고를 처리하고 패치 버전을 갱신했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/sipeed/NanoKVM/commits/main">https://github.com/sipeed/NanoKVM/commits/main</a>, <a href="https://github.com/sipeed/NanoKVM-USB/commit/219a7494acecc045f434852178ef185254eccdff">https://github.com/sipeed/NanoKVM-USB/commit/219a7494acecc045f434852178ef185254eccdff</a></p>
+
+<h3 id="indiesemic-sabarmati-s1-64비트-risc-v-마이크로컨트롤러-공개">IndieSemic, Sabarmati S1 64비트 RISC-V 마이크로컨트롤러 공개</h3>
+
+<p>12월 21일, 인도 Noida의 IndieSemic이 SEMICON India 2.0에서 Sabarmati S1을 공개했다. 이 칩은 64비트 RISC-V 마이크로컨트롤러로, GlobalFoundries 55nm 공정을 기반으로 하며 200 MHz의 주요 클럭 속도와 AES-256 및 eFuse 키를 통합했다.</p>
+
+<p>이 칩은 2026년 11월에 테이프아웃되었으며, 웨이퍼는 2027년 2월에 도착할 예정이다. 회사는 또한 Semtech와 설계 단계 협약을 체결하여 64비트 LoRa 마이크로컨트롤러를 공동 개발하기로 했다.</p>
+
+<p><strong>출처</strong>: <a href="https://www.electronicsforu.com/news/64-bit-risc-v-chip-targets-industrial-iot">https://www.electronicsforu.com/news/64-bit-risc-v-chip-targets-industrial-iot</a></p>
+
+<h2 id="3-국내-팀-심층-분석">3. 국내 팀 심층 분석</h2>
+
+<h3 id="xiangshan-zihintntl-힌트-지원-기본-chisel-버전을-7160-xiangshan-2로-전환">XiangShan: Zihintntl 힌트 지원, 기본 Chisel 버전을 7.16.0-xiangshan-2로 전환</h3>
+
+<p>12월 22일, OpenXiangShan/XiangShan의 kunminghu-v3 브랜치에 5건의 커밋이 병합되었다. 주요 변경 사항은 #7237의 Zihintntl 지원이다. PseudoDecodeChannel을 통해 NTL.P1, NTL.PALL, NTL.S1, NTL.ALL을 디코딩하며, 프런트엔드에서 확장된 압축 형식을 포함한다. 각 힌트는 다음에 수락된 아키텍처 명령어에 바인딩되고, 스톨 기간 동안 유지되며, 리다이렉트 시 제거된다.</p>
+
+<p>NTL 명령어는 ROB에서 은퇴하고 difftest에 참여하지만 실행은 건너뛴다. DCache 측에서는 NTL이 적중한 웨이를 다음 PLRU 희생자로 표시한다. NTL 백필 시에는 일반 교체 상태를 업데이트하지 않는다. #7077은 기본 Chisel 버전을 7.16.0-xiangshan-2로 전환했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/OpenXiangShan/XiangShan/pull/7237">https://github.com/OpenXiangShan/XiangShan/pull/7237</a>, <a href="https://github.com/OpenXiangShan/XiangShan/pull/7077">https://github.com/OpenXiangShan/XiangShan/pull/7077</a></p>
+
+<h3 id="xiangshan-ifu-경계를-넘는-점프-오디코딩-수정-xscache와-difftest-소폭-최적화">XiangShan: IFU, 경계를 넘는 점프 오디코딩 수정, XSCache와 difftest 소폭 최적화</h3>
+
+<p>같은 날 #7162는 #7146을 수정했다. 경계를 넘는 점프 명령어의 앞부분은 디코딩되어서는 안 된다. #7277은 scripts/get_free_cores를 다시 작성하고 기본 max_retry를 120회(약 2시간)로 완화했다. #7351은 MemBlock과 top의 CODEOWNERS를 업데이트했다.</p>
+
+<p>XSCache #124는 프리페치 요청에 needT 권한을 추가했다. difftest #1087은 topdown 지표에서 발행 자격 스캔을 조기 종료한다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/OpenXiangShan/XiangShan/pull/7162">https://github.com/OpenXiangShan/XiangShan/pull/7162</a>, <a href="https://github.com/OpenXiangShan/XiangShan/pull/7277">https://github.com/OpenXiangShan/XiangShan/pull/7277</a>, <a href="https://github.com/OpenXiangShan/XSCache/pull/124">https://github.com/OpenXiangShan/XSCache/pull/124</a>, <a href="https://github.com/OpenXiangShan/difftest/pull/1087">https://github.com/OpenXiangShan/difftest/pull/1087</a></p>
+
+<h3 id="xuantie-확장-규격에-xxtsmsic의-ipi-전달-문서-추가">Xuantie: 확장 규격에 XXTSmsic의 IPI 전달 문서 추가</h3>
+
+<p>12월 22일, XUANTIE-RV/xuantie-extension-spec은 PR #83을 병합하여 XXTSmsic 확장 문서를 추가했다. 이 확장은 참여하는 각 RV64 hart에 단일 신원 MSI 컨트롤러(SMSIC)를 추가한다. 메모리 매핑 페이지에 한 번 쓰면 IPI가 발행된다. S-file은 supervisor 소프트웨어 인터럽트(cause 1)를 요청하고, supervisor IMSIC 파일을 통해 발행된 IPI는 supervisor 외부 인터럽트(cause 9)를 요청한다.</p>
+
+<p>각 hart에는 S-file 하나와 최대 511개의 VS-file이 있다. HS 모드에서는 hvgsin.vgsin으로 현재 guest에게 보이는 파일을 선택한 다음, hgsip와 hgsie를 사용하여 hypervisor에 SGEI를 보고한다. guest는 stopsi 원자적 클리어로 IPI를 클레임하고, 하드웨어는 이를 vstopsi로 유도한다. 문서는 버전 1.0이며, Smaia와 Ssaia 1.0 이상을 요구한다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/XUANTIE-RV/xuantie-extension-spec/pull/83">https://github.com/XUANTIE-RV/xuantie-extension-spec/pull/83</a>, <a href="https://github.com/XUANTIE-RV/xuantie-extension-spec/commit/e98664444a7cdd1d009237903cc4705e647f4d5e">https://github.com/XUANTIE-RV/xuantie-extension-spec/commit/e98664444a7cdd1d009237903cc4705e647f4d5e</a></p>
+
+<h3 id="spacemit-qwen3-asr-구성-가능한-k3-a100-코어와-gguf-오디오-인코더-지원">SpacemiT: Qwen3-ASR, 구성 가능한 K3 A100 코어와 GGUF 오디오 인코더 지원</h3>
+
+<p>12월 22일, spacemit-com/model-zoo-asr에 #30과 #31이 병합되었다. #30은 Qwen3-ASR이 K3 A100 코어를 구성할 수 있게 하고, 동일한 코어 선택을 SMT 인코더와 GGML 디코더에 적용한다. 시작 로직을 직렬화하고, llama-server 리스닝과 모델 아키텍처를 검증한다.</p>
+
+<p>#31 명시적 GGUF 백엔드를 추가하고 기존 profile의 SMT 경로를 유지하며 호환되지 않는 0.2.5 버전은 거부한다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-com/model-zoo-asr/pull/30">https://github.com/spacemit-com/model-zoo-asr/pull/30</a>, <a href="https://github.com/spacemit-com/model-zoo-asr/pull/31">https://github.com/spacemit-com/model-zoo-asr/pull/31</a></p>
+
+<h3 id="spacemit-모델-저장소-비전-및-음성-패치-vad-102와-103-릴리스">SpacemiT: 모델 저장소, 비전 및 음성 패치, VAD 1.0.2와 1.0.3 릴리스</h3>
+
+<p>12월 22일, spacemit-com/model-zoo-vision에 #130과 #131이 머지되었다. #130은 추론 타이밍을 수정하고 누락된 시나리오를 보완하며, #131은 wheel 패키징을 선택 사항으로 변경한다(K1/K3 대상).</p>
+
+<p>model-zoo-vad는 K3의 Silero 참조 측정값을 SDK 1.0.2에 반영했고, 이어서 1.0.3에서 Silero FP32 정확도를 보고했다. model-zoo-tts는 빌드 시에만 Gitee에서 고정 버전 limonp를 가져오도록 변경되었다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-com/model-zoo-vision/pull/130">https://github.com/spacemit-com/model-zoo-vision/pull/130</a>, <a href="https://github.com/spacemit-com/model-zoo-vision/pull/131">https://github.com/spacemit-com/model-zoo-vision/pull/131</a>, <a href="https://github.com/spacemit-com/model-zoo-vad/pull/10">https://github.com/spacemit-com/model-zoo-vad/pull/10</a>, <a href="https://github.com/spacemit-com/model-zoo-vad/pull/11">https://github.com/spacemit-com/model-zoo-vad/pull/11</a></p>
+
+<h3 id="spacemit-llamacpp-onnx-runtime-플러그인-시도-후-롤백">SpacemiT: llama.cpp, ONNX Runtime 플러그인 시도 후 롤백</h3>
+
+<p>12월 22일, spacemit-com/llama.cpp의 mtmd-backend 브랜치에 하나의 커밋이 반영되었다. smt-mtmd는 이로써 SpacemiT ONNX Runtime 플러그인과 Default 백엔드를 지원하게 되었으며, 구성 단계에서 SDK 인터페이스를 선택하고 Gemma4 오디오에는 플러그인을 사용한다. 약 26분 후 해당 커밋은 롤백되었다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-com/llama.cpp/commit/ed87f8c5c3f655d345b734518d20e66e0f3dc658">https://github.com/spacemit-com/llama.cpp/commit/ed87f8c5c3f655d345b734518d20e66e0f3dc658</a>, <a href="https://github.com/spacemit-com/llama.cpp/commit/26bd5448c890ebc5d170c58e3e264e0cbc3383dd">https://github.com/spacemit-com/llama.cpp/commit/26bd5448c890ebc5d170c58e3e264e0cbc3383dd</a></p>
+
+<h3 id="spacemit-k3-com260-v15-데이터시트에서-mipi_csi-클럭-방향-정정">SpacemiT: K3 CoM260 V1.5 데이터시트에서 MIPI_CSI 클럭 방향 정정</h3>
+
+<p>12월 22일, spacemit-com/docs-product의 #167은 K3-CoM260 V1.5 한/영 데이터시트의 MIPI_CSI 클럭 방향을 정정했다. 같은 날 해당 저장소는 ClusterCloud 사용자 매뉴얼을 머지했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-com/docs-product/pull/167">https://github.com/spacemit-com/docs-product/pull/167</a></p>
+
+<h3 id="espressif-esp32p4의-llvm-백엔드-및-esp-claw-업데이트">Espressif: ESP32P4의 LLVM 백엔드 및 ESP-Claw 업데이트</h3>
+
+<p>12월 22일, espressif/llvm-project의 release/esp_23.x 브랜치에 6개의 커밋이 머지되었으며, 그중 4개는 [RISCV][ESP32P4]가 태그되어 있다. 변경 사항에는 MemIntrinPass의 중첩 FPM 제거, xespv 2.1/2.2 명령 정의 병합이 포함된다. 나머지에는 E 클래스 명령에 자연 정렬 강제와 RV32 spill 합법화, ESPV memop의 ISel lowering 스캐폴딩 추가가 포함된다. 다른 두 커밋은 CI 조정이다.</p>
+
+<p>espressif/esp-claw는 image_gen 기능을 머지하여 설정 화면에서 이미지 생성 모델 목록을 가져오고 flash 사용량을 줄였다. 해당 저장소는 canvas2d의 3D 메시와 RGB565 스케일링 가속도 머지했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/espressif/llvm-project/commits/release/esp_23.x">https://github.com/espressif/llvm-project/commits/release/esp_23.x</a>, <a href="https://github.com/espressif/esp-claw/commits/master">https://github.com/espressif/esp-claw/commits/master</a></p>
+
+<h3 id="nuclei-t0-sdk-smp-예제-코어-유형-및-adcdac-헤더-파일-수정">Nuclei: T0 SDK, SMP 예제 코어 유형 및 ADC/DAC 헤더 파일 수정</h3>
+
+<p>12월 22일, Nuclei-Software/nuclei-t0-sdk는 SMP 예제의 npk 코어 유형을 조정했다. baremetal smphello, FreeRTOS smpdemo, ThreadX smpdemo와 regression_smp의 nuclei_core가 모두 ux900fd로 통일되었다. 이는 T0 cluster SoC가 ux900fd만 제공하기 때문이다. 다른 커밋은 t0_adc.h와 t0_dac.h의 중복 매크로 정의를 삭제했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/5a07c378050e4cd3aea8d0aa43c2e01b03ed9a71">https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/5a07c378050e4cd3aea8d0aa43c2e01b03ed9a71</a>, <a href="https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/8fce96bf8fb4e849597f9a940897bb2b22d8d485">https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/8fce96bf8fb4e849597f9a940897bb2b22d8d485</a></p>
+
+<h2 id="4-임베디드-ai와-로봇">4. 임베디드 AI와 로봇</h2>
+
+<h3 id="spacemit-spacemit-robotics-go2-스테레오-비전-추종-및-로컬-qwen3-asr-지원">SpacemiT spacemit-robotics: GO2, 스테레오 비전 추종 및 로컬 Qwen3-ASR 지원</h3>
+
+<p>12월 22일, spacemit-robotics/unitree-go2에 #19와 #20이 병합되었다. #19는 설치된 agent 모델 전환과 로컬 Qwen3-ASR 연동을 지원하며, VoiceKit 프리셋과 planner 선택을 검토·적용·롤백할 수 있다.</p>
+
+<p>#20은 스테레오 비전 기반 인물 추종을 추가한다: YOLOv8n, AVTrack Depth6, LAS2를 기존 평지 보행과 결합하고 장애물 회피 및 내비게이션 우선순위를 추가했다. 깊이 데이터가 만료되면 부드럽게 제동하고, SBUS 프레임이 만료되면 즉시 정지하며, 내비게이션 시 카메라를 해제한다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-robotics/unitree-go2/pull/19">https://github.com/spacemit-robotics/unitree-go2/pull/19</a>, <a href="https://github.com/spacemit-robotics/unitree-go2/pull/20">https://github.com/spacemit-robotics/unitree-go2/pull/20</a></p>
+
+<h3 id="spacemit-spacemit-robotics-g1-착석-기동-및-항공-케이스-복귀-지원">SpacemiT spacemit-robotics: G1, 착석 기동 및 항공 케이스 복귀 지원</h3>
+
+<p>12월 22일, humanoid_unitree_g1은 370 mm 항공 케이스 내에서 착석 상태로 기동하여 좌석으로 복귀하는 기능을 지원하며, humanoid_common은 동시에 운영자 확인 기반 복귀 절차를 추가했다. #48은 BFM-Zero 제어 알림음의 음색과 안내 문구를 통일했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-robotics/humanoid_unitree_g1/commits/main">https://github.com/spacemit-robotics/humanoid_unitree_g1/commits/main</a>, <a href="https://github.com/spacemit-robotics/humanoid_common/commit/1f21ac18ebb9b768ca89f721472c9b8f9931f7f0">https://github.com/spacemit-robotics/humanoid_common/commit/1f21ac18ebb9b768ca89f721472c9b8f9931f7f0</a></p>
+
+<h3 id="spacemit-spacemit-robotics-perception-eis용-opengl-es-프리뷰-백엔드-추가">SpacemiT spacemit-robotics: perception, EIS용 OpenGL ES 프리뷰 백엔드 추가</h3>
+
+<p>12월 22일, spacemit-robotics/perception #22는 EIS용 OpenGL ES 프리뷰 백엔드를 추가했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-robotics/perception/pull/22">https://github.com/spacemit-robotics/perception/pull/22</a></p>
+
+<h3 id="spacemit-spacemit-robotics-simulation_mujoco-명명된-등식-제약-해제-지원">SpacemiT spacemit-robotics: simulation_mujoco, 명명된 등식 제약 해제 지원</h3>
+
+<p>12월 22일, spacemit-robotics/simulation_mujoco는 물리 콜백이 다시 해석될 때까지 MuJoCo의 명명된 equality 제약을 해제할 수 있게 했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-robotics/simulation_mujoco/commit/83ae3abf04b88d30a0ba9b5ecdad593aadc173c1">https://github.com/spacemit-robotics/simulation_mujoco/commit/83ae3abf04b88d30a0ba9b5ecdad593aadc173c1</a></p>
+
+<h3 id="spacemit-spacemit-robotics-omni-agent-새-브랜치에서-로컬-확인-및-취소-구현">SpacemiT spacemit-robotics: omni-agent, 새 브랜치에서 로컬 확인 및 취소 구현</h3>
+
+<p>12월 22일, spacemit-robotics/omni-agent는 feat/confirmed-commands 브랜치를 새로 생성하고 모니터링 기간 내에 6회 푸시했다. 커밋은 로컬 확인 및 취소를 구현하여 취소를 미완료 동작으로 한정하고, 확인 대기 항목을 보호하며, 음성 진입과 일시 정지된 작업을 처리했다. CI는 전체 호스트 테스트 스위트의 제한 시간을 10분으로 완화했다.</p>
+
+<p><strong>출처</strong>: <a href="https://github.com/spacemit-robotics/omni-agent/tree/feat/confirmed-commands">https://github.com/spacemit-robotics/omni-agent/tree/feat/confirmed-commands</a></p>
+
+<h2 id="5-요약-및-동향-관찰">5. 요약 및 동향 관찰</h2>
+
+<p>오늘의 주선은 openRuyi 27 LTS RC0다. openRuyi의 첫 LTS 프리뷰 버전으로, 정식 버전은 15개월 유지보수를 제공할 예정이며 커널 베이스라인은 7.3.8과 6.18.67, 기반 스택은 OpenSSL 4.1.0과 Python 3.15.2로 변경된다. 같은 날 openRuyi 패키징 저장소는 ROCm 시리즈를 전체적으로 7.14.1로 올리고 hipfile과 stinkytofu를 추가했다. openRuyi의 롤링 저장소는 LTS 프리뷰 릴리스 당일 AI 및 HPC 소프트웨어 스택을 동시에 진전시켰다.</p>
+
+<p>RISC-V는 AI가 설계한 두 칩의 결과에서 평가 대상으로 선택되었다. OpenAI는 64비트 비순차 RV64GC 코어로 GPT-Ada를 평가하며, 통과한 설계의 평균 추정 처리량이 참조 코어의 5.0배라고 밝혔다. arXiv 논문은 GPT-6.3-Astra가 일곱 개의 RISC-V 설계를 위해 배치·배선 도구를 스스로 작성하고 모든 PPA 지표에서 OpenROAD와 상용 흐름을 뛰어넘었다고 주장한다. 두 결과 모두 EDA 도구와 시뮬레이션에서 나온 것이며 테이프아웃은 없고 지표 기준은 발표 측이 제시한 것이다.</p>
+
+<p>Bianjiang Space-Time은 소프트웨어 스택과 로봇 양쪽에서 매일 진전을 이어가고 있다. model-zoo-asr은 Qwen3-ASR이 K3 A100 코어를 구성할 수 있게 하고 GGUF 오디오 인코더를 지원한다. spacemit-robotics는 GO2에 스테레오 비전 추종을 추가하고, G1에 착석 자세로 시작 및 항공 케이스 복귀 위치 기능을 추가했다.</p>
+
+<p>IP 및 코어 쪽에서 XuanTie는 XXTSmsic 확장 문서를 공개하여 supervisor 소프트웨어 인터럽트의 MSI 전달과 guest 파일 선택을 보완했다. XiangShan은 Zihintntl 지원을 머지하고 기본 Chisel 버전을 7.16.0-xiangshan-2로 전환했다. 두 곳 모두 명령어와 확장 세부 사항을 보강하고 있다.</p>
+
+<p>기준 설명: GitHub 익명 API가 수집 시간대에 한도를 소진하여, 조직 푸시는 조직 저장소 페이지에 내장된 데이터로, 주요 저장소 커밋은 Atom feed와 커밋 페이지로 대체했다. 모니터링 기간 내 푸시가 있는 조직에는 XUANTIE-RV, sophgo, Nuclei-Software, espressif, spacemit-com, spacemit-robotics가 포함된다. sipeed, openhwfoundation, openRuyi-Project도 푸시가 있었다. XiangShan NEMU와 GEM5는 모니터링 기간 내 새 커밋이 없었고, revyos와 radxa-linkr는 푸시가 없었으며, openhwfoundation/core-v-verif의 푸시는 master가 아니다. Google News는 당일 임베디드 지능(구현지능) 보도가 주를 이뤘고, RISC-V 관련 매칭은 riscv.org 블로그와 GPT-Ada 보도뿐이었다. 회원 공식 웹사이트 391곳을 점검했으며 실질적 업데이트는 없었다. riscv100.top 점검에도 변화가 없었다. openRuyi 뉴스 페이지에는 27 LTS RC0 새 글이 있었다.</p>
+
+<h2 id="부록">부록</h2>
+
+<h3 id="전체-출처-목록">전체 출처 목록</h3>
+
+<ul>
+  <li><strong>[1]</strong> openRuyi 27 LTS RC0 릴리스 — <a href="https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release">https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release</a></li>
+  <li><strong>[2]</strong> openRuyi 릴리스 노트 커밋 — <a href="https://github.com/openRuyi-Project/homepage/commit/a5631dcf3664722db24f8ab372f39a6c241047ad">https://github.com/openRuyi-Project/homepage/commit/a5631dcf3664722db24f8ab372f39a6c241047ad</a></li>
+  <li><strong>[3]</strong> openRuyi 패키징 저장소 커밋 — <a href="https://github.com/openRuyi-Project/openRuyi/commits/main">https://github.com/openRuyi-Project/openRuyi/commits/main</a></li>
+  <li><strong>[4]</strong> openRuyi stinkytofu 커밋 — <a href="https://github.com/openRuyi-Project/openRuyi/commit/c047efe0538b53656997e0da8269ddeb70274701">https://github.com/openRuyi-Project/openRuyi/commit/c047efe0538b53656997e0da8269ddeb70274701</a></li>
+  <li><strong>[5]</strong> OpenAI Voyager — <a href="https://openai.com/index/voyager">https://openai.com/index/voyager</a></li>
+  <li><strong>[6]</strong> OpenAI Voyager 중국어 — <a href="https://openai.com/zh-Hans-CN/index/voyager">https://openai.com/zh-Hans-CN/index/voyager</a></li>
+  <li><strong>[7]</strong> arXiv 2612.35488 — <a href="https://arxiv.org/abs/2612.35488">https://arxiv.org/abs/2612.35488</a></li>
+  <li><strong>[8]</strong> openRuyi go2spec 커밋 — <a href="https://github.com/openRuyi-Project/go2spec/commit/dca6c649516060df7946f88d8df16244356d9949">https://github.com/openRuyi-Project/go2spec/commit/dca6c649516060df7946f88d8df16244356d9949</a></li>
+  <li><strong>[9]</strong> openRuyi-zero 커밋 — <a href="https://github.com/openRuyi-Project/openRuyi-zero/commit/f6a8d19d3aff37028d254e34b153707a6eace68f">https://github.com/openRuyi-Project/openRuyi-zero/commit/f6a8d19d3aff37028d254e34b153707a6eace68f</a></li>
+  <li><strong>[10]</strong> openRuyi labwc 커밋 — <a href="https://github.com/openRuyi-Project/openruyi-desktop-setup-labwc/commit/ec97aeb5387e55b8f843daec10d676f3e0c3bef1">https://github.com/openRuyi-Project/openruyi-desktop-setup-labwc/commit/ec97aeb5387e55b8f843daec10d676f3e0c3bef1</a></li>
+  <li><strong>[11]</strong> riscv.org: Guodong Xu — <a href="https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/">https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/</a></li>
+  <li><strong>[12]</strong> Sophgo sophon-demo 커밋 — <a href="https://github.com/sophgo/sophon-demo/commit/64e610c74e96852dfcbc814c87b7b0ebe6503327">https://github.com/sophgo/sophon-demo/commit/64e610c74e96852dfcbc814c87b7b0ebe6503327</a></li>
+  <li><strong>[13]</strong> Sophgo LLM-TPU #193 — <a href="https://github.com/sophgo/LLM-TPU/pull/193">https://github.com/sophgo/LLM-TPU/pull/193</a></li>
+  <li><strong>[14]</strong> Sipeed NanoKVM 커밋 — <a href="https://github.com/sipeed/NanoKVM/commits/main">https://github.com/sipeed/NanoKVM/commits/main</a></li>
+  <li><strong>[15]</strong> Sipeed NanoKVM-USB 커밋 — <a href="https://github.com/sipeed/NanoKVM-USB/commit/219a7494acecc045f434852178ef185254eccdff">https://github.com/sipeed/NanoKVM-USB/commit/219a7494acecc045f434852178ef185254eccdff</a></li>
+  <li><strong>[16]</strong> Electronics For You: Sabarmati S1 — <a href="https://www.electronicsforu.com/news/64-bit-risc-v-chip-targets-industrial-iot">https://www.electronicsforu.com/news/64-bit-risc-v-chip-targets-industrial-iot</a></li>
+  <li><strong>[17]</strong> XiangShan #7237 — <a href="https://github.com/OpenXiangShan/XiangShan/pull/7237">https://github.com/OpenXiangShan/XiangShan/pull/7237</a></li>
+  <li><strong>[18]</strong> XiangShan #7077 — <a href="https://github.com/OpenXiangShan/XiangShan/pull/7077">https://github.com/OpenXiangShan/XiangShan/pull/7077</a></li>
+  <li><strong>[19]</strong> XiangShan #7162 — <a href="https://github.com/OpenXiangShan/XiangShan/pull/7162">https://github.com/OpenXiangShan/XiangShan/pull/7162</a></li>
+  <li><strong>[20]</strong> XiangShan #7277 — <a href="https://github.com/OpenXiangShan/XiangShan/pull/7277">https://github.com/OpenXiangShan/XiangShan/pull/7277</a></li>
+  <li><strong>[21]</strong> XiangShan #7351 — <a href="https://github.com/OpenXiangShan/XiangShan/pull/7351">https://github.com/OpenXiangShan/XiangShan/pull/7351</a></li>
+  <li><strong>[22]</strong> XiangShan XSCache #124 — <a href="https://github.com/OpenXiangShan/XSCache/pull/124">https://github.com/OpenXiangShan/XSCache/pull/124</a></li>
+  <li>
+    <p><strong>[23]</strong> XiangShan difftest #1087 — <a href="https://github.com/OpenXiangShan/difftest/pull/108">https://github.com/OpenXiangShan/difftest/pull/108</a></p>
+  </li>
+  <li><strong>[24]</strong> XUANTIE 확장 규격 #83 — <a href="https://github.com/XUANTIE-RV/xuantie-extension-spec/pull/83">https://github.com/XUANTIE-RV/xuantie-extension-spec/pull/83</a></li>
+  <li><strong>[25]</strong> XUANTIE XXTSmsic 커밋 — <a href="https://github.com/XUANTIE-RV/xuantie-extension-spec/commit/e98664444a7cdd1d009237903cc4705e647f4d5e">https://github.com/XUANTIE-RV/xuantie-extension-spec/commit/e98664444a7cdd1d009237903cc4705e647f4d5e</a></li>
+  <li><strong>[26]</strong> SpacemiT model-zoo-asr #30 — <a href="https://github.com/spacemit-com/model-zoo-asr/pull/30">https://github.com/spacemit-com/model-zoo-asr/pull/30</a></li>
+  <li><strong>[27]</strong> SpacemiT model-zoo-asr #31 — <a href="https://github.com/spacemit-com/model-zoo-asr/pull/31">https://github.com/spacemit-com/model-zoo-asr/pull/31</a></li>
+  <li><strong>[28]</strong> SpacemiT model-zoo-vision #130 — <a href="https://github.com/spacemit-com/model-zoo-vision/pull/130">https://github.com/spacemit-com/model-zoo-vision/pull/130</a></li>
+  <li><strong>[29]</strong> SpacemiT model-zoo-vision #131 — <a href="https://github.com/spacemit-com/model-zoo-vision/pull/131">https://github.com/spacemit-com/model-zoo-vision/pull/131</a></li>
+  <li><strong>[30]</strong> SpacemiT model-zoo-vad #10 — <a href="https://github.com/spacemit-com/model-zoo-vad/pull/10">https://github.com/spacemit-com/model-zoo-vad/pull/10</a></li>
+  <li><strong>[31]</strong> SpacemiT model-zoo-vad #11 — <a href="https://github.com/spacemit-com/model-zoo-vad/pull/11">https://github.com/spacemit-com/model-zoo-vad/pull/11</a></li>
+  <li><strong>[32]</strong> SpacemiT model-zoo-tts #29 — <a href="https://github.com/spacemit-com/model-zoo-tts/pull/29">https://github.com/spacemit-com/model-zoo-tts/pull/29</a></li>
+  <li><strong>[33]</strong> SpacemiT llama.cpp 커밋 — <a href="https://github.com/spacemit-com/llama.cpp/commit/ed87f8c5c3f655d345b734518d20e66e0f3dc658">https://github.com/spacemit-com/llama.cpp/commit/ed87f8c5c3f655d345b734518d20e66e0f3dc658</a></li>
+  <li><strong>[34]</strong> SpacemiT llama.cpp 롤백 — <a href="https://github.com/spacemit-com/llama.cpp/commit/26bd5448c890ebc5d170c58e3e264e0cbc3383dd">https://github.com/spacemit-com/llama.cpp/commit/26bd5448c890ebc5d170c58e3e264e0cbc3383dd</a></li>
+  <li><strong>[35]</strong> SpacemiT docs-product #167 — <a href="https://github.com/spacemit-com/docs-product/pull/167">https://github.com/spacemit-com/docs-product/pull/167</a></li>
+  <li><strong>[36]</strong> Espressif llvm-project 커밋 — <a href="https://github.com/espressif/llvm-project/commits/release/esp_23.x">https://github.com/espressif/llvm-project/commits/release/esp_23.x</a></li>
+  <li><strong>[37]</strong> Espressif esp-claw 커밋 — <a href="https://github.com/espressif/esp-claw/commits/master">https://github.com/espressif/esp-claw/commits/master</a></li>
+  <li><strong>[38]</strong> Nuclei t0-sdk 커밋 — <a href="https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/5a07c378050e4cd3aea8d0aa43c2e01b03ed9a71">https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/5a07c378050e4cd3aea8d0aa43c2e01b03ed9a71</a></li>
+  <li><strong>[39]</strong> Nuclei t0-sdk 헤더 파일 — <a href="https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/8fce96bf8fb4e849597f9a940897bb2b22d8d485">https://github.com/Nuclei-Software/nuclei-t0-sdk/commit/8fce96bf8fb4e849597f9a940897bb2b22d8d485</a></li>
+  <li><strong>[40]</strong> SpacemiT unitree-go2 #19 — <a href="https://github.com/spacemit-robotics/unitree-go2/pull/19">https://github.com/spacemit-robotics/unitree-go2/pull/19</a></li>
+  <li><strong>[41]</strong> SpacemiT unitree-go2 #20 — <a href="https://github.com/spacemit-robotics/unitree-go2/pull/20">https://github.com/spacemit-robotics/unitree-go2/pull/20</a></li>
+  <li><strong>[42]</strong> SpacemiT humanoid_unitree_g1 커밋 — <a href="https://github.com/spacemit-robotics/humanoid_unitree_g1/commits/main">https://github.com/spacemit-robotics/humanoid_unitree_g1/commits/main</a></li>
+  <li><strong>[43]</strong> SpacemiT humanoid_common 커밋 — <a href="https://github.com/spacemit-robotics/humanoid_common/commit/1f21ac18ebb9b768ca89f721472c9b8f9931f7f0">https://github.com/spacemit-robotics/humanoid_common/commit/1f21ac18ebb9b768ca89f721472c9b8f9931f7f0</a></li>
+  <li><strong>[44]</strong> SpacemiT perception #22 — <a href="https://github.com/spacemit-robotics/perception/pull/22">https://github.com/spacemit-robotics/perception/pull/22</a></li>
+  <li><strong>[45]</strong> SpacemiT simulation_mujoco 커밋 — &lt;https://</li>
+</ul>
+
+<p>github.com/spacemit-robotics/simulation_mujoco/commit/83ae3abf04b88d30a0ba9b5ecdad593aadc173c1&gt;</p>
+<ul>
+  <li><strong>[46]</strong> SpacemiT omni-agent 브랜치 — <a href="https://github.com/spacemit-robotics/omni-agent/tree/feat/confirmed-commands">https://github.com/spacemit-robotics/omni-agent/tree/feat/confirmed-commands</a></li>
+</ul>
+
+<h3 id="출처-검증표">출처 검증표</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>출처</th>
+      <th>결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Google News</td>
+      <td>소수 확인</td>
+    </tr>
+    <tr>
+      <td>Phoronix</td>
+      <td>신규 없음</td>
+    </tr>
+    <tr>
+      <td>CNX</td>
+      <td>신규 없음</td>
+    </tr>
+    <tr>
+      <td>LinuxGizmos</td>
+      <td>신규 없음</td>
+    </tr>
+    <tr>
+      <td>riscv.org</td>
+      <td>블로그 1건</td>
+    </tr>
+    <tr>
+      <td>riscv100.top</td>
+      <td>변동 없음</td>
+    </tr>
+    <tr>
+      <td>GitHub 조직</td>
+      <td>여러 저장소 푸시</td>
+    </tr>
+    <tr>
+      <td>openRuyi 뉴스 페이지</td>
+      <td>27 LTS RC0</td>
+    </tr>
+    <tr>
+      <td>회원 공식 웹사이트</td>
+      <td>391개사 실질적 업데이트 없음</td>
+    </tr>
+  </tbody>
+</table>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ko/post.html#news-list" class="btn btn-main news-list-link">뒤로</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>문의하기</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>이메일:</strong> contact@kubuds.cn<br>
+            <strong>주소:</strong> 중국 상하이시 바오산구 가오이로 88호 1동 1층 108실<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>링크</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 Kubuds</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Shanghai Kubuds Technology Co., LTD">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/ja/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread" href="/rss/ja/rt-thread.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · rt-thread · 周报" href="/rss/ja/rt-thread/weekly.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ja/index.html">Kubuds</a></h2> -->
+      <a class="navbar-brand" href="/ja/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ja/">ホーム</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">サービス <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ja/service/simulator.html">シミュレータ</a></li>
+              <li><a class="dropdown-item" href="/ja/service/os.html">オペレーティングシステム</a></li>
+              <li><a class="dropdown-item" href="/ja/service/toolchain.html">ツールチェーン</a></li>
+              <li><a class="dropdown-item" href="/ja/service/chip.html">組み込みチップ</a></li>
+
+              <li><a class="dropdown-item" href="/ja/service/ide.html">IDE</a></li>
+              <li><a class="dropdown-item" href="/ja/service/aisys.html">AI システム</a></li>
+              <li><a class="dropdown-item" href="/ja/service/consultation.html">コンサルティング</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">ソリューション <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ja/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ja/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ja/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ja/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">コミュニティ <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ja/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ja/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ja/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ja/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ja/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ja/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ja/post.html" style="white-space: nowrap;">ニュースとイベント</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ja/about.html" style="white-space: nowrap;">会社概要</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ja/career.html">採用情報</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              日本語 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/rt-thread/weekly/2026/W52.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/rt-thread/weekly/2026/W52.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/rt-thread/weekly/2026/W52.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ko/rt-thread/weekly/2026/W52.html">
+                  한국어</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/rt-thread/weekly/2026/W52.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RT-Thread ウィークリーレポート (2026-12-21 ~ 2026-12-25) - Kubuds</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ja/">ホーム</a></li>
+                                <li class="breadcrumb-item"><a href="/ja/post.html#news-list" class="news-list-link">ニュースとイベント</a>
+                                </li>
+                                <li class="breadcrumb-item active">RT-Thread ウィークリーレポート (2026-12-21 ~ 2026-12-25)</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RT-Thread ウィークリーレポート (2026-12-21 ~ 2026-12-25)</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-25</span>
+                                    <span class="post-author">Kubuds</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>レポート期間</strong>：2026年12月21日（月）から12月25日（金）まで、5営業日、5期のデイリーレポート。さらに12-26のリリース日チェックを含み、12-25 08:00から12-26 17:00の場後変動をカバーする。</p>
+
+<hr />
+
+<h2 id="第1部概要">第1部・概要</h2>
+
+<blockquote>
+  <p>本節は今週の要点を抽出したもので、既定は800字以内（今期800字）。完全な項目、取引ごとの明細と情報源は第2部のアーカイブを参照。</p>
+</blockquote>
+
+<p>今週メインリポジトリへのマージは16件で、12-21、12-23、12-25の三日に分かれ、すべてRbb666がマージした。内訳はセキュリティと不具合修正が8件、ドキュメントが4件、新機能が2件、新BSPが1件、性能最適化が1件。週を通じて新規提案44件、新規イシュー14件、クローズしたイシュー6件。</p>
+
+<ul>
+  <li><strong>12-25の7件マージ</strong>：12204 ArtInChip D21xネイティブBSP、23ファイル、+685/-116。12256はnrf52840に選択可能なHFXOを追加し、SysTickとRTCの時基準の約1.6%のずれを修正。ほかに12240 Cortex-Mのメモリバリア、12233 sscanfのプレフィックス、3件のFinSHドキュメント。</li>
+  <li><strong>12-23の6件集中マージ</strong>：12192 STM32 drv_rtc、12224 RISC-V TLB、12225ビットマップ、12197ソフトRTC ioctl。12222と12227はmemory clobberを追加。6件合計+381/-89。</li>
+  <li><strong>メモリ順序の監査で一日に11件のイシューを起票</strong>：carlosqwqqwqによるRISC-Vとaarch64の原子プリミティブ、CASリトライ、ppc405とaarch64のバリアのカバー。BernardXiongが12-22 02:08に逐条確認し、すべてbugとマーク。</li>
+  <li><strong>修正のフォロー</strong>：12222、12224、12227、12233、12240はマージ済み。12223、12245、12246、12247はレビュー中。</li>
+  <li><strong>i2c ioctlは11分で応答</strong>：イシュー12228が<code class="highlighter-rouge">/dev/i2cN</code>のユーザポインタの問題を報告し、12229が即座にコミット、12-24に64 KiBの上限を追加。</li>
+  <li><strong>キューが上昇</strong>：未クローズの提案177件、イシュー351件で、12-19比でそれぞれ31件、10件増加。</li>
+  <li><strong>公式は依然沈黙</strong>：ニュースAPIは連続50日間新規アナウンスなし。12-24に証券日報が12-17のGD32サミットを再び言及。</li>
+</ul>
+
+<p><strong>今週の判断</strong>：今週のマージ量は16件に減少し、セキュリティ側はメモリ順序とコンパイラバリアが主軸。大型提案（Nuvoton 861ファイル、全志188ファイル）は依然マージされておらず、キューが31件増加したため、来週のペースはこれらのレビュー進捗にかかっている。</p>
+
+<hr />
+
+<h2 id="第2部アーカイブ">第2部・アーカイブ</h2>
+
+<blockquote>
+  <p>以下は今週の完全な本文で、構造・基準は過去のウィークリーレポートと同一。概要の各判断の根拠と情報源はここで逐条確認できる。</p>
+</blockquote>
+
+<p><strong>素材出所</strong>：本誌のRT-Thread動向デイリーレポート5期（12-21、12-22、12-23、12-24、12-25）。12-21期は週末をまたぐ72時間の調査期間で、起点は12-18 08:00。12-25 08:00以降の項目はリリース日チェックにより補完し、メインリポジトリのコミットAtomソース、マージ検索、提案APIとキューのカウント実測に基づく。</p>
+
+<p><strong>編集説明</strong>：カーネルとバージョン、ドライバとフレームワーク、エコシステムとベンダーアダプション、公式とコミュニティ活動、業界応用の5つの観点をカバー。本文の事実と日付は逐条当期のデイリーレポート原文とリリース日チェックに由来。マージ統計は12-21から12-25に成立した16件のコミットをカバーし、合計で1847行を追加、332行を削除。日付はすべて北京時間。</p>
+
+<h2 id="1-今週の要聞">1. 今週の要聞</h2>
+
+<ul>
+  <li>
+    <p><strong>今週メインリポジトリへのマージ16件、三日に分けて成立（12-21 ～ 12-25）</strong>：12-21に3件、12-23に6件、12-25に7件で、すべてRbb666がマージ。内訳はセキュリティと不具合修正8件、ドキュメント4件、新機能2件、新BSP 1件、性能最適化1件。週を通じて新規提案44件とイシュー14件、クローズしたイシュー6件。</p>
+  </li>
+  <li>
+    <p><strong>12-25の7件マージ、ArtInChip D21xネイティブBSPを含む</strong>：12204はD21xとD213ECV-DEMO-V4-0にネイティブBSPを追加。23ファイル、+685/-116、3件のコミット。MMIO、クロック、リセット、起動のサポートを含み、RISC-V共通の移植とPLIC初期化を再利用し、GPIOピンデバイスとUART0 Serial-v1ポーリングを新規追加。作者boa-zはボード上でSPI NANDのコールドブートとGPIOループバックを検証。同日の12256はnrf52840に選択可能なHFXOを追加し、SysTickとRTCの時基準の約1.6%のずれを解消。</p>
+  </li>
+  <li>
+    <p><strong>12-23の6件集中マージ、4件のセキュリティ修正が成立</strong>：12192 STM32 drv_rtcの修正。12222と12227はRISC-Vとaarch64の割り込みパスにmemory clobberを追加。12224はRISC-Vカーネル空間のTLBインバリデーションを全体リフレッシュへ。12197はソフトRTC ioctlにユーザポインタ検証を追加。12225はビットマップが機械語単位で満ビットのワードをスキップするように。6件合計+381/-89で、25分間にマージし、イシュー12176、12220、12217、12211を同時にクローズ。</p>
+  </li>
+  <li>
+    <p><strong>メモリオーダーとコンパイラバリア監査：12-21 新規 11 件起票</strong>：うち 10 件は carlosqwqqwq が起票し、RISC-V legacy CAS の再試行による期待値上書き（12209）、RISC-V アトミックプリミティブの .aq/.rl 欠落（12212）と aarch64 アトミックバリア（12210）をカバー。ほかに aarch64 と RISC-V の割り込みパスで memory clobber が欠落（12211、12217）、aarch64 バリアが ish を使用（12216）、cortex-m4/7 の IAR ブランチでバリア欠落（12218）。残りは ppc405 の io.h（12219）、RISC-V TLB がグローバル PTE をフラッシュしない問題（12220）と全志 intc のシフト越界（12214）。BernardXiong が 12-22 02:08 に逐条確認し bug とマーク、12209 の優先度が高いと注記。</p>
+  </li>
+  <li>
+    <p><strong>9 件の修復提案を 1 週間追跡、5 件がマージ済み</strong>：12222、12223、12224、12227 が 12-22 コミット、12240 と 12233 が 12-23 コミット、12245、12246、12247 が 12-24 コミット。12-23 に 12222、12224、12227 をマージ、12-25 に 12240 と 12233 をマージ。12223、12245、12246、12247 はレビュー中で、うち 12245 は clang-format 違反で CI 再実行待ち。</p>
+  </li>
+  <li>
+    <p><strong>i2c ioctl ユーザーポインタ：11 分で応答、2 回のレビューで 64 KiB 上限を追加（12-23 ~ 12-24）</strong>：9228 は 12-23 01:59 に、RT-Smart の <code class="highlighter-rouge">/dev/i2cN</code> ioctl がユーザーポインタをカーネルポインタとして扱う問題を報告。単一の ioctl でカーネルメモリの読み書きが可能なる。BernardXiong が 02:10 に提案 12229 をコミット。12-23 21:13 に GreyFoox が 42 メッセージ × 65535 バイトは 2.75 MB のカーネル割り当てに達し得ると指摘。12-24 00:12 に I2C_USER_MAX_BYTES 64 KiB 上限を追加し、検証してから割り当てる方式に変更。</p>
+  </li>
+  <li>
+    <p><strong>レビュー待ちキューが増加（12-26 実測）</strong>：未クローズ提案 177 件、未クローズ起票 351 件。12-19 は 146 件と 341 件で、1 週間で 31 件と 10 件増加。</p>
+  </li>
+  <li>
+    <p><strong>公式インターフェイスが連続 50 日新着お知らせなし（12-21 ~ 12-25）</strong>：公式ニュースインターフェイスは依然 5 件を返し、最新 1 件は 11-06 15:54 でストップ。12-24 に証券日報網が兆易創新の追加持株報道を掲載し、12-17 GD32 サミットでの RT-Thread の講演を再言及。12-19 深センサロンの事後レポートは依然として検索できない。</p>
+  </li>
+</ul>
+
+<h2 id="2-カーネルとバージョン動向">2. カーネルとバージョン動向</h2>
+
+<h3 id="バージョンとメインブランチ">バージョンとメインブランチ</h3>
+
+<p><strong>日付と情報源</strong>：2026-12-21 から 2026-12-26 のバージョンページ、タグページ、コミット一覧と Atom フィード。</p>
+
+<ul>
+  <li><strong>正式バージョン</strong>：releases と tags に追加なし。最新は引き続き v5.3.0、9 月 10 日発表。v5.2.2 は 2025 年 10 月 31 日発表。</li>
+  <li><strong>メインライン方針</strong>：master の include/rtdef.h は 5.4.0 で、起票の v5.4.0-dev 表記と一致。5.4 サイクルにはプレリリースタグはまだない。</li>
+  <li><strong>今週のマージ</strong>：16 件。12-21 が 3 件、12-23 が 6 件、12-25 が 7 件。最終は 12-25 15:06 の 8d818636。</li>
+  <li><strong>空白期間</strong>：12-18 15:51 から 12-21 20:21、約 76 時間。12-21 20:29 から 12-23 14:19、約 42 時間。12-23 14:44 から 12-25 14:07、約 47 時間。12-25 15:06 以降から 12-26 17:00 まで新規コミットなし、約 26 時間。</li>
+  <li><strong>リリース日検証</strong>：12-25 08:00 から 12-26 17:00 の追加はマージ 7 件、新規提案 14 件、新規起票 2 件（12259、12262）、クローズ起票 1 件（12218）。</li>
+</ul>
+
+<h3 id="今週のマージ一覧">今週のマージ一覧</h3>
+
+<p><strong>12-21（3 件）</strong>：#12189 libc/posix の hostname 対応、16 ファイル、+632/-21、コミット 80fe25d8、提案は dongly が 12-17 作成。#12194 smc911x の送信フレーム長制限、2 ファイル、+7、コミット 45e83906、起票 12193 をクローズ。#12203 libc 3 関数の Doxygen コメント、2 ファイル、+22、コミット 0958d387。</p>
+
+<p><strong>12-23（6 件）</strong>：#12192 STM32 drv_rtc 修正、1ファイル、+141/-50、5コミット、コミット 1a49ea35。#12222 RISC-V 64 trap.c の sstatus アセンブリに memory clobber を追加、+3/-3、コミット 84c84837。#12227 aarch64 DAIF アクセスに memory clobber を追加、+2/-2、コミット da37cacf。#12224 RISC-V カーネル空間の TLB 無効化を全量リフレッシュに変更、+1/-1、コミット a9027da2。#12225 ビットマップがマシンワード単位で満杯ワードをスキップ、+26/-2、コミット 7920fd8f。#12197 ソフト RTC の ioctl パラメータ検証後にコピー、3ファイル、+208/-31、コミット 2b9d73da。</p>
+
+<p><strong>12-25（7 件）</strong>：#12204 ArtInChip D21x ネイティブ BSP、23ファイル、+685/-116、コミット 132daae5。#12256 nrf52840 オプションの HFXO、2ファイル、+34、コミット 8d818636。#12240 Cortex-M4/7/85 の IAR と ARMCC ブランチにメモリバリアを追加、3ファイル、+24/-30、コミット 4ac832f2。#12233 sscanf の符号付き16進プレフィックス、2ファイル、+22/-1、コミット 432fd4e2。#12252 D1s、RV-STAR、RED-V ドキュメント、3ファイル、+3/-11、コミット 4c7fcbd7。#12253 Renesas RA2 と RA4 ドキュメント、3ファイル、+19/-28、コミット d5ba48b7。#12254 Renesas RA6 ドキュメント、3ファイル、+18/-36、コミット 4db702bf。</p>
+
+<p><strong>合計</strong>：16件、追加 1847行、削除 332行。セキュリティと不具合修正 8件、ドキュメント 4件、新機能 2件、新 BSP 1件、性能最適化 1件。</p>
+
+<h3 id="セキュリティと不具合の収束">セキュリティと不具合の収束</h3>
+
+<p><strong>日付と情報源</strong>：2026-12-21 から 2026-12-26 のイシューと提案。</p>
+
+<ul>
+  <li><strong>input_uapi ユーザーポインタ（12-20 ~ 12-25）</strong>：議題 12205 は <code class="highlighter-rouge">input_uapi_fops_ioctl()</code> が ioctl 引数をカーネルバッファとして扱う問題を報告。EVIOCGPROP を用いて最大 16383 バイトのカーネルゼロクリアを実行できる。提案 12213 が 12-21 15:19 にコミットされ、<code class="highlighter-rouge">input_uapi_copy_to_user()</code> を新設し 6 類のコマンドを安全なコピー経由に変更、1 ファイル変更、+146/-59。12-22 03:10 と 12-25 03:11 の 2 回のレビューを経て、12-24 に作者が fcntl フォールバック時のエラーコード保持を追加、依然オープン。</li>
+  <li><strong>NFS authnone_create 無限 loop（12-21 ~ 12-22）</strong>：提案 12221 は 1 行のみ変更で、無限 loop と無制限のヒープオーバーフローを修正する。<code class="highlighter-rouge">auxi[tmp_cnt]</code> を <code class="highlighter-rouge">auxi[tmp_cnt++]</code> に変更。12-22 03:10 の再確認でブロッカーは見つからず、CI 待ち。</li>
+  <li><strong>i2c ioctl ユーザーポインタ（12-23 ~ 12-24）</strong>：トップニュース第 6 項参照。提案 12229 は 2 ファイル変更、+227/-1、合計バイト上限 64 KiB をカバー、レビュー中。</li>
+  <li><strong>RISC-V legacy CAS リトライ（12-22 ~ 12-25）</strong>：議題 12209 は <code class="highlighter-rouge">sc</code> のステータスコードが期待値を保存するレジスタへ書き戻される問題を報告。提案 12223 は期待値を読み取り専用入力として維持し、result と status を早期破壊出力に変更、+30/-28。12-25 03:11 に完全な静的レビューを通過、CI 実行待ち。</li>
+  <li><strong>RISC-V TLB グローバルページ（12-22 ~ 12-23）</strong>：議題 12220 は <code class="highlighter-rouge">rt_hw_tlb_invalidate_aspace()</code> がカーネル空間に対して <code class="highlighter-rouge">sfence.vma x0, asid</code> を実行する問題を報告。この命令は <code class="highlighter-rouge">PTE_G</code> をフラッシュしない。提案 12224 は <code class="highlighter-rouge">aspace != &amp;rt_kernel_space</code> の判定を 1 行追加、12-23 マージ。</li>
+  <li><strong>aarch64 メモリバリア（12-24 ~ 12-25）</strong>：提案 12246 は <code class="highlighter-rouge">rt_hw_atomic_store()</code> に先行 dmb ish を追加。CAS を ldaxr に変更し、失敗分岐に clrex を追加、+5/-2。提案 12247 は <code class="highlighter-rouge">rt_hw_dmb/wmb/rmb/dsb</code> を Inner Shareable から Full System ドメインへ変更、4 行置換。いずれも 12-25 03:11 のレビューで COMMENT。</li>
+  <li><strong>RISC-V AMO の順序（12-24 ~ 12-25）</strong>：提案 12245 は 10 本の AMO 命令に <code class="highlighter-rouge">.aqrl</code> を追加。CAS を <code class="highlighter-rouge">fence rw, rw</code> と <code class="highlighter-rouge">lr.aqrl</code>、<code class="highlighter-rouge">sc.rl</code>、締めの fence に変更、+13/-13。12-25 03:11 时点で clang-format 違反のため再実行待ち。</li>
+  <li><strong>STM32 drv_rtc（12-21 ~ 12-23 クローズ）</strong>：12192 がアラーム無効化未呼び出し、曜日マッピングの 1 日ずれ、年上限と HAL エラーコードを修正。12-21 14:43 にアラーム読み書きの排他ロックを追加、12-23 マージ。</li>
+  <li><strong>ソフト RTC ioctl（12-19 ~ 12-23 クローズ）</strong>：12197 は devfs で RTC コマンド引数がユーザーアドレス空間にあることを検証、3 ファイル変更、+208/-31、12-23 マージ。</li>
+  <li><strong>smc911x 送信フレーム（12-18 ~ 12-21 クローズ）</strong>：12194 は <code class="highlighter-rouge">tot_len</code> を 2048 と 0x7ff に制限、2 ファイル、+7、12-21 マージし議題 12193 をクローズ。</li>
+  <li><strong>c28x 可変長引数（12-21 ~ 12-25）</strong>：議題 12207 は 16 ビット int の下で version と list コマンドが誤った値を出力する問題を報告。BernardXiong は 12-24 02:05 に呼び出し点の型不一致を確認し、tiny formatter の変更は 152 個の 64 ビット構成の呼び出し点と一緒に行う必要があると指摘。提案 12243 は 12-24 17:40 にコミット、2 ファイル変更、+32/-34、12-25 03:11 のレビューで COMMENT。</li>
+  <li><strong>全志 intc シフト越界（12-21 ~ 12-22）</strong>：議題 12214 と提案 12215 は同日コミット。12-22 09:32 にビットマスクを 1U に変更、shiftTooManyBitsSigned は 9 箇所から 0 箇所に減少。</li>
+  <li><strong>CI コマンドインジェクション（12-23）</strong>：提案 12232 は auto_assign_reviewers ワークフロー内の eval を除去し、jq 引数と base64 エンコードに切り替え。</li>
+  <li><strong>その他レビュー中</strong>：12230 ppc405 I/O ヘルパーに memory clobber を追加。12237 regulator 有効数カウント。12239 SDIO 電源有効化。12242 gpio-fan のプローブと極性。12226 PM tick 補償をスケジューラクリティカルセクションに変更。12244 ビットマップ utest を CI に導入、12241 のマージ待ちを指示された。</li>
+</ul>
+
+<h3 id="レビューキューの所見">レビューキューの所見</h3>
+
+<ul>
+  <li><strong>キューの規模</strong>：12-26 の実測で未クローズのプルリクエスト 177 件、未クローズのイシュー 351 件。12-19 の対応する数値は 146 と 341 で、1 週間でプルリクエストが 31 件増加、イシューが 10 件増加した。</li>
+  <li><strong>今週の新規</strong>：新規プルリクエスト 44 件、新規イシュー 14 件。イシューはそれぞれ 12207、12209、12210、12211、12212、12214、12216、12217、12218、12219、12220、12228、12259 と 12262。</li>
+  <li><strong>クローズ</strong>：イシュー 12193、12176、12211、12217、12220、12218 が修正のマージに伴いクローズされた。計 6 件。プルリクエスト 12051 は 12-23 18:05 にクローズされ、12-26 11:00 に再オープンされた。</li>
+  <li><strong>レビューのペース</strong>：BernardXiong は 12-22 03:10 に 7 件、12-23 03:13 に 8 件、12-25 03:11 に 8 件をレビューした。Rbb666 は 12-21 10:33 から 10:34 にかけてインラインで 4 件をレビューし 9 件のコメントを出し、12-23 14:19 から 14:44、12-25 14:07 から 15:06 の 2 つの時間帯に集中的にマージした。wdfk-prog は 12-24 09:31 と 09:32 に 12226 と 12240 を承認した。</li>
+  <li><strong>大型プルリクエストは引き続きキューに残る</strong>：12178 Nuvoton Cortex-M 統合は 861 ファイル、+136827/-178561 で、12-21 に 3 件の新しい CANFD コメントを受け取った。11877 全志 F101 と H616 は 188 ファイル、+41910/-18 で、12-25 に 17 件の共通ドライバーファイルと約 70 件のファイルフォーマットの失敗が指摘された。11912 OSPI と OctaFlash は 35 ファイル、+4725/-1355 で、12-23 に 2 か所のブロッキング問題の修正が確認され、残り 2 件はタスク待ち。12198 全志 T113 は 12-22 03:10 に承認されたが、12-26 時点でもオープンのまま。12090 CAN フレームワーク再構成は 12-18 に <code class="highlighter-rouge">item-&gt;hdr_bank</code> への回帰を求められた。12101 SPI フレームワークのイシューは 12-22 と 12-23 に nikhilred2619 と CliffLL の応答を得た。</li>
+</ul>
+
+<h2 id="3-エコシステムとベンダーアダプテーション">3. エコシステムとベンダーアダプテーション</h2>
+
+<h3 id="ベンダー-bsp">ベンダー BSP</h3>
+
+<ul>
+  <li><strong>ArtInChip</strong>：12204 が 12-25 14:36 にマージされ、23 ファイル、+685/-116、3 コミット。D21x SoC と D213ECV-DEMO-V4-0 向けに MMIO、クロック、リセット、起動サポートを追加し、RISC-V 共通ポートと PLIC 初期化を再利用。GPIO pin デバイス、UART0 Serial-v1 ポーリングを新規追加し、UART0 から UART7 までのリソース定義を整理。作者 boa-z は D213 デフォルト設定のビルド、SPI NAND のコールドブート、FinSH 115200 8N1、GPIO ループバックを検証。12-23 14:20 に Rbb666 が bsp/README.md の説明追加を要求し、作者が追記済み。</li>
+  <li><strong>nrf52840</strong>：12256 が 12-25 15:06 にマージされ、2 ファイル、+34。<code class="highlighter-rouge">BSP_USING_HFXO</code> を新規追加しデフォルトは無効。有効時は SysTick 設定前に外部 32 MHz クリスタルを起動し、5 ms のタイムアウト保護付き。作者 flespark はボード上で SysTick と RTC に約 1.6% の誤差を測定。</li>
+  <li><strong>全志</strong>：T113 の 12198（13 ファイル、+470/-77）は 12-22 03:10 に BernardXiong の承認を得たが未マージ。V861 と F101 の 11877（188 ファイル、+41910/-18）は依然としてレビュー中で、reviewDecision は CHANGES_REQUESTED。</li>
+  <li><strong>Nuvoton</strong>：12178 は 861 ファイル、+136827/-178561 を変更。12-21 09:52 に作者が3件の旧指摘に返信し、10:34 に CANFD に関する新たな3件の指摘を受領。</li>
+  <li><strong>STM32</strong>：drv_rtc 12192 が 12-23 にマージ。</li>
+  <li><strong>APM32</strong>：12264 は2つの F407 BSP の board.h 重複 include を削除、12-26 13:22 にコミットされ、2 ファイル、-2 行を変更。</li>
+  <li><strong>c28x</strong>：12206 は list_thread のスタック上方成長分岐でのビルド失敗を修正。12208 は <code class="highlighter-rouge">rt_hw_stack_init()</code> で ST0 を 0x0080 に設定し、新スレッド初回フレームの積の左シフトを修正。いずれも 12-22 03:10 に審査ブロッカーなし。作者は LAUNCHXL-F2800137 で実測し、<code class="highlighter-rouge">MPY 3000 * 7</code> が本来 21000 となるところ 42000 だった。</li>
+  <li><strong>Renesas</strong>：12252、12253、12254 の3件のドキュメントが 12-25 にマージされ、RA2、RA4、RA6 と RV-STAR、RED-V、D1s の FinSH 例を更新。</li>
+  <li><strong>GD32 下流リポジトリ</strong>：GD32-MCU-IOT/gd32_rt-thread の提案 80 は GD32E535V-EVAL 向け BSP を追加。12-24 11:01 から 11:34 に複数のレビューと CI レポートが追加され、33 個の GD32 BSP がビルド成功、コミット 66420e5。期間内に当該リポジトリは gd32e535v-eval-bsp ブランチをプッシュ。</li>
+</ul>
+
+<h3 id="ソフトウェアパッケージとミドルウェア">ソフトウェアパッケージとミドルウェア</h3>
+
+<ul>
+  <li><strong>CherryUSB</strong>：提案 12238 が 12-23 17:32 に提出され、コンポーネントを v1.7.0 に更新、302 ファイル。packages リポジトリは 12-15 に f628471 で更新済み。</li>
+  <li><strong>AT Server</strong>：12231 はコマンド名で数字をサポート可能にし、2022 年に提起された課題 6124 を修正、ホスト側 16 テスト。</li>
+  <li><strong>klibc とツールチェーン</strong>：12233 の sscanf 符号付き十六進は 12-25 にマージ済み。12234 は mkromfs が Python 3 で標準出力へ書き出す問題を修正；12235 は include 連続オプションの解析を修正；いずれもオープン。</li>
+  <li><strong>デバイスモデル</strong>：12237 は regulator 有効化カウントを修正、12239 は SDIO 電源投入有効化を修正、12242 は gpio-fan のプローブと極性を修正し、3件とも 12-23 に提出。12-24 09:48 に GuEe-GUI が 12242 で gpios 名を変更すべきでないと指摘。</li>
+  <li><strong>QEMU ドキュメント</strong>：12236 は QEMU クイックスタート内の list_thread などの旧コマンドを list thread に修正し、12-23 16:56 に提出。</li>
+  <li><strong>libadt</strong>：12225 はマージ済み。12241 は 5 つのテストユニットを追加。12244 は CI へ統合、12241 のマージ待ちを要求された。</li>
+  <li><strong>PM とクロック</strong>：12226 は PM tick 補償をスケジューラクリティカルセクションへ切り替え、作者は nrf52840 実機で検証。12265 は clock_time 連続クロック源を基に PM tickless の最小クローズドループを提供、22 ファイル、+1412/-306、現在 Draft。</li>
+</ul>
+
+<h3 id="検証説明">検証説明</h3>
+
+<ul>
+  <li><strong>org プッシュ</strong>：今週 <code class="highlighter-rouge">org:RT-Thread</code> でプッシュがあったリポジトリはメインリポジトリのみ。env の最終プッシュは 12-20 20:30 で止まり、sdk は 12-18、packages は 12-15 で止まっている。</li>
+  <li><strong>topic:rt-thread</strong>：今週プッシュがあったコミュニティリポジトリは計 8 個。firmloop/drivenexus、DeguiLiu/coact、GD32-MCU-IOT/gd32_rt-thread と Mrawdian/minerva は通常の更新。moieo/packzero は 12-23 に新規作成されたリポジトリで、boa-z/rt-carplay-demo と promise1208/reviewing-and-testing-code も今週出現した。zlgopen/awtk は汎用 GUI で、エコシステムの参考であり専項ではない。</li>
+  <li><strong>フォーラム</strong>：今週の 5 期分のデイリーレポートはフォーラムの状態を再確認しておらず、結論は出さない。</li>
+</ul>
+
+<h2 id="4-公式コミュニティイベント">4. 公式・コミュニティイベント</h2>
+
+<h3 id="公式チャネル">公式チャネル</h3>
+
+<ul>
+  <li><strong>ニュース API</strong>：依然として 5 件を返し、最新は 11-06 15:54 で止まっている。12-21 で 45 日、12-25 時点で 49 日、12-26 で 50 日に達する。</li>
+  <li><strong>外部メディア</strong>：12-24 20:01 に証券日報網が兆易創新の実質支配者による増持完了と GD32 プラットフォームエコシステムに関する報道を掲載し、12-17 の GD32 サミットでの RT-Thread の導入共有を再び取り上げた。Google News のその他のヒットは CSDN のチュートリアル系記事。CNX Software は 12-23 に CMRX オープンソース RTOS を紹介する記事を出したが、RT-Thread には触れていない。Hacker News は週を通じて有効なヒットなし。</li>
+  <li><strong>オフラインイベント</strong>：深圳開発者技術サロンは 12-19 に開催済みで、12-25 8 時時点で開催後の報道はない。北京会場は 2027-01-16。</li>
+</ul>
+
+<h3 id="コミュニティプロジェクト">コミュニティプロジェクト</h3>
+
+<ul>
+  <li><strong>firmloop/drivenexus（12-21）</strong>：スマート装備向けの組込み制御プラットフォーム。期間内の 5 コミットは PineCAM 現場巡視端末に集中し、Qt 上位機の巡視ページと MQTT 連携を含む。</li>
+  <li><strong>DeguiLiu/coact（12-21 ~ 12-22）</strong>：RT-Thread をサポートする C++17 能動オブジェクトと階層状態機械フレームワークで、82 スターから 83 スターに増加。期間内はドキュメントのコミットがあり、入門ガイドを書き直し当面 ISP パイプラインのサンプル設計をリリースした。</li>
+  <li><strong>Mrawdian/minerva（12-22 ~ 12-23）</strong>：中国オープンソースハードウェアエコシステムを対象とした情報サイト、1 スター。期間内は週次のパイプライン実行と事実の修正。</li>
+  <li><strong>moieo/packzero（12-23 新規作成）</strong>：ゼロアロケーションの MessagePack エンコード／デコードライブラリで、ANSI C89 で記述。README は FreeRTOS、RT-Thread、Zephyr と uC/OS の四つの移植ディレクトリを記載。作者は初日に 9 コミット。</li>
+  <li><strong>boa-z/rt-carplay-demo（12-23）</strong>：オープンソースの CarPlay と Android Auto 向け車載機リファレンスプロジェクト、0 スター。</li>
+  <li><strong>promise1208/reviewing-and-testing-code（12-24）</strong>：組込みソフトウェアのレビューとテスト用 Skill、1 スター。期間内に移行に関する注意を追加し、読み取り専用アーカイブに変換した。</li>
+</ul>
+
+<h2 id="5-業界応用とビジネス動向">5. 業界応用とビジネス動向</h2>
+
+<ul>
+  <li><strong>GD32 エコシステム</strong>：12-24 の証券日報網の報道は兆易創新の GD32 プラットフォームエコシステムに言及し、12-17 の GD32 エコシステム開発者サミットでの RT-Thread の共有を振り返った。このサミットは 12-18 のデイリーレポートで既に収録済みであり、本項目は開催後報道での再言及である。</li>
+  <li><strong>判断</strong>：今週の業界側はこの開催後の再言及のみ。新しい商用事例や量産レベルの導入情報はない。</li>
+</ul>
+
+<h2 id="6-トレンド観察">6. トレンド観察</h2>
+
+<ul>
+  <li><strong>マージ数が 16 コミットに減少</strong>：先週の対象期間は 35 コミットで、今週は 16 コミット。12-25 の 7 コミットはリリース日チェックによる。マージは依然としてメンテナが集中操作する三つの時間帯に集中している。</li>
+  <li><strong>メモリオーダーとコンパイラバリアがセキュリティの主軸に</strong>：12-21 の丸一日で 11 件のイシューが起票された。12-22 から 12-24 に 9 コミットの修正が提出され、12222、12224、12227、12233、12240 の 5 件が一週間以内にマージされた。イシューからプロポーザルまでは多くが 1 日以内。</li>
+  <li><strong>大規模変更の BSP とフレームワークがキューに滞留</strong>：Nuvoton の 861 ファイル、全志 188 ファイル、OSPI 35 ファイルがマージ待ちで、T113 は承認済みだが未マージ。12178 と 11877 はともに汎用ドライバファイルに触れており、レビューにはドライバメンテナの共同参加が必要。</li>
+  <li><strong>キューが回復</strong>：未クローズのプロポーザルは 146 件から 177 件に増え、イシューは 341 から 351 に増えた。一週間で新規プロポーザルが 44 件、マージが 16 件で、増加分はキューに残った。</li>
+  <li><strong>セキュリティ対応はマージより速い</strong>：i2c ioctl はイシューからプロポーザルまで 11 分だったが、そのプロポーザルは 2 回のレビューを経てもなおマージされていない。12213、12221、12223、12245、12246、12247 はいずれも CI またはフォーマットチェック待ち。</li>
+  <li><strong>公式チャネルの不在が続く</strong>：ニュース API は 50 日間新着告知なし。対外的な情報は開催後報道とコミュニティリポジトリに依存。コード側は依然として唯一の安定した情報源。</li>
+</ul>
+
+<h2 id="付録素材と検証">付録：素材と検証</h2>
+
+<p><strong>素材</strong>：本誌の 12-21、12-22、12-23、12-24、12-25 の 5 期分のデイリーレポート。リリース日チェックは 12-25 08:00 から 12-26 17:00 をカバーする。</p>
+
+<p><strong>検証方式</strong>：メインリポジトリのコミットとマージはコミット一覧、Atom フィードと統合検索で照合。提案の状態は一件ずつ API を読み取る。キューのカウントは検索 API の total_count を使用。公式 API は直接取得。リリース日の検証には 12-25 14:07 から 15:06 までの 7 件のマージ、12-25 から 12-26 の 14 件の新規提案と 2 件の新規課題 12259、12262 を追補。</p>
+
+<h3 id="情報源検証表">情報源検証表</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>情報源</th>
+      <th>検証結果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>メインリポジトリのマージ</td>
+      <td>16 件、三日間で反映</td>
+    </tr>
+    <tr>
+      <td>空白期間</td>
+      <td>最長 76 時間</td>
+    </tr>
+    <tr>
+      <td>新規提案</td>
+      <td>44 件</td>
+    </tr>
+    <tr>
+      <td>新規課題</td>
+      <td>14 件</td>
+    </tr>
+    <tr>
+      <td>クローズ課題</td>
+      <td>6 件</td>
+    </tr>
+    <tr>
+      <td>バージョンとタグ</td>
+      <td>v5.3.0、ソースコード v5.4.0-dev</td>
+    </tr>
+    <tr>
+      <td>packages</td>
+      <td>新規コミットなし</td>
+    </tr>
+    <tr>
+      <td>env と sdk</td>
+      <td>新規コミットなし</td>
+    </tr>
+    <tr>
+      <td>キュー</td>
+      <td>177 提案、351 課題</td>
+    </tr>
+    <tr>
+      <td>公式 API</td>
+      <td>5 件、11-06 で停止</td>
+    </tr>
+    <tr>
+      <td>Google News</td>
+      <td>1 件の会後の再提起</td>
+    </tr>
+    <tr>
+      <td>Hacker News</td>
+      <td>ヒットなし</td>
+    </tr>
+    <tr>
+      <td>topic プッシュ</td>
+      <td>8 リポジトリ</td>
+    </tr>
+    <tr>
+      <td>リリース日のマージ</td>
+      <td>7 件</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="情報源一覧完全版">情報源一覧（完全版）</h3>
+
+<ul>
+  <li><strong>[1]</strong> メインリポジトリのコミット一覧 — <a href="https://github.com/RT-Thread/rt-thread/commits/master">https://github.com/RT-Thread/rt-thread/commits/master</a>。</li>
+  <li><strong>[2]</strong> Releases — <a href="https://github.com/RT-Thread/rt-thread/releases">https://github.com/RT-Thread/rt-thread/releases</a>。</li>
+  <li><strong>[3]</strong> Tags — <a href="https://github.com/RT-Thread/rt-thread/tags">https://github.com/RT-Thread/rt-thread/tags</a>。</li>
+  <li><strong>[4]</strong> rtdef.h — <a href="https://github.com/RT-Thread/rt-thread/blob/master/include/rtdef.h">https://github.com/RT-Thread/rt-thread/blob/master/include/rtdef.h</a>。</li>
+  <li><strong>[5]</strong> 提案 12189（hostname サポート） — <a href="https://github.com/RT-Thread/rt-thread/pull/12189">https://github.com/RT-Thread/rt-thread/pull/12189</a>。</li>
+  <li><strong>[6]</strong> 提案 12194（smc911x 送信フレーム長） — <a href="https://github.com/RT-Thread/rt-thread/pull/12194">https://github.com/RT-Thread/rt-thread/pull/12194</a>。</li>
+  <li><strong>[7]</strong> イシュー 12193（smc911x 範囲外報告） — <a href="https://github.com/RT-Thread/rt-thread/issues/12193">https://github.com/RT-Thread/rt-thread/issues/12193</a>。</li>
+  <li><strong>[8]</strong> 提案 12203（libc Doxygen コメント） — <a href="https://github.com/RT-Thread/rt-thread/pull/12203">https://github.com/RT-Thread/rt-thread/pull/12203</a>。</li>
+  <li><strong>[9]</strong> イシュー 7426（libc インターフェースコメントタスク） — <a href="https://github.com/RT-Thread/rt-thread/issues/7426">https://github.com/RT-Thread/rt-thread/issues/7426</a>。</li>
+  <li><strong>[10]</strong> 提案 12192（STM32 drv_rtc 修正） — <a href="https://github.com/RT-Thread/rt-thread/pull/12192">https://github.com/RT-Thread/rt-thread/pull/12192</a>。</li>
+  <li><strong>[11]</strong> 提案 12222（RISC-V trap.c バリア） — <a href="https://github.com/RT-Thread/rt-thread/pull/12222">https://github.com/RT-Thread/rt-thread/pull/12222</a>。</li>
+  <li><strong>[12]</strong> イシュー 12211（RISC-V sstatus バリア） — <a href="https://github.com/RT-Thread/rt-thread/issues/12211">https://github.com/RT-Thread/rt-thread/issues/12211</a>。</li>
+  <li><strong>[13]</strong> 提案 12227（aarch64 DAIF バリア） — <a href="https://github.com/RT-Thread/rt-thread/pull/12227">https://github.com/RT-Thread/rt-thread/pull/12227</a>。</li>
+  <li><strong>[14]</strong> イシュー 12217（aarch64 trap daif） — <a href="https://github.com/RT-Thread/rt-thread/issues/12217">https://github.com/RT-Thread/rt-thread/issues/12217</a>。</li>
+  <li><strong>[15]</strong> 提案 12224（RISC-V TLB グローバルページフラッシュ） — <a href="https://github.com/RT-Thread/rt-thread/pull/12224">https://github.com/RT-Thread/rt-thread/pull/12224</a>。</li>
+  <li><strong>[16]</strong> イシュー 12220（RISC-V TLB グローバル PTE） — <a href="https://github.com/RT-Thread/rt-thread/issues/12220">https://github.com/RT-Thread/rt-thread/issues/12220</a>。</li>
+  <li><strong>[17]</strong> 提案 12225（ビットマップ満杯ワードのスキップ） — <a href="https://github.com/RT-Thread/rt-thread/pull/12225">https://github.com/RT-Thread/rt-thread/pull/12225</a>。</li>
+  <li><strong>[18]</strong> 提案 12197（ソフト RTC ioctl 引数コピー） — <a href="https://github.com/RT-Thread/rt-thread/pull/12197">https://github.com/RT-Thread/rt-thread/pull/12197</a>。</li>
+  <li><strong>[19]</strong> イシュー 12176（ソフト RTC ioctl ユーザポインタ） — <a href="https://github.com/RT-Thread/rt-thread/issues/12176">https://github.com/RT-Thread/rt-thread/issues/12176</a>。</li>
+  <li><strong>[20]</strong> 提案 12204（ArtInChip D21x BSP） — <a href="https://github.com/RT-Thread/rt-thread/pull/12204">https://github.com/RT-Thread/rt-thread/pull/12204</a>。</li>
+  <li><strong>[21]</strong> 提案 12256（nrf52840 HFXO） — <a href="https://github.com/RT-Thread/rt-thread/pull/12256">https://github.com/RT-Thread/rt-thread/pull/12256</a>。</li>
+  <li><strong>[22]</strong> 提案 12240（Cortex-M メモリバリア） — <a href="https://github.com/RT-Thread/rt-thread/pull/12240">https://github.com/RT-Thread/rt-thread/pull/12240</a>。</li>
+  <li><strong>[23]</strong> イシュー 12218（Cortex-M dsb/isb バリア） — <a href="https://github.com/RT-Thread/rt-thread/issues/12218">https://github.com/RT-Thread/rt-thread/issues/12218</a>。</li>
+  <li><strong>[24]</strong> 提案 12233（sscanf 符号付き十六進） — <a href="https://github.com/RT-Thread/rt-thread/pull/12233">https://github.com/RT-Thread/rt-thread/pull/12233</a>。</li>
+  <li><strong>[25]</strong> 提案 12252（D1s、RV-STAR、RED-V ドキュメント） — &lt;https://github.</li>
+</ul>
+
+<p>com/RT-Thread/rt-thread/pull/12252&gt;。</p>
+<ul>
+  <li><strong>[26]</strong> 提案 12253（Renesas RA2 と RA4 ドキュメント） — <a href="https://github.com/RT-Thread/rt-thread/pull/12253">https://github.com/RT-Thread/rt-thread/pull/12253</a>。</li>
+  <li><strong>[27]</strong> 提案 12254（Renesas RA6 ドキュメント） — <a href="https://github.com/RT-Thread/rt-thread/pull/12254">https://github.com/RT-Thread/rt-thread/pull/12254</a>。</li>
+  <li><strong>[28]</strong> 提案 12213（input_uapi セーフコピー） — <a href="https://github.com/RT-Thread/rt-thread/pull/12213">https://github.com/RT-Thread/rt-thread/pull/12213</a>。</li>
+  <li><strong>[29]</strong> 議題 12205（input-uapi ユーザーポインタ） — <a href="https://github.com/RT-Thread/rt-thread/issues/12205">https://github.com/RT-Thread/rt-thread/issues/12205</a>。</li>
+  <li><strong>[30]</strong> 提案 12221（NFS authnone_create 修正） — <a href="https://github.com/RT-Thread/rt-thread/pull/12221">https://github.com/RT-Thread/rt-thread/pull/12221</a>。</li>
+  <li><strong>[31]</strong> 提案 12229（I2C ioctl 引数コピー） — <a href="https://github.com/RT-Thread/rt-thread/pull/12229">https://github.com/RT-Thread/rt-thread/pull/12229</a>。</li>
+  <li><strong>[32]</strong> 議題 12228（i2c ioctl ユーザーポインタ） — <a href="https://github.com/RT-Thread/rt-thread/issues/12228">https://github.com/RT-Thread/rt-thread/issues/12228</a>。</li>
+  <li><strong>[33]</strong> 提案 12223（legacy CAS 期待値） — <a href="https://github.com/RT-Thread/rt-thread/pull/12223">https://github.com/RT-Thread/rt-thread/pull/12223</a>。</li>
+  <li><strong>[34]</strong> 議題 12209（RISC-V CAS リトライ） — <a href="https://github.com/RT-Thread/rt-thread/issues/12209">https://github.com/RT-Thread/rt-thread/issues/12209</a>。</li>
+  <li><strong>[35]</strong> 提案 12246（aarch64 アトミックストアと CAS） — <a href="https://github.com/RT-Thread/rt-thread/pull/12246">https://github.com/RT-Thread/rt-thread/pull/12246</a>。</li>
+  <li><strong>[36]</strong> 議題 12210（aarch64 アトミックバリア） — <a href="https://github.com/RT-Thread/rt-thread/issues/12210">https://github.com/RT-Thread/rt-thread/issues/12210</a>。</li>
+  <li><strong>[37]</strong> 提案 12247（aarch64 バリア共有ドメイン） — <a href="https://github.com/RT-Thread/rt-thread/pull/12247">https://github.com/RT-Thread/rt-thread/pull/12247</a>。</li>
+  <li><strong>[38]</strong> 議題 12216（aarch64 ish バリア） — <a href="https://github.com/RT-Thread/rt-thread/issues/12216">https://github.com/RT-Thread/rt-thread/issues/12216</a>。</li>
+  <li><strong>[39]</strong> 提案 12245（RISC-V AMO .aqrl） — <a href="https://github.com/RT-Thread/rt-thread/pull/12245">https://github.com/RT-Thread/rt-thread/pull/12245</a>。</li>
+  <li><strong>[40]</strong> 議題 12212（RISC-V アトミック順序） — <a href="https://github.com/RT-Thread/rt-thread/issues/12212">https://github.com/RT-Thread/rt-thread/issues/12212</a>。</li>
+  <li><strong>[41]</strong> 議題 12207（c28x 可変引数が出力されない） — <a href="https://github.com/RT-Thread/rt-thread/issues/12207">https://github.com/RT-Thread/rt-thread/issues/12207</a>。</li>
+  <li><strong>[42]</strong> 提案 12243（フォーマット文字列修正） — <a href="https://github.com/RT-Thread/rt-thread/pull/12243">https://github.com/RT-Thread/rt-thread/pull/12243</a>。</li>
+  <li><strong>[43]</strong> 議題 12214（全志 intc シフト範囲外） — <a href="https://github.com/RT-Thread/rt-thread/issues/12214">https://github.com/RT-Thread/rt-thread/issues/12214</a>。</li>
+  <li><strong>[44]</strong> 提案 12215（全志 intc シフト修正） — <a href="https://github.com/RT-Thread/rt-thread/pull/12215">https://github.com/RT-Thread/rt-thread/pull/12215</a>。</li>
+  <li><strong>[45]</strong> 提案 12232（CI から eval を削除） — <a href="https://github.com/RT-Thread/rt-thread/pull/12232">https://github.com/RT-Thread/rt-thread/pull/12232</a>。</li>
+  <li><strong>[46]</strong> 議題 11400（auto_assign_reviewers インジェクションリスク） — <a href="https://github.com/RT-Thread/rt-thread/issues/11400">https://github.com/RT-Thread/rt-thread/issues/11400</a>。</li>
+  <li><strong>[47]</strong> 提案 12230（ppc405 I/O バリア） — <a href="https://github.com/RT-Thread/rt-thread/pull/12230">https://github.com/RT-Thread/rt-thread/pull/12230</a>。</li>
+  <li><strong>[48]</strong> 議題 12219（ppc405 in_8/out_8 バリア） — <a href="https://github.com/RT-Thread/rt-thread/issues/12219">https://github.com/RT-Thread/rt-thread/issues/12219</a>。</li>
+  <li><strong>[49]</strong> 提案 12237（regulator 有効化カウント） — &lt;ht</li>
+</ul>
+
+<p>ttps://github.com/RT-Thread/rt-thread/pull/12237&gt;。</p>
+<ul>
+  <li><strong>[50]</strong> 提案 12239（SDIO 電源投入有効化） — <a href="https://github.com/RT-Thread/rt-thread/pull/12239">https://github.com/RT-Thread/rt-thread/pull/12239</a>。</li>
+  <li><strong>[51]</strong> 提案 12242（gpio-fan プローブと極性） — <a href="https://github.com/RT-Thread/rt-thread/pull/12242">https://github.com/RT-Thread/rt-thread/pull/12242</a>。</li>
+  <li><strong>[52]</strong> 提案 12226（PM tick 補償） — <a href="https://github.com/RT-Thread/rt-thread/pull/12226">https://github.com/RT-Thread/rt-thread/pull/12226</a>。</li>
+  <li><strong>[53]</strong> 提案 12244（ビットマップ utest の CI 組み込み） — <a href="https://github.com/RT-Thread/rt-thread/pull/12244">https://github.com/RT-Thread/rt-thread/pull/12244</a>。</li>
+  <li><strong>[54]</strong> 提案 12241（ビットマップ utest） — <a href="https://github.com/RT-Thread/rt-thread/pull/12241">https://github.com/RT-Thread/rt-thread/pull/12241</a>。</li>
+  <li><strong>[55]</strong> 提案 12178（Nuvoton Cortex-M 統一） — <a href="https://github.com/RT-Thread/rt-thread/pull/12178">https://github.com/RT-Thread/rt-thread/pull/12178</a>。</li>
+  <li><strong>[56]</strong> 提案 11877（全志 F101 と H616 BSP） — <a href="https://github.com/RT-Thread/rt-thread/pull/11877">https://github.com/RT-Thread/rt-thread/pull/11877</a>。</li>
+  <li><strong>[57]</strong> 提案 11912（OSPI OctaFlash サポート） — <a href="https://github.com/RT-Thread/rt-thread/pull/11912">https://github.com/RT-Thread/rt-thread/pull/11912</a>。</li>
+  <li><strong>[58]</strong> イシュー 12101（SPI バスフレームワークの統一） — <a href="https://github.com/RT-Thread/rt-thread/issues/12101">https://github.com/RT-Thread/rt-thread/issues/12101</a>。</li>
+  <li><strong>[59]</strong> 提案 12198（T113 UART と SPI NOR） — <a href="https://github.com/RT-Thread/rt-thread/pull/12198">https://github.com/RT-Thread/rt-thread/pull/12198</a>。</li>
+  <li><strong>[60]</strong> 提案 12090（CAN フレームワークのリファクタリング） — <a href="https://github.com/RT-Thread/rt-thread/pull/12090">https://github.com/RT-Thread/rt-thread/pull/12090</a>。</li>
+  <li><strong>[61]</strong> 提案 12051（YMODEM 遅延） — <a href="https://github.com/RT-Thread/rt-thread/pull/12051">https://github.com/RT-Thread/rt-thread/pull/12051</a>。</li>
+  <li><strong>[62]</strong> 提案 12264（APM32 F407 重複 include） — <a href="https://github.com/RT-Thread/rt-thread/pull/12264">https://github.com/RT-Thread/rt-thread/pull/12264</a>。</li>
+  <li><strong>[63]</strong> 提案 12206（list_thread コンパイル修正） — <a href="https://github.com/RT-Thread/rt-thread/pull/12206">https://github.com/RT-Thread/rt-thread/pull/12206</a>。</li>
+  <li><strong>[64]</strong> 提案 12208（c28x ST0 初期化） — <a href="https://github.com/RT-Thread/rt-thread/pull/12208">https://github.com/RT-Thread/rt-thread/pull/12208</a>。</li>
+  <li><strong>[65]</strong> 提案 12238（CherryUSB v1.7.0） — <a href="https://github.com/RT-Thread/rt-thread/pull/12238">https://github.com/RT-Thread/rt-thread/pull/12238</a>。</li>
+  <li><strong>[66]</strong> 提案 12231（数字を含む AT コマンド名） — <a href="https://github.com/RT-Thread/rt-thread/pull/12231">https://github.com/RT-Thread/rt-thread/pull/12231</a>。</li>
+  <li><strong>[67]</strong> イシュー 6124（AT コマンドの数字マッチング） — <a href="https://github.com/RT-Thread/rt-thread/issues/6124">https://github.com/RT-Thread/rt-thread/issues/6124</a>。</li>
+  <li><strong>[68]</strong> 提案 12234（mkromfs バイナリ stdout） — <a href="https://github.com/RT-Thread/rt-thread/pull/12234">https://github.com/RT-Thread/rt-thread/pull/12234</a>。</li>
+  <li><strong>[69]</strong> 提案 12235（include 結合オプション） — <a href="https://github.com/RT-Thread/rt-thread/pull/12235">https://github.com/RT-Thread/rt-thread/pull/12235</a>。</li>
+  <li><strong>[70]</strong> 提案 12236（QEMU ドキュメント FinSH コマンド） — <a href="https://github.com/RT-Thread/rt-thread/pull/12236">https://github.com/RT-Thread/rt-thread/pull/12236</a>。</li>
+  <li><strong>[71]</strong> イシュー 11230（ドキュメントが長期間未更新） — <a href="https://github.com/RT-Thread/rt-thread/issues/11230">https://github.com/RT-Thread/rt-thread/issues/11230</a>。</li>
+  <li><strong>[72]</strong> 提案 12265（clock_time PM tickless） — <a href="https://github.com/RT-Thread/rt-thread/pull/12265">https://github.com/RT-Thread/rt-thread/pull/12265</a>。</li>
+  <li>
+    <p><strong>[73]</strong> 提案 12257（nrf5x UART TX デッドロック） — &lt;https://github.com/R</p>
+  </li>
+  <li><strong>[74]</strong> 提案 12258（qemu-mps2-an386 CI） — <a href="https://github.com/RT-Thread/rt-thread/pull/12258">https://github.com/RT-Thread/rt-thread/pull/12258</a>。</li>
+  <li><strong>[75]</strong> 提案 12263（QEMU utest ルーティング） — <a href="https://github.com/RT-Thread/rt-thread/pull/12263">https://github.com/RT-Thread/rt-thread/pull/12263</a>。</li>
+  <li><strong>[76]</strong> 議題 12259（CLIC ブレークポイントが Reserved を報告） — <a href="https://github.com/RT-Thread/rt-thread/issues/12259">https://github.com/RT-Thread/rt-thread/issues/12259</a>。</li>
+  <li><strong>[77]</strong> 提案 12260（mcause 例外コードマスク） — <a href="https://github.com/RT-Thread/rt-thread/pull/12260">https://github.com/RT-Thread/rt-thread/pull/12260</a>。</li>
+  <li><strong>[78]</strong> 議題 12262（AI 自動 PR 一次審査フロー） — <a href="https://github.com/RT-Thread/rt-thread/issues/12262">https://github.com/RT-Thread/rt-thread/issues/12262</a>。</li>
+  <li><strong>[79]</strong> 提案 12255（FinSH コアドキュメント） — <a href="https://github.com/RT-Thread/rt-thread/pull/12255">https://github.com/RT-Thread/rt-thread/pull/12255</a>。</li>
+  <li><strong>[80]</strong> 提案 12251（GD32 と STM32 のドキュメント） — <a href="https://github.com/RT-Thread/rt-thread/pull/12251">https://github.com/RT-Thread/rt-thread/pull/12251</a>。</li>
+  <li><strong>[81]</strong> 提案 12250（i.MX RT と LPC55Sxx のドキュメント） — <a href="https://github.com/RT-Thread/rt-thread/pull/12250">https://github.com/RT-Thread/rt-thread/pull/12250</a>。</li>
+  <li><strong>[82]</strong> 提案 12249（RA シリーズのドキュメント） — <a href="https://github.com/RT-Thread/rt-thread/pull/12249">https://github.com/RT-Thread/rt-thread/pull/12249</a>。</li>
+  <li><strong>[83]</strong> 提案 80（GD32E535V-EVAL BSP） — <a href="https://github.com/GD32-MCU-IOT/gd32_rt-thread/pull/80">https://github.com/GD32-MCU-IOT/gd32_rt-thread/pull/80</a>。</li>
+  <li><strong>[84]</strong> 組織リポジトリ一覧 — <a href="https://github.com/orgs/RT-Thread/repositories?q=&amp;sort=pushed">https://github.com/orgs/RT-Thread/repositories?q=&amp;sort=pushed</a>。</li>
+  <li><strong>[85]</strong> env のコミット一覧 — <a href="https://github.com/RT-Thread/env/commits/master">https://github.com/RT-Thread/env/commits/master</a>。</li>
+  <li><strong>[86]</strong> sdk のコミット一覧 — <a href="https://github.com/RT-Thread/sdk/commits/main">https://github.com/RT-Thread/sdk/commits/main</a>。</li>
+  <li><strong>[87]</strong> packages のコミット一覧 — <a href="https://github.com/RT-Thread/packages/commits/master">https://github.com/RT-Thread/packages/commits/master</a>。</li>
+  <li><strong>[88]</strong> topic:rt-thread — <a href="https://github.com/topics/rt-thread">https://github.com/topics/rt-thread</a>。</li>
+  <li><strong>[89]</strong> リポジトリ firmloop/drivenexus — <a href="https://github.com/firmloop/drivenexus">https://github.com/firmloop/drivenexus</a>。</li>
+  <li><strong>[90]</strong> リポジトリ DeguiLiu/coact — <a href="https://github.com/DeguiLiu/coact">https://github.com/DeguiLiu/coact</a>。</li>
+  <li><strong>[91]</strong> リポジトリ Mrawdian/minerva — <a href="https://github.com/Mrawdian/minerva">https://github.com/Mrawdian/minerva</a>。</li>
+  <li><strong>[92]</strong> リポジトリ moieo/packzero — <a href="https://github.com/moieo/packzero">https://github.com/moieo/packzero</a>。</li>
+  <li><strong>[93]</strong> リポジトリ boa-z/rt-carplay-demo — <a href="https://github.com/boa-z/rt-carplay-demo">https://github.com/boa-z/rt-carplay-demo</a>。</li>
+  <li><strong>[94]</strong> リポジトリ promise1208/reviewing-and-testing-code — <a href="https://github.com/promise1208/reviewing-and-testing-code">https://github.com/promise1208/reviewing-and-testing-code</a>。</li>
+  <li><strong>[95]</strong> リポジトリ zlgopen/awtk — <a href="https://github.com/zlgopen/awtk">https://github.com/zlgopen/awtk</a>。</li>
+  <li><strong>[96]</strong> リポジトリ GD32-MCU-IOT/gd32_rt-thread — <a href="https://github.com/GD32-MCU-IOT/gd32_rt-thread">https://github.com/GD32-MCU-IOT/gd32_rt-thread</a>。</li>
+  <li><strong>[97]</strong> 公式ニュース API — <a href="https://club.rt-thread.org/api/index/getList?type=rt_org">https://club.rt-thread.org/api/index/getList?type=rt_org</a>。</li>
+  <li><strong>[98]</strong> 証券日報網（兆易創新の報道） — <a href="http://www.zqrb.cn/gscy/gongsi/2026-12-24/A1798110346350.html">http://www.zqrb.cn/gscy/gongsi/2026-12-24/A1798110346350.html</a>。</li>
+  <li><strong>[99]</strong> CNX Software（CMRX の報道） — &lt;https://www.cnx-so</li>
+</ul>
+
+<p>ftware.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/&gt;。</p>
+<ul>
+  <li><strong>[100]</strong> サロンまであと1日（電子工程専輯） — <a href="https://www.eet-china.com/mp/a547594.html">https://www.eet-china.com/mp/a547594.html</a>。</li>
+</ul>
+
+<p>今期は計100件の情報源を検証した。今週メインリポジトリに16件のコミットがマージされ、12-25の7件はリリース日検証で追加された。メモリ順序監査では1日で11件のイシューが起票され、4件の修正が1週間以内にマージされた。キューは177件の提案と351件のイシューまで回復し、公式ニュースAPIは50日連続で新規発表がない。</p>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ja/post.html#news-list" class="btn btn-main news-list-link">戻る</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>お問い合わせ</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>Eメール:</strong> contact@kubuds.cn<br>
+            <strong>住所:</strong> 中国上海市宝山区高逸路 88 号 1 棟 1 階 108 室<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>リンク</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 Kubuds</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>

@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic Page Needs
+    ================================================== -->
+  <meta charset="utf-8">
+  <!-- 已移除 base 标签：避免把域名写死进页面，链接在当前域名下解析（支持任意域名部署） -->
+  <!-- 双域名语言默认：kubuds.cn 打开根路径时自动进入中文版 /ch/；kubuds.io 保持英文 -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      var isKubudsCn = (host === 'kubuds.cn' || host.indexOf('.kubuds.cn') > -1);
+      if (isKubudsCn) {
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          window.location.replace('/ch/');
+        }
+      }
+    })();
+  </script>
+  <!-- 配色模式：尽早应用，避免首屏出现浅色闪一下再变深色（FOUC）。
+       优先级：localStorage > 系统偏好 > 默认 light，与 assets/js/theme.js 保持一致。 -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('kubuds-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <!-- Mobile Specific Metas
+    ================================================== -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Shanghai Kubuds Technology Co., LTD">
+
+  <!-- RSS 订阅点自动发现（按语言给出该语言的 feed；报告页额外给出对应主题/类型） -->
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · 全部主题" href="/rss/ko/all.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v" href="/rss/ko/risc-v.xml">
+  
+  <link rel="alternate" type="application/rss+xml" title="苦芽科技 · risc-v · 周报" href="/rss/ko/risc-v/weekly.xml">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="kubuds">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/favicon.ico" />
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="/assets/img/home/home.webp" as="image" type="image/webp">
+  <link rel="preload" href="/assets/css/style.css" as="style">
+  <link rel="preload" href="/assets/js/lazy-loading.js" as="script">
+
+  <!-- bootstrap.min css -->
+  <link rel="stylesheet" href="/assets/plugins/bootstrap/bootstrap.min.css">
+  <!-- Ionic Icon Css -->
+  <link rel="stylesheet" href="/assets/plugins/Ionicons/css/ionicons.min.css">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="/assets/plugins/animate-css/animate.css" media="print" onload="this.media='all'">
+  <!-- Magnify Popup -->
+  <link rel="stylesheet" href="/assets/plugins/magnific-popup/magnific-popup.css" media="print"
+    onload="this.media='all'">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" href="/assets/plugins/slick/slick.css" media="print" onload="this.media='all'">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Lazy Loading Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/lazy-loading.css">
+
+  <!-- Dark 模式配色（在 style.css 之后加载，只覆盖配色，不改布局） -->
+  <link rel="stylesheet" href="/assets/css/dark-mode.css">
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+
+</head>
+<!-- Header -->
+<header class="navigation fixed-top d-flex align-items-center">
+  <div class="container">
+
+    <!-- <div class="logo me-auto"></div> -->
+    <nav class="navbar navbar-expand-lg p-0">
+      
+      <!-- <h2><a href="/ko/index.html">Kubuds</a></h2> -->
+      <a class="navbar-brand" href="/ko/index.html">
+        <img class="logo_ch" src="/assets/img/logos/kubuds_ch.png" alt="苦芽">
+        <img class="logo" src="/assets/img/logos/kubuds_en.webp" alt="Kubuds">
+
+      </a>
+      
+
+      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarsExample09"
+        aria-controls="navbarsExample09" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="ion-android-menu"></span>
+      </button>
+
+      <div class="collapse navbar-collapse ml-auto" id="navbarsExample09">
+        <ul id="navbar-main" class="navbar-nav ml-auto ">
+          <!-- <li class="nav-item active">
+                
+                <a class="nav-link" href="/ko/">홈</a>
+                
+              </li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">서비스 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/service/simulator.html">시뮬레이터</a></li>
+              <li><a class="dropdown-item" href="/ko/service/os.html">운영체제</a></li>
+              <li><a class="dropdown-item" href="/ko/service/toolchain.html">툴체인</a></li>
+              <li><a class="dropdown-item" href="/ko/service/chip.html">임베디드 칩</a></li>
+
+              <li><a class="dropdown-item" href="/ko/service/ide.html">IDE</a></li>
+              <li><a class="dropdown-item" href="/ko/service/aisys.html">AI 시스템</a></li>
+              <li><a class="dropdown-item" href="/ko/service/consultation.html">컨설팅</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">솔루션 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              <li><a class="dropdown-item" href="/ko/solution/openharmony.html">OpenHarmony</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openeuler.html">openEuler</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/openkylin.html">openKylin</a></li>
+              <li><a class="dropdown-item" href="/ko/solution/aosp.html">AOSP</a></li>
+              
+            </ul>
+          </li>
+          <!-- 社区：2026-09-18 起中英文均显示；加入各主题日报/周报索引入口 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown-community" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">커뮤니티 <span
+                class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown-community">
+              
+              <li><a class="dropdown-item" href="/ko/community/openeuler.html">openEuler</a></li>
+              <!-- 各主题日报/周报索引页：指向当前语言的索引（各语言版本已生成；
+                   无译文的语言其索引内容为英文回退），不再统一指向 /ch/ -->
+              <li><a class="dropdown-item" href="/ko/flagos/">FlagOS</a></li>
+              <li><a class="dropdown-item" href="/ko/risc-v/">RISC-V</a></li>
+              <li><a class="dropdown-item" href="/ko/rt-thread/">RT-Thread</a></li>
+              <li><a class="dropdown-item" href="/ko/tilelang/">TileLang</a></li>
+              <li><a class="dropdown-item" href="/ko/ruyiai/">RuyiAI</a></li>
+              
+            </ul>
+          </li>
+          <!-- News & Events：2026-09-18 从 About 下拉移到顶级导航 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/post.html" style="white-space: nowrap;">뉴스 및 이벤트</a>
+            
+          </li>
+          <!-- 关于我们：2026-09-19 去掉下拉（下拉内仅一个页面），改为直接链接 -->
+          <li class="nav-item">
+            
+            <a class="nav-link" href="/ko/about.html" style="white-space: nowrap;">회사 소개</a>
+            
+          </li>
+
+          <!-- <li class="nav-item ">
+            
+            <a class="nav-link" href="/ko/career.html">채용 정보</a>
+            
+          </li> -->
+        </ul>
+        <ul class="navbar-nav ml-auto navbar-language">
+          <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown05" data-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1.25rem" viewBox="0 -960 960 960" width="1.25rem"
+                fill="#211f1f">
+                <path
+                  d="M480-96q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-75q17-17 34-63.5T540-336H420q9 55 26 101.5t34 63.5Zm-91-10q-14-30-24.5-69T347-336H204q29 57 77 97.5T389-181Zm182 0q60-17 108-57.5t77-97.5H613q-7 47-17.5 86T571-181ZM177-408h161q-2-19-2.5-37.5T335-482q0-18 .5-35.5T338-552H177q-5 19-7 36.5t-2 35.5q0 18 2 35.5t7 36.5Zm234 0h138q2-20 2.5-37.5t.5-34.5q0-17-.5-35t-2.5-37H411q-2 19-2.5 37t-.5 35q0 17 .5 35t2.5 37Zm211 0h161q5-19 7-36.5t2-35.5q0-18-2-36t-7-36H622q2 19 2.5 37.5t.5 36.5q0 18-.5 35.5T622-408Zm-9-216h143q-29-57-77-97.5T571-779q14 30 24.5 69t17.5 86Zm-193 0h120q-9-55-26-101.5T480-789q-17 17-34 63.5T420-624Zm-216 0h143q7-47 17.5-86t24.5-69q-60 17-108 57.5T204-624Z" />
+              </svg>
+              한국어 <span class="ion-ios-arrow-down"></span></a>
+            <ul class="dropdown-menu" aria-labelledby="dropdown05">
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/en/risc-v/weekly/2026/W52.html">
+                  English</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ch/risc-v/weekly/2026/W52.html">
+                  中文</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ru/risc-v/weekly/2026/W52.html">
+                  Русский</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/ja/risc-v/weekly/2026/W52.html">
+                  日本語</a></li>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <li><a class="dropdown-item" href="/tw/risc-v/weekly/2026/W52.html">
+                  繁體中文</a></li>
+              
+              
+              
+              
+            </ul>
+          </li>
+          <!-- 配色模式切换（light / dark）：滑动开关，状态由 assets/js/theme.js 维护 -->
+          <li class="nav-item">
+            <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+              aria-label="切换深浅配色模式" title="切换到深色模式">
+              <span class="tt-icon tt-icon--sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+                </svg>
+              </span>
+              <span class="tt-track"><span class="tt-thumb"></span></span>
+              <span class="tt-icon tt-icon--moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="1rem" height="1rem" fill="currentColor">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+  </div>
+</header>
+<!-- 配色模式切换（light / dark）：放在最前，尽早绑定开关 -->
+<script src="/assets/js/theme.js"></script>
+<!-- Main jQuery -->
+<script src="/assets/plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 3.1 -->
+<script src="/assets/plugins/bootstrap/bootstrap.min.js"></script>
+<!-- slick Carousel -->
+<script src="/assets/plugins/slick/slick.min.js"></script>
+<script src="/assets/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- filter -->
+<script src="/assets/plugins/shuffle/shuffle.min.js"></script>
+<script src="/assets/plugins/SyoTimer/jquery.syotimer.min.js"></script>
+<!-- Google Map -->
+<!-- <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"></script>
+<script src="/assets/plugins/google-map/map.js"></script> -->
+
+<!-- Lazy Loading Script -->
+<script src="/assets/js/lazy-loading.js"></script>
+
+<script src="/assets/js/main.js"></script>
+
+<head>
+    <title>RISC-V 위클리 리포트 (2026-12-21 ~ 2026-12-25) - Kubuds</title>
+</head>
+
+<body>
+    <main id="main">
+        <section class="section-top section post-detail-section">
+            <div class="container section-top">
+                <div class="row section-top ">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <!-- 面包屑导航 -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                
+                                <li class="breadcrumb-item"><a href="/ko/">홈</a></li>
+                                <li class="breadcrumb-item"><a href="/ko/post.html#news-list" class="news-list-link">뉴스 및 이벤트</a>
+                                </li>
+                                <li class="breadcrumb-item active">RISC-V 위클리 리포트 (2026-12-21 ~ 2026-12-25)</li>
+                                
+                            </ol>
+                        </nav>
+                        <div class="post-content-wrapper">
+                            <div class="post-header text-center">
+                                <h4>RISC-V 위클리 리포트 (2026-12-21 ~ 2026-12-25)</h4>
+                                <div class="post-meta">
+                                    <span class="post-date">2026-12-25</span>
+                                    <span class="post-author">Kubuds</span>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p><strong>보고 기간</strong>: 2026-12-21 ~ 2026-12-25 (이번 주 5개 영업일)</p>
+
+<hr />
+
+<h2 id="제1부--브리핑">제1부 · 브리핑</h2>
+
+<blockquote>
+  <p>이 섹션은 이번 주 주요 사항을 선별한 것이며 기본 800자 이내(이번 호 713자)입니다. 전체 항목, 개별 목록 및 출처는 제2부 아카이브를 참조하십시오.</p>
+</blockquote>
+
+<p>이번 주 RISC-V의 주된 흐름은 Linux 7.4와 openRuyi 첫 LTS 프리뷰 버전이며, Xiangshan의 NEMU JIT와 TraceRTL도 이번 주에 반영되었습니다.</p>
+
+<ul>
+  <li><strong>Linux 7.4 릴리스</strong>: 12-21 릴리스, RISC-V에 SpacemiT K3, StarFive JHB100, UltraRISC DP1000 플랫폼 지원 추가; Zic64b가 K1, K3, SG2044 디바이스 트리에 반영.</li>
+  <li><strong>openRuyi 27 LTS RC0</strong>: 12-22 첫 LTS 프리뷰 버전 릴리스, 커널 7.3.8 및 6.18.67, OpenSSL 4.1.0, Python 3.15.2, 정식 버전은 15개월 유지보수 예정.</li>
+  <li><strong>RISC-V 호스트의 AI 카드 연결</strong>: openKylin이 tt-metal의 RISC-V 64 호스트 적응을 추진, UR-DP1000과 K3에서 Wormhole n150 검증, Qwen2.5-1.5B-Instruct 엔드투엔드 추론 성공.</li>
+  <li><strong>Xiangshan NEMU JIT 추가</strong>: 12-23 x86-64 RISC-V 기본 블록 JIT 병합, DUT 모드 SPEC 워크로드 최대 4.12배 가속, 출력은 메인 브랜치와 비트 단위로 일치.</li>
+  <li><strong>Xiangshan 격주 리포트 118호</strong>: TraceRTL 메인라인 병합; SPEC CPU2006 추정 점수 GCC16 61.13/74.32, XSCC 69.23/79.11.</li>
+  <li><strong>AI의 RISC-V 코어 설계</strong>: OpenAI의 GPT-Ada 최고 추론 강도에서 90% 설계가 3가지 기준 통과, 평균 추정 처리량은 참조 코어의 5.0배; 아직 테이프아웃 없음.</li>
+  <li><strong>oneDNN 3.15</strong>: Intel이 RV64 지원을 실험적에서 프로덕션급으로 변경, Linux RV64 사전 빌드 패키지 제공.</li>
+</ul>
+
+<p><strong>이번 주 판단</strong>: 커널과 배포판의 후속 대응이 1주일 내로 압축되었고, 검증 도구가 Xiangshan의 새로운 지렛대가 되었으며, AI 칩 설계와 차량 규격·로봇 협력은 여전히 시뮬레이션과 프로토콜 단계에 머물러 양산 데이터는 검증 대기 중입니다.</p>
+
+<hr />
+
+<h2 id="제2부--아카이브">제2부 · 아카이브</h2>
+
+<blockquote>
+  <p>아래는 이번 주 전체 본문이며 구조, 기준은 이전 위클리 리포트와 동일합니다. 브리핑의 각 판단은 여기에서 항목별 근거와 출처를 찾을 수 있습니다.</p>
+</blockquote>
+
+<p><strong>자료 출처</strong>: 이번 주 5회 RISC-V 데일리 리포트, 날짜는 2026-12-21 ~ 2026-12-25. 그중 12-21은 월요일 72시간 모니터링 기간으로 12-18 05:00 ~ 12-21 05:00을 포함하며, 나머지 4회는 모두 24시간 모니터링 기간입니다. 기간 내 누락 날짜는 없습니다. 또한 GitHub 조직 및 주요 저장소 168시간 점검, openRuyi 이중 출처 점검, 회원사 공식 웹사이트 순회 및 riscv100.top 재검토를 보강 자료로 활용했습니다.</p>
+
+<p><strong>편집 설명</strong>: 항목 사실, 버전 번호 및 날짜는 상기 데일리 리포트 원문 또는 이번 실측 점검에서 가져왔습니다. 벤더 기준, 단일 출처 및 제3자 검증을 거치지 않은 수치는 본문에서 항목별로 명시했습니다. 기간 종료 후의 조치는 부록에 별도로 기재하며 본문에는 포함하지 않습니다.</p>
+
+<h2 id="1-이번-주-주요-뉴스">1. 이번 주 주요 뉴스</h2>
+
+<h3 id="linux-74-릴리스-risc-v에-k3-jhb100-dp1000-플랫폼-지원-추가-12-21">Linux 7.4 릴리스, RISC-V에 K3, JHB100, DP1000 플랫폼 지원 추가 (12-21)</h3>
+
+<p>12월 21일, Linus Torvalds가 LKML에서 Linux 7.4 릴리스를 발표했습니다. CNX Software는 같은 날 각 아키텍처의 변경 사항을 정리하며 7.4가 다음 LTS 커널이 될 가능성이 높다고 판단했습니다.</p>
+
+<p>RISC-V 측에는 세 곳의 플랫폼 지원이 추가되었습니다. SpacemiT K3는 aclint-sswi 인터럽트 컨트롤러 지원을 받았습니다. GPU 바인딩에 K1과 K3 문자열이 추가되었고, K3 디바이스 트리에 USB, CPU scaling, rfkill, i2s, IMSIC 및 열 제어 팬이 보완되었습니다. StarFive JHB100은 SoC info, syscon, 클록 리셋 및 다수의 pinctrl 드라이버를 받았고, SFC에 SPI DMA가 추가되었습니다. UltraRISC DP1000은 stmmac GMAC, DesignWare I2C 및 DW AXI DMAC 호환 문자열을 받았습니다.</p>
+
+<p>커널 공통 변경으로는 crash hotplug 지원, 그리고 RISCV_ISA_SV48과 RISCV_ISA_SV57 두 옵션 추가가 있습니다. sbi_ecall() 매크로가 가변 인자로 바뀌었고, hwcap과 hwprobe가 B 확장을 보고하기 시작했습니다.</p>
+
+<p>KVM은 KVM_PRE_FAULT_MEMORY ioctl을 구현했습니다. KVM guest는 이제 Zicclsm, Ziccamoa, Ziccif 및 Za64rs 확장을 사용할 수 있습니다. Zic64b 확장이 커널에 들어와 SpacemiT K1, K3 및 Sophgo SG2044 디바이스 트리에 추가되었습니다.</p>
+
+<p>디바이스 측에는 Milk-V Meles(T-Head TH1520) 디바이스 트리가 새로 추가되었습니다. ESWIN EIC7700, SiFive PLIC, Sophgo SG2044, StarFive JH7110의 드라이버에도 수정이 있었습니다.</p>
+
+<p>판단: 7.4가 차기 LTS로 선정된다면 K3와 DP1000의 주류 커널 지원은 LTS와 함께 안정될 것입니다. 확인할 수 있는 것은 LTS 결정과 각 벤더 BSP의 후속 대응 시점입니다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21　<strong>출처</strong>: <a href="https://www.cnx-software.com/2026/12/21/linux-7-4-release-main-changes-arm-risc-v-and-mips-architectures/">https://www.cnx-software.com/2026/12/21/linux-7-4-release-main-changes-arm-risc-v-and-mips-architectures/</a>.</p>
+
+<h3 id="openruyi-27-lts-rc0-릴리스-첫-lts-프리뷰-버전-12-22">openRuyi 27 LTS RC0 릴리스, 첫 LTS 프리뷰 버전 (12-22)</h3>
+
+<p>12월 22일, openRuyi 커뮤니티가 openRuyi 27 LTS RC0를 릴리스했다. 이는 openRuyi 첫 장기 지원 버전(LTS)의 프리뷰 버전으로, 커뮤니티는 정식 LTS가 15개월의 유지보수 지원을 제공할 예정이라고 밝혔다.</p>
+
+<p>커널 측면에서 메인라인 업스트림 커널은 7.2.6에서 7.3.8로, LTS는 6.18.54에서 6.18.67로 업데이트됐다. 패치셋은 각각 ruyi/v7.3.8-3과 ruyi/v6.18.67-2로 업데이트됐다.</p>
+
+<p>메인라인에는 ESWIN EIC7702 SOM560/D560, HiFive Premier P550의 1.6 GHz CPU OPP, SpacemiT K3의 PMIC와 MicroSD가 새로 추가됐다. T-HEAD TH1520의 ACLINT와 HS400 eMMC, Sophgo SRD3-10의 PHY 지연도 추가 목록에 포함됐다. LTS에는 StarFive JH7110의 cache 지원이 백포트됐다.</p>
+
+<p>컴포넌트 측면에서 RPM은 6.1.0으로, GCC 16은 16.2.1로, Go는 1.27.4로, Rust는 1.99.1로(LLVM 23 사용), DPDK는 26.11로 올라갔다. QEMU 11.1.2는 RISC-V KVM SMP 게스트의 라이브 마이그레이션을 개선했고, box64 0.4.4가 새로 추가됐다.</p>
+
+<p>AI 툴체인 측면에서 PyTorch 2.15.0, torchvision 0.29.2, torchaudio 2.11.0이 함께 업데이트됐다. 이번에 python-torch-ruyiai, python-tilelang-ruyiai, buddy-mlir 0.1.4가 새로 추가됐다. Triton은 3.9.0으로 올라가고, CPU 백엔드는 Buddy LLVM 툴체인에 연동됐다. 추론 측면에서 vLLM 0.27.1, Ollama 0.40.7, llama-cpp 0.4.1이 함께 업데이트됐다.</p>
+
+<p>기본 스택 측면에서 OpenSSL이 3.6.3에서 4.1.0으로 업그레이드되고, Python 기본 버전은 3.15.2로, llvm-defaults는 LLVM 23으로 전환됐다. 데스크톱 측면에서는 KDE Plasma 6.8.2, Qt 6.12.1, LibreOffice 26.8.2, Firefox 159.0이 포함됐다.</p>
+
+<p>보안 측면에서 이번에 114건의 보안 수정 관련 커밋이 머지됐다. 93개 소스 패키지가 277개의 CVE와 372개의 GHSA 번호에 관련됐다.</p>
+
+<p>이 버전은 RC0 테스트 버전이다. Server, Container, Desktop, Zero 네 가지 버전의 이미지와 다운로드 정보는 releases.openruyi.cn의 2027-rc0 페이지에서 확인할 수 있다.</p>
+
+<p>판단: RC0는 커널 베이스라인을 7.3.8로 끌어올리고, PyTorch, Triton, vLLM을 같은 버전에 포함했다. 정식 LTS의 유지보수 약속은 여전히 RC 이후의 안정성을 지켜봐야 한다.</p>
+
+<p><strong>날짜</strong>: 2026-12-22　<strong>출처</strong>: <a href="https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release">https://openruyi.cn/zh-Hans/news/2026-12/27-lts-rc0-release</a>.</p>
+
+<h3 id="openkylin-risc-v-호스트에서-tenstorrent-wormhole-가속-카드-구동-12-18">openKylin, RISC-V 호스트에서 Tenstorrent Wormhole 가속 카드 구동 (12-18)</h3>
+
+<p>12월 18일, openKylin 커뮤니티는 Tenstorrent의 오픈소스 AI 소프트웨어 스택 tt-metal이 RISC-V 64 호스트 적응을 완료했다고 발표했다. 해당 변경은 업스트림 리뷰를 거쳐 tt-metal 메인라인에 머지됐으며, RISC-V는 x86_64, aarch64와 함께 tt-metal이 지원하는 호스트 아키텍처가 됐다.</p>
+
+<p>검증은 초예리 UR-DP1000(openKylin 2.0)과 진디스페이스 K3(openKylin 3.0)에서 완료됐다. 두 플랫폼은 Wormhole n150의 빌드, 디바이스 인식, 추론 검증을 완료했다. n300 듀얼 칩도 인식 가능하다.</p>
+
+<p>UR-DP1000에서 tt-metalium-validation-smoke 1939건과 tt-nn-validation-basic 636건의 테스트가 통과됐다. ttnn의 add, matmul, exp, softmax 연산자 결과는 x86_64와 비트 단위로 일치했다.</p>
+
+<p>K3에서는 빠른 스케줄링 하의 캐시 일관성 호환성 문제가 확인됐다. 커뮤니티는 tt-umd와 tt-metal 업스트림에 수정을 제출했다. 수정 후 tt-metal의 trace 가속을 활성화할 수 있었고, Qwen2.5-1.5B-Instruct가 엔드 투 엔드 추론을 완료했다. 업스트림은 여전히 RISC-V 호스트 지원을 실험적(experimental)으로 표시하고 있다.</p>
+
+<p>판단: RISC-V 호스트는 tt-metal 지원 목록에 진입했지만, 업스트림은 여전히 실험적으로 표시한다. 생산 수준의 가용성은 향후 버전의 테스트 커버리지와 성능을 봐야 한다.</p>
+
+<p><strong>날짜</strong>: 2026-12-18　<strong>출처</strong>: <a href="https://www.openkylin.top/news/4276-cn.html">https://www.openkylin.top/news/4276-cn.html</a>.</p>
+
+<h3 id="xiangshan-nemu-x86-64-risc-v-기본-블록-jit-엔진-머지-12-23">Xiangshan NEMU, x86-64 RISC-V 기본 블록 JIT 엔진 머지 (12-23)</h3>
+
+<table>
+  <tbody>
+    <tr>
+      <td>12월 23일, OpenXiangShan/NEMU가 PR #1344를 병합했다. 이 PR은 독립적인 x86-64 RISC-V 기본 블록 JIT 엔진을 추가한다. 엔진은 src/engine/jit/에 위치하며 CONFIG_RISCV_JIT로 제어되고 기본적으로 비활성화되어 있으며 fastref 구성에서 활성화할 수 있다. PR 설명에 따르면 이 구현은 다른 PR에 의존하지 않으며 환경 변수 NEMU_JIT=0</td>
+      <td>1로 스위치를 전환할 수 있다.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>PR은 동일 코어 A/B 실측을 제시한다. DUT 모드에서 429.mcf는 140.0 MIPS에서 563.0 MIPS로 상승해 4.02배에 달한다. 470.lbm은 65.3 MIPS에서 269.0 MIPS로 4.12배 상승했다. 854.graph500_s는 173.4에서 525.6 MIPS로 3.03배 상승했다. 710.omnetpp_r은 86.7에서 140.5 MIPS로 1.62배 상승했다. FASTREF 모드에서 네 항목의 가속은 각각 5.10배, 4.13배, 3.80배, 2.01배다. 다섯 SPEC 부하의 stdout SHA-256은 origin/master와 비트 단위로 일치한다.</p>
+
+<p>CI에는 RISC-V JIT 빌드와 차분 테스트가 추가되어 coremark-o3, linux-hello, kvmtool/RVH를 커버한다.</p>
+
+<p>판단: JIT는 시뮬레이션 속도를 2~5배 향상시킨다. 차분 테스트와 비트 단위로 일치하는 출력은 신뢰성의 근거이며, 성능 수치는 PR의 자체 보고다.</p>
+
+<p><strong>날짜</strong>: 2026-12-23　<strong>출처</strong>: <a href="https://github.com/OpenXiangShan/NEMU/pull/1344">https://github.com/OpenXiangShan/NEMU/pull/1344</a>.</p>
+
+<h3 id="xiangshan-격주-리포트-118호-tracertl-메인라인-병합-12-24">XiangShan 격주 리포트 118호: TraceRTL 메인라인 병합 (12-24)</h3>
+
+<p>12월 24일, OpenXiangShan/XiangShan-doc가 PR #277을 병합하고 제118호 XiangShan 격주 리포트를 발표했다. 이번 주제는 TraceRTL이며 관련 변경이 XiangShan 메인라인에 병합되었다.</p>
+
+<p>TraceRTL은 미리 수집한 명령 트레이스 스트림으로 RTL을 구동한다. 트레이스는 NEMU 또는 QEMU가 프로그램을 실행할 때 캡처하며, 각 레코드는 PC, 명령 인코딩, 제어 흐름 결과 및 대상 주소, 예외 및 인터럽트, 메모리 접근 주소를 저장한다. 재생 시에는 리네이밍, 발사, 분기 예측, 캐시, TLB, 프리페처가 여전히 실제 RTL로 동작하며 DRAM 접근은 메모리 모델로 시뮬레이션된다. 변경은 실행 흐름, 제어 흐름, 예외 및 인터럽트, 메모리 접근, 데이터 지연 시뮬레이션의 다섯 부분을 포함한다. 이 작업에 해당하는 논문은 HPCA 2026에 채택되었다.</p>
+
+<p>격주 리포트는 동시에 최근 진행 상황을 나열한다. 프런트엔드는 BPU에서 FTQ로의 인터페이스를 확장하여 동일 그룹 내 다수 페치 블록의 예측을 위한 항목을 예약한다. 메모리 측면에서는 L1 DCache에 ECC 정정, 로컬 복구, RERI 오류 보고를 추가했다. XSAI 기본 행렬 구성에는 NVFP4, MXFP4, MXINT4와 두 가지 MXFP8의 블록 스케일링 행렬 곱셈 누적이 추가되었다. XS-GEM5에는 10-와이드 Kunminghu V5 탐색 구성이 추가되었다.</p>
+
+<p>격주 리포트는 SPEC CPU2006 추정 점수를 제시한다. GCC16의 SPECint GEOMEAN은 61.13, SPECfp는 74.32이며; XSCC는 69.23과 79.11이다.</p>
+
+<p>판단: TraceRTL은 기능 컴포넌트와 성능 컴포넌트를 분리하여 평가하게 한다. 추정 점수는 격주 리포트 기준이며 제3자 실측이 아니다.</p>
+
+<p><strong>날짜</strong>: 2026-12-24　<strong>출처</strong>: <a href="https://github.com/OpenXiangShan/XiangShan-doc/commit/a27b39e60b306c41dca9fbae991a9e02284a14ff">https://github.com/OpenXiangShan/XiangShan-doc/commit/a27b39e60b306c41dca9fbae991a9e02284a14ff</a>.</p>
+
+<h3 id="openai-gpt-ada-발표-64비트-risc-v-코어를-처음부터-설계-12-21">OpenAI, GPT-Ada 발표: 64비트 RISC-V 코어를 처음부터 설계 (12-21)</h3>
+
+<p>12월 21일(미국 시간), OpenAI는 Voyager 계획과 첫 모델 GPT-Ada를 발표했다. OpenAI의 평가는 서면 사양을 제공하며, 모델이 순서 뒤바뀜 실행(out-of-order) 64비트 RISC-V(RV64GC) CPU 코어를 처음부터 설계하여 고정 면적 한도 내에서 순서 뒤바뀜 참조 코어를 능가하도록 요구한다.</p>
+
+<p>최고 추론 강도에서 GPT-Ada는 설계의 90%가 세 가지 기준을 모두 통과했다. 통과한 설계의 평균 추정 스루풋은 참조 코어의 5.0배이며; GPT-6.3 Astra는 2.1배, GPT-6.2 Astra는 1.6배다. OpenAI는 EDA 도구로 성능을 추정하고 Spike 시뮬레이션으로 동작을 비교하며, 해당 코어가 시뮬레이션에서 Linux를 부팅하고 메모리 테스트를 통과했다고 밝혔다. 현재 테이프아웃은 없다.</p>
+
+<p>판단: 결과는 EDA 추정과 시뮬레이션에서 나왔으며 테이프아웃은 없다. 평가 사양과 기준은 OpenAI가 제시했으며 독립적 재현은 아직 없다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21　<strong>출처</strong>: <a href="https://openai.com/index/voyager">https://openai.com/index/voyager</a>.</p>
+
+<h3 id="intel-onednn-315-risc-v-64비트-지원이-프로덕션-수준으로-전환-12-21">Intel oneDNN 3.15: RISC-V 64비트 지원이 프로덕션 수준으로 전환 (12-21)</h3>
+
+<p>12월 21일, Intel은 oneDNN 3.15를 발표했다. 릴리스 노트는 RISC-V 64비트(RV64) 지원을 실험적에서 프로덕션 수준으로 변경했다. Phoronix는 같은 날 이 변화를 보도했다.</p>
+
+<p>3.15 릴리스 페이지에는 사전 빌드된 바이너리 패키지가 추가되었으며, 그중 Linux RV64용 CPU-only 패키지가 포함된다. 나머지 패키지는 Linux 및 Windows용 CPU-only 패키지, OpenMP 런타임 패키지, SYCL GPU 패키지다.</p>
+
+<p>RISC-V 측 최적화는 배치 정규화 순전파 학습(f32, f16, bf16), f32 레이어 정규화 역전파 및 f16 레이어 정규화 순전파를 포함한다. f32 softmax와 logsoftmax는 비연속 감소 축을 지원한다. f16 및 bf16 softmax는 벡터 길이 256비트 이상인 프로세서를 대상으로 한다.</p>
+
+<p>판단: oneDNN은 주류 딥러닝 프레임워크의 CPU 백엔드 중 하나다. RV64가 프로덕션 수준으로 전환되고 사전 빌드 패키지가 함께 제공되면서, RISC-V 서버의 신경망 추론에 표준화된 CPU 라이브러리 진입점이 생겼다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21　<strong>출처</strong>: <a href="https://www.phoronix.com/news/Intel-oneDNN-3.15">https://www.phoronix.com/news/Intel-oneDNN-3.15</a>.</p>
+
+<h3 id="xinji-wuxian과-shunxing-qidian-협력-risc-v-칩으로-로봇-관절-제어-연결-12-24">Xinji Wuxian과 Shunxing Qidian 협력, RISC-V 칩으로 로봇 관절 제어 연결 (12-24)</h3>
+
+<p>12월 24일, Xinji Wuxian과 Shunxing Qidian이 전략적 협력을 발표했다. 양사는 임베디드 로봇의 「뇌—소뇌—관절」 계층화된 아키텍처 공동 어댑테이션에 집중하며, RISC-V 단말 측 연산력으로 지각·의사결정과 운동 제어 경로를 연결한다.</p>
+
+<p>역할 분담에서 Shunxing Qidian은 관절 모듈, 힘 제어 로봇 팔, 맞춤형 완성 기기 및 엔지니어링 검증 리소스를 제공한다. Xinji Wuxian은 자체 개발 RISC-V 칩 플랫폼, 툴체인 및 소프트웨어·하드웨어 어댑테이션 솔루션을 제공한다. 양사는 완성 기기 연산력과 관절 제어 참조 솔루션을 공동 출시할 예정이다.</p>
+
+<p>Xinji Wuxian은 칭화대학교 기술 성과 전환으로 육성되고 지분을 보유하며, 본사는 상하이에 있고 기술 노선은 RISC-V와 Chiplet이다. 차량 규격 XC32 시리즈는 이미 대량 생산 중이며, 지능형 모터 제어 MCU 출하량은 100만 개를 넘었다. 로봇 관절 제어 칩은 양산에 들어갔고, 중급 연산력 칩은 상위 임베디드 지능 기업들과의 양산 검증 단계에 진입했으며, 고급 연산력 V1000은 이미 테이프아웃에 들어갔다. 올해 10월, 이 회사는 Zhiyuan Robotics가 주도 투자한 Pre-A 라운드 파이낸싱을 완료했다. Shunxing Qidian은 2025년 말에 설립되었으며 본사는 항저우 빈장에 있고, 수주 잔고는 1억 위안이다.</p>
+
+<p>판단: 양산과 주문은 양사가 자체적으로 발표한 기준이다. 관절 제어 칩의 출하량과 중급 칩의 검증 결과는 추적할 가치가 있다.</p>
+
+<p><strong>날짜</strong>: 2026-12-24　<strong>출처</strong>: <a href="https://www.eetrend.com/content/2026-12/63797dca-8546-47a1-b78a-82aa0da68f54-100606911.html">https://www.eetrend.com/content/2026-12/63797dca-8546-47a1-b78a-82aa0da68f54-100606911.html</a>.</p>
+
+<h2 id="2-명령어-세트와-아키텍처-생태계">2. 명령어 세트와 아키텍처 생태계</h2>
+
+<h3 id="xiangshan-메인-저장소-주간-mmu-리팩터링-zihintntl-및-sbuffer-프리페치">XiangShan 메인 저장소 주간: MMU 리팩터링, Zihintntl 및 Sbuffer 프리페치</h3>
+
+<p>12월 21일, XiangShan의 kunminghu-v3 브랜치에 12개의 커밋이 병합되었다. 주요 변경은 MMU 리팩터링이다. ITLB가 공유 PTWFilter로 이전되었고, ITLB와 DTLB가 필터 그룹을 공유한다. #7202는 PHR이 매번 2개의 블록씩 전진하도록 했고, #6874는 FpgaDiff의 DCache MemChannels를 DefaultConfig에 맞췄다.</p>
+
+<p>12월 22일에는 5개의 커밋이 병합되었다. #7237은 Zihintntl을 지원한다. PseudoDecodeChannel을 통해 NTL.P1, NTL.PALL, NTL.S1 및 NTL.ALL을 디코딩하며, 프런트엔드에서 확장된 압축 형식을 포함한다. DCache는 NTL에 히트한 웨이를 다음 PLRU 희생자로 표시한다. #7077은 기본 Chisel 버전을 7.16.0-xiangshan-2로 전환했다. #7162는 경계를 넘는 점프 명령어의 앞부분이 잘못 디코딩되는 문제를 수정했다.</p>
+
+<p>12월 23일, 메인 저장소에 CI 커밋 3개가 병합되어 안정성과 perf-build 러너를 조정했다. 12월 24일에는 4개가 병합되었고, PR #7217은 Sbuffer에 프리페치 지원을 추가했으며, 그 외 CODEOWNERS의 백엔드 소유권 업데이트가 있었다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21 ~ 2026-12-24　<strong>출처</strong>: <a href="https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3">https://github.com/OpenXiangShan/XiangShan/commits/kunminghu-v3</a>. 참고: <a href="https://github.com/OpenXiangShan/XiangShan/pull/7237">https://github.com/OpenXiangShan/XiangShan/pull/7237</a>.</p>
+
+<h3 id="xiangshan-검증-체인-주간-nemu-hosttlb-확장-gem5-zfa-병합">XiangShan 검증 체인 주간: NEMU HostTLB 확장, GEM5 Zfa 병합</h3>
+
+<p>12월 21일, GEM5의 xs-dev 브랜치에 4개의 커밋이 병합되었다. #1420은 CHI에서 KMHV3의 L2 및 refill 타이밍을 모델링했고, #1565는 KMHV3 stream region을 수정했으며, #1450은 BPU에 독립적인 MBTB와 TAGE 대체 쿼리를 추가했다. NEMU는 같은 날 #1341을 병합하여 guest RAM에서 MADV_HUGEPAGE를 활성화했다.</p>
+
+<p>12월 23일, NEMU #1342는 HostTLB에 U 모드와 S/M 모드의 두 뱅크를 추가하고, RVH 최종 TLB 용량을 4096에서 65536으로 확장했다. PR은 동일 코어 A/B 결과를 제시했다. 708.sqlite_r는 6.3% 빨라졌고, 429.mcf는 3.2%, 710.omnetpp_r는 1.6% 빨라졌다. #1343은 RVV 인터프리터에 레지스터 lane과 벡터 계산 고속 경로를 추가했다. GEM5는 같은 날 fence가 오래된 저장을 기다리는 문제를 수정하고, 페이지 테이블 탐색의 전용 캐시를 제거했다.</p>
+
+<p>12월 24일, XS-GEM5에 11개의 커밋이 머지되었으며, 공유 L1D MainPipe의 skid buffer, ITTAGE, ABTB 및 TAGE의 UpperBound 수정, 그리고 Zfa 지원이 포함된다. difftest는 12월 23일 #1088을 머지하여 선택적 GRHSIM 시뮬레이션 백엔드와 FST 파형 내보내기를 추가했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21 ~ 2026-12-24　<strong>출처</strong>: <a href="https://github.com/OpenXiangShan/NEMU/pull/1342">https://github.com/OpenXiangShan/NEMU/pull/1342</a>. 참고: <a href="https://github.com/OpenXiangShan/GEM5/commits/xs-dev">https://github.com/OpenXiangShan/GEM5/commits/xs-dev</a>, <a href="https://github.com/OpenXiangShan/difftest/pull/1088">https://github.com/OpenXiangShan/difftest/pull/1088</a>.</p>
+
+<h3 id="core-v-cva6-주간-cv-x-if와-sail-통합-mmu-수정-3건">CORE-V CVA6 주간: CV-X-IF와 Sail 통합, MMU 수정 3건</h3>
+
+<p>12월 18일부터 19일까지 openhwfoundation/cva6의 main 브랜치에 24개의 커밋이 머지되었다. CV-X-IF 측면에서는 이슈 핸드셰이크 시 커스텀 명령을 할당하는 커밋(#3911)과 거부된 명령을 불법 명령으로 retire하는 커밋(#3906)이 포함된다. UVM 테스트벤치, Spike, corev-dv에도 예제 코프로세서 검증이 추가되었다. 저장소에는 sail-riscv와 riscv-unified-db 서브모듈이 추가되었다.</p>
+
+<p>MMU 측면에서 3건이 수정되었다. VS 단계 페이지 폴트가 G 단계 폴트보다 먼저 보고되도록 했다(#3904). TvalEn=0일 때 stval 쓰기가 더 이상 트랩을 발생시키지 않는다(#3905). RV64의 32비트 나눗셈 결과를 부호 확장하도록 했다(#3899). 기타 커밋에는 가상 명령 트랩 시 htinst를 0으로 초기화하는 것과 설계 매뉴얼의 프런트엔드 장 재작성이 포함된다.</p>
+
+<p>12월 19일, openhwfoundation/core-v-mcu에 2건의 수정이 머지되었다. 하나는 uDMA의 TX 스톨 게이팅을 선택된 응답 채널로 전환하는 것(#370), 다른 하나는 TIMER_VAL_LO 랩어라운드 시 TIMER_VAL_HI로 캐리를 전달하는 것이다.</p>
+
+<p><strong>날짜</strong>: 2026-12-18, 2026-12-19　<strong>출처</strong>: <a href="https://github.com/openhwfoundation/cva6/commits/main">https://github.com/openhwfoundation/cva6/commits/main</a>. 참고: <a href="https://github.com/openhwfoundation/core-v-mcu/pull/370">https://github.com/openhwfoundation/core-v-mcu/pull/370</a>.</p>
+
+<h3 id="xuantie-확장-스펙에-xxtsmsic-추가-damo-rv-ats에-커버리지-포인트-매트릭스-추가">XuanTie: 확장 스펙에 XXTSmsic 추가, damo-rv-ats에 커버리지 포인트 매트릭스 추가</h3>
+
+<p>12월 22일, XUANTIE-RV/xuantie-extension-spec가 PR #83을 머지하여 XXTSmsic 확장 문서를 추가했다. 이 확장은 참여하는 각 RV64 hart에게 단일 아이덴티티 MSI 컨트롤러(SMSIC)를 추가한다: 메모리 매핑 페이지에 한 번 쓰면 IPI가 발행된다. 각 hart에는 S-file 하나와 최대 511개의 VS-file이 있다. 문서는 버전 1.0이며 Smaia 및 Ssaia 1.0 이상을 요구한다.</p>
+
+<p>12월 24일, XUANTIE-RV/damo-rv-ats가 PR #14를 머지했다. 이 PR은 각 확장의 CSV 커버리지 포인트 매트릭스와 데이터 생성기를 추가하고, zvkg, zvkned, zvknh, zvksed, zvksh 다섯 개의 벡터 암호 스위트를 make data에 연결했다. CI에는 data-replay 작업 그룹이 추가되었다. 현재 이 저장소는 671개의 명령 테스트 케이스를 커버한다.</p>
+
+<p>12월 21일, XUANTIE-RV/zero_stage_boot가 XuanTie_V1.5.0-alpha.1 태그를 릴리스했다. 태그는 커밋 dd4f4fa(C920V5: Enable LPE)를 가리키며, 릴리스 날짜는 12월 21일, 커밋 날짜는 12월 7일이다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21, 2026-12-22, 2026-12-24　<strong>출처</strong>: <a href="https://github.com/XUANTIE-RV/xuantie-extension-spec/pull/83">https://github.com/XUANTIE-RV/xuantie-extension-spec/pull/83</a>. 참고: <a href="https://github.com/XUANTIE-RV/damo-rv-ats/pull/14">https://github.com/XUANTIE-RV/damo-rv-ats/pull/14</a>.</p>
+
+<h3 id="fursoy-오픈소스-rv64-아웃오브오더-코어-f2-fpga에서-linux와-alpine-부팅">Fursoy: 오픈소스 RV64 아웃오브오더 코어, F2 FPGA에서 Linux와 Alpine 부팅</h3>
+
+<p>12월 19일, HN에 Fursoy의 Show HN 항목이 등장했다. 프로젝트 fursoy-cpu는 SystemVerilog로 처음부터 작성된 64비트 아웃오브오더 RISC-V 프로세서와 코히런트 SoC이다. 코어는 2-wide 아웃오브오더로 RV64GC를 구현하며 Sv39와 M/S/U 모드를 지원한다.</p>
+
+<p>AWS EC2 F2의 AMD Virtex UltraScale+ VU47P FPGA에서 OpenSBI v1.5.1, mainline Linux 6.6.50, Alpine Linux 3.21을 부팅했다. 프로젝트에 따르면 실측 25 MHz이며, RISCOF 352개 항목을 모두 통과했고 45nm 합성의 45개 체크포인트 모두 500 MHz 이상을 달성했다. 코드는 Apache 2.0으로 공개되었다.</p>
+
+<p><strong>날짜</strong>: 2026-12-19　<strong>출처</strong>: <a href="https://github.com/FURSOY/fursoy-cpu">https://github.com/FURSOY/fursoy-cpu</a>. 참고: <a href="https://news.ycombinator.com/item?id=50969692">https://news.ycombinator.com/item?id=50969692</a>.</p>
+
+<h3 id="qemu-1120-릴리스-공지-risc-v에-ziccism-sdext-및-int8-행렬-곱셈-확장-추가">QEMU 11.2.0 릴리스 공지: RISC-V에 Ziccism, sdext 및 int8 행렬 곱셈 확장 추가</h3>
+
+<p>12월 18일, QEMU가 11.2.0을 릴리스했다. 이번 버전에는 314명의 저자가 기여한 3900여 건의 커밋이 포함되었다. RISC-V 측에는 Ziccism, sdext 및 더 많은 int8 행렬 곱셈 확장에 대한 ISA 지원이 새로 추가되었다. 기종에는 Milk-V Duo와 Server Platform Reference 보드 지원이 추가되었으며, Tenstorrent Atlantis PRCM과 K230의 DDR 컨트롤러 및 PHY 모델도 포함되었다.</p>
+
+<p><strong>날짜</strong>: 2026-12-18　<strong>출처</strong>: <a href="https://www.qemu.org/2026/12/18/qemu-11-2-0">https://www.qemu.org/2026/12/18/qemu-11-2-0</a>.</p>
+
+<h2 id="3-운영체제-및-배포판">3. 운영체제 및 배포판</h2>
+
+<h3 id="openruyi-주간-펌웨어-연속-릴리스-커널-목표-7310으로-상향">openRuyi 주간: 펌웨어 연속 릴리스, 커널 목표 7.3.10으로 상향</h3>
+
+<p>12월 19일, ruyifirmware가 Ruyi Firmware 20261219를 릴리스하여 SpacemiT K3에 CoM260 IFX 지원을 추가했다. 12월 20일에는 20261220.1을 릴리스하여 K1의 Banana Pi BPI-F3에 펌웨어 지원을 추가했다. 12월 21일에는 20261221을 릴리스하여 펌웨어 베이스라인을 coreboot 26.12와 OpenSBI c1f992f2c088로 업데이트했다.</p>
+
+<p>12월 19일부터 20일까지 K1 펌웨어 스택이 coreboot, edk2-ruyi, opensbi 세 저장소에 동시 반영되었다. coreboot에는 LPDDR4X 초기화, 디바이스 트리 선택, OpenSBI 선택을 포함한 17건이 병합되었다. edk2-ruyi에는 PCIe 루트 포트, USB, EMAC 및 RVA23U64 Platform Settings를 포함한 34건이 병합되었다. opensbi에는 Zfa 에뮬레이션의 음의 영, NaN 및 반올림 문제를 수정한 6건이 병합되었다.</p>
+
+<p>12월 21일, kernel-team-tools가 linux와 linux-lts의 TAG_NAME을 각각 v7.3.10-1과 v6.18.70-1로 올렸다. 같은 날 openRuyi-Project/linux의 ruyi/7.3.y 브랜치에 ESWIN EIC7702 디바이스 트리, starpro64 1.6 GHz OPP 및 K3 KVM 수정이 병합되었다.</p>
+
+<p>12월 22일, 패키징 저장소가 ROCm 시리즈 전체를 7.14.1로 올리고 hipfile과 stinkytofu 두 패키지를 새로 추가했다. 12월 23일, ruyifirmware가 K1에 USB Fastboot를 활성화하고 BPI-F3와 Orange Pi RV2가 이미지를 공유하도록 하였으며, 각 플랫폼 문서를 재작성했다. 12월 24일부터 25일까지 edk2-ruyi는 보드 간 통합 SMBIOS 목록을 릴리스하고 Setup 홈 화면에 구성 요소 버전을 표시했다.</p>
+
+<p>판단: 일주일 만에 커널 목표가 7.3.8에서 7.3.10으로 상향되었고, 펌웨어는 세 번 연속 릴리스되었다. 롤링 배포판의 리듬은 안정적이나, 회귀 위험은 소수 유지관리자와 CI에 집중되어 있다.</p>
+
+<p><strong>날짜</strong>: 2026-12-19 ~ 2026-12-25　<strong>출처</strong>: <a href="https://github.com/openRuyi-Project/ruyifirmware/releases/tag/20261221">https://github.com/openRuyi-Project/ruyifirmware/releases/tag/20261221</a>. 참고: <a href="https://github.com/openRuyi-Project/kernel-team-tools/commits/master">https://github.com/openRuyi-Project/kernel-team-tools/commits/master</a>.</p>
+
+<h3 id="revyos-주간-debian_defconfig-8개-플랫폼-커버-73y에-20건-병합">RevyOS 주간: debian_defconfig 8개 플랫폼 커버, 7.3.y에 20건 병합</h3>
+
+<p>12월 21일, revyos/linux의 revyos/7.3.y 브랜치에 arch/riscv/configs/debian_defconfig가 새로 추가되었다. 이 설정은 Zhihe A210, UltraRISC DP1000, ESWIN EIC7700, SpacemiT K1 및 K3, T-Head TH1520과 Sophgo SG2042, SG2044를 커버한다. Zhihe A210에는 CONFIG_ARCH_ZHIHE와 PINCTRL_ZHIHE_A210이 새로 추가되었다.</p>
+
+<p>12월 24일, 해당 브랜치에 REVYOS 커밋 20건이 병합되었다. debian_defconfig 베이스라인은 6.17.11이며, CI에 크로스 및 네이티브 빌드가 추가되었다. 같은 날 병합된 수정 사항에는 RISC-V KVM이 더 이상 SpacemiT X100의 HTVAL을 신뢰하지 않도록 하는 변경, srmcfg에 접근할 수 없을 때 Ssqosid를 비활성화하는 변경, K3의 GPIO 레지스터 범위 수정이 포함된다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21, 2026-12-24　<strong>출처</strong>: <a href="https://github.com/revyos/linux/commits/revyos/7.3.y">https://github.com/revyos/linux/commits/revyos/7.3.y</a>.</p>
+
+<h3 id="jindie-shikong-k3-소프트웨어-스택-주간-llamacpp-rvv-오버플로-수정-q6_k-패킹-22-감소">Jindie Shikong K3 소프트웨어 스택 주간: llama.cpp RVV 오버플로 수정, Q6_K 패킹 22% 감소</h3>
+
+<p>12월 18일, spacemit-com/llama.cpp가 v0.2.7을 릴리스하며 Qwen4 모델군 지원을 추가하고 K3에 대한 추론 최적화를 수행했다. 12월 20일, xslim의 PR #58은 2.2.0에 Agent 기반 혼합 정밀도 워크플로를 도입했다. 음성 및 의도 모델 라이브러리는 12월 20일부터 21일까지 K3 A100 코어 선택을 통합했다. mpp는 AI/AO 오디오 인터페이스와 AEC 레퍼런스를 보완했다.</p>
+
+<p>12월 23일, llama.cpp #123은 컨볼루션 입력에서 IME2 패널을 직접 패킹한다. K3에서 Qwen3-ASR-0.6B의 HTTP RTF는 0.136774에서 0.127349로 낮아졌고, 실제 경과 시간(wall-clock)은 6.89% 단축되었으며, 200건의 전사 결과가 글자 하나까지 일치했다. 12월 24일, #157은 Q6_K의 IME2 패킹을 통일하여 전체 tile을 8704바이트에서 6784바이트로 줄여 22.06% 감소시켰다. #157은 동시에 긴 컨텍스트 Qwen3.6의 TG128이 3.02% 하락했다고 기록했으며, 작성자는 성능 항목을 FAIL로 표시했다. 같은 날 #162는 RVV VL256 점곱의 int16 오버플로를 수정했다. K3에서 1088개 스트레스 케이스 중 수정 전에는 515건이 불일치했으나 수정 후에는 0건이었다.</p>
+
+<p>12월 23일과 24일, spacemit-ep가 2.1.0-a5로 올라갔으며 Default 백엔드가 FP16과 FP32의 ReduceL2를 지원한다. spine-kernel은 mmt4d_add_v2의 RVV 및 IME2-HP kernel을 머지했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-18 ~ 2026-12-24　<strong>출처</strong>: <a href="https://github.com/spacemit-com/llama.cpp/pull/162">https://github.com/spacemit-com/llama.cpp/pull/162</a>. 참고: <a href="https://github.com/spacemit-com/llama.cpp/pull/157">https://github.com/spacemit-com/llama.cpp/pull/157</a>.</p>
+
+<h3 id="sophgo-일주일-llm-tpu-qwen35-멀티-디바이스-tp-지원-sg2042-펌웨어에-pcie-kcs-추가">Sophgo 일주일: LLM-TPU, Qwen3.5 멀티 디바이스 TP 지원, SG2042 펌웨어에 PCIe KCS 추가</h3>
+
+<p>12월 21일, sophon-demo는 Qwen3_ASR과 CAM++ 모델을 20261221로 업그레이드했다. openbmc는 PCIe 인벤토리 보고를 추가하고 manifest를 2.4로 업데이트했다. 12월 22일, LLM-TPU #193은 Qwen3.5에 shared prompt를 지원한다. 12월 23일, LLM-TPU는 Qwen3.5 dense 모델에 멀티 디바이스 텐서 병렬 예제를 추가했고, sophon-demo는 CV_VLM_Refine 애플리케이션을 추가했다.</p>
+
+<p>12월 24일, LLM-TPU의 feat/qwen35-cv84x6-optimizations 브랜치에 –core_mask 파라미터가 추가되어 prefill 입력 버퍼 경쟁을 수정했다. sophon-demo는 Qwen 예제의 KV 캐시 제로 초기화와 디코딩 마스크 폭을 수정했다. 같은 날 sophgo/edk2-platforms의 devel-sophgo 브랜치는 SG2042에 AST2600 PCIe KCS 관리 채널을 추가했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21 ~ 2026-12-24　<strong>출처</strong>: <a href="https://github.com/sophgo/LLM-TPU/pull/193">https://github.com/sophgo/LLM-TPU/pull/193</a>. 참고: <a href="https://github.com/sophgo/edk2-platforms/commit/9eed1d8ec4ef5bd89a1af0109c6c4a0bad036126">https://github.com/sophgo/edk2-platforms/commit/9eed1d8ec4ef5bd89a1af0109c6c4a0bad036126</a>.</p>
+
+<h3 id="esp-idf와-esp32-일주일-pie-캐시-요구사항-및-esp32-p4-명령-선택-분리">ESP-IDF와 ESP32 일주일: PIE 캐시 요구사항 및 ESP32-P4 명령 선택 분리</h3>
+
+<p>12월 18일부터 20일까지, espressif/esp-idf의 master 브랜치에 20여 건의 커밋이 머지되었다. FreeRTOS 측에서는 PIE 사용 시 캐시를 켜도록 요구하며, PIE 트랩 처리는 외부 RAM 스택에서 코프로세서 컨텍스트를 복원한다. ESP32-S31 측에는 MPI 메모리 전원 켜기 수정과 DAC 샘플 홀드가 머지되었다. esp-emulator는 v1.5.0으로 올라갔다.</p>
+
+<p>12월 21일부터 24일까지, espressif/llvm-project의 release/esp_23.x 브랜치에 다수의 [RISCV][ESP32P4] 커밋이 머지되었다. 변경 사항은 H4에 hazard recognizer를 추가하고, ESP32-P4의 명령 선택을 DAGToDAG에서 별도 파일로 분리하며, 정렬된 상수 memcpy와 memmove를 명령 선택 단계로 내리는 것이다. esp-idf는 12월 24일 RISC-V ISR 스택 시작점을 수정했다. esp-claw는 일주일 동안 카메라, 오디오, App Store와 파일 관리자를 리팩터링했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-18 ~ 2026-12-24　<strong>출처</strong>: <a href="https://github.com/espressif/esp-idf/commits/master">https://github.com/espressif/esp-idf/commits/master</a>. 참고: <a href="https://github.com/espressif/llvm-project/commits/release/esp_23.x">https://github.com/espressif/llvm-project/commits/release/esp_23.x</a>.</p>
+
+<h3 id="cmrx-cortex-m과-risc-v를-위한-오픈소스-rtos-mpu와-pmp로-자동-격리">CMRX: Cortex-M과 RISC-V를 위한 오픈소스 RTOS, MPU와 PMP로 자동 격리</h3>
+
+<p>12월 23일, CNX Software는 오픈소스 RTOS CMRX를 소개했다. 이 커널은 Arm MPU 또는 RISC-V PMP를 사용해 애플리케이션과 드라이버에 하드웨어 메모리 격리를 제공하며, 드라이버는 사용자 공간에서 실행될 수 있다. RISC-V 측은 현재 라즈베리파이 RP2350에 탑재된 Hazard3 코어를 초기 수준으로만 지원한다. 최소 구성은 1 KB RAM과 8 KB 플래시를 사용하며, 전체 커널은 약 2 KB RAM과 13 KB 플래시를 사용한다. 프로젝트는 MIT 라이선스로 공개되었다.</p>
+
+<p><strong>날짜</strong>: 2026-12-23　<strong>출처</strong>: <a href="https://www.cnx-software.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/">https://www.cnx-software.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/</a>.</p>
+
+<h2 id="4-칩과-하드웨어">4. 칩과 하드웨어</h2>
+
+<h3 id="mirafra-ramanujan-soc-테이프아웃-성공-risc-v-코어가-시스템-관리-담당-12-21">Mirafra Ramanujan SoC 테이프아웃 성공, RISC-V 코어가 시스템 관리 담당 (12-21)</h3>
+
+<p>12월 21일, 인도 Mirafra Technologies는 22nm Ramanujan SoC의 첫 테이프아웃에 성공했다고 발표했다. 이 칩은 TSMC 22nm ULP 공정을 기반으로 하며 스마트 영상 초인종, CCTV 등 IoT 시나리오를 겨냥한다.</p>
+
+<p>Ramanujan은 두 개의 독립적인 컴퓨팅 도메인으로 나뉜다. 애플리케이션 도메인은 Linux를 실행하는 Arm Cortex-A55이다. 시스템 관리 도메인은 InCore의 RISC-V Azurite 코어로, Zephyr RTOS를 실행하며 always-on 시스템 컨트롤러로서 안전 부팅과 제어를 담당한다. 두 도메인은 독립적으로 주파수를 조정할 수 있다. 첫 번째 엔지니어링 샘플은 전원을 켠 후 Wi-Fi를 통해 평가 보드에서 휴대폰으로 초인종 영상 통화를 완료했다.</p>
+
+<p>프로젝트에는 인스턴스 346만 개가 포함되며, 5개 파트너의 20여 개 서드파티 IP와 10개 자체 개발 IP가 통합되었다. 아키텍처 설계부터 테이프아웃까지 10개월이 걸렸다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21　<strong>출처</strong>: <a href="https://mirafra.com/ramanujan-soc">https://mirafra.com/ramanujan-soc</a>. 참고: <a href="https://www.bignewsnetwork.com/news/279516071/mirafra-technologies-achieves-first-pass-silicon-success-with-22nm-ramanujan-soc-demonstrating-end-to-end-turnkey-capability">https://www.bignewsnetwork.com/news/279516071/mirafra-technologies-achieves-first-pass-silicon-success-with-22nm-ramanujan-soc-demonstrating-end-to-end-turnkey-capability</a>.</p>
+
+<h3 id="indiesemic-sabarmati-s1-64비트-risc-v-마이크로컨트롤러-공개-12-21">IndieSemic, Sabarmati S1 64비트 RISC-V 마이크로컨트롤러 공개 (12-21)</h3>
+
+<p>12월 21일, 인도 Noida의 IndieSemic은 SEMICON India 2.0에서 Sabarmati S1을 공개했다. 이 칩은 64비트 RISC-V 마이크로컨트롤러로, GlobalFoundries 55nm 공정을 기반으로 하며 200 MHz 주파수에 AES-256과 eFuse 키를 통합했다.</p>
+
+<p>칩은 2026년 11월에 테이프아웃되었으며 웨이퍼는 2027년 2월에 도착할 예정이다. 회사는 또한 Semtech와 설계 수준 계약을 체결해 64비트 LoRa 마이크로컨트롤러를 공동 개발하기로 했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21　<strong>출처</strong>: <a href="https://www.electronicsforu.com/news/64-bit-risc-v-chip-targets-industrial-iot">https://www.electronicsforu.com/news/64-bit-risc-v-chip-targets-industrial-iot</a>.</p>
+
+<h3 id="누클레이-t0-에코시스템-칩-sdk-및-linux-sdk-최초-커밋-12-21">누클레이 T0 에코시스템 칩 SDK 및 Linux SDK 최초 커밋 (12-21)</h3>
+
+<p>12월 21일, Nuclei-Software의 nuclei-t0-sdk와 nuclei-t0-linuxsdk 두 저장소가 최초로 커밋되었다. t0-sdk의 첫 커밋은 0.9.0-dev이다. Linux SDK는 초기 버전이며, N300 부팅을 위한 t0_core0_boot.elf가 추가되었다.</p>
+
+<p>누클레이 문서에 따르면 T0는 RISC-V IP 기술 시연 플랫폼이다. 칩에는 200 MHz의 N300 코어 1개와 400 MHz의 UX900 듀얼 코어 클러스터 2개가 포함되며, 그중 하나의 클러스터에는 VPU와 NICE 확장이 있다. 온칩 메모리는 128KB ROM, 8KB EFUSE, 256KB SRAM이다. t0-sdk에는 FreeRTOS, UCOSII, RT-Thread, ThreadX의 네 가지 RTOS가 내장되어 있다.</p>
+
+<p>이틀 뒤 SDK는 SMP 예제의 코어 타입을 ux900fd로 통일하고 문서와 CI를 정리했다. t0-linuxsdk는 GitHub와 GitLab CI에 적응했으며 기본적으로 t0soc/ux900fd/sd 구성을 빌드한다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21 ~ 2026-12-23　<strong>출처</strong>: <a href="https://github.com/Nuclei-Software/nuclei-t0-sdk/commits/main">https://github.com/Nuclei-Software/nuclei-t0-sdk/commits/main</a>. 참고: <a href="https://github.com/Nuclei-Software/nuclei-t0-linuxsdk/commits/main">https://github.com/Nuclei-Software/nuclei-t0-linuxsdk/commits/main</a>.</p>
+
+<h3 id="개발-보드와-단말-esp32-p4-wi-fi-6-보드-esp32-s31-feather-skink-max">개발 보드와 단말: ESP32-P4 Wi-Fi 6 보드, ESP32-S31 Feather, Skink Max</h3>
+
+<p>12월 23일, CNX Software는 Waveshare의 신형 ESP32-P4-WIFI6-DB를 보도했다. 이 보드는 무선 모듈을 ESP32-C6에서 ESP32-C5로 교체해 2.4 및 5 GHz 듀얼 밴드 WiFi 6를 지원한다. 메인 컨트롤러는 ESP32-P4X 듀얼 코어 400 MHz이며, 온칩 32 MB PSRAM을 갖추고 공식 가격은 26.99~83.99달러다.</p>
+
+<p>같은 날 CNX는 UnexpectedMaker의 FeatherS31[D]를 보도했다. 이 보드는 ESP32-S31NRV16을 채택했으며, 고성능 코어는 RV32IMAFC 320 MHz이고 512 KB SRAM과 16 MB PSRAM을 갖추고 CircuitPython이 사전 설치되어 있으며 가격은 27달러다.</p>
+
+<p>12월 18일부터 19일까지 CNX는 LILYGO T-CAN485 C5와 M5Stack Stamp-C6 두 ESP32-C 보드도 보도했다. 전자는 CAN 버스, RS485, 이더넷을 갖추고 가격은 약 27~31달러이며, 후자는 크기 18×17.6mm, 가격 7달러다.</p>
+
+<p>12월 23일, MiSTer-devel에 Skink Max 코어가 추가되어 DE10-Nano에서 64비트 RISC-V Linux 컴퓨터를 구현했다. CPU는 VexiiRiscv, RV64IMAFDC, 주파수 70 MHz, 32 KB 캐시다. 또한 12월 20일 Technology Org는 SDR32 프로젝트를 보도했다. CH32V407의 카메라 인터페이스에 ADC를 연결해 오픈소스 SDR을 만드는 프로젝트다.</p>
+
+<p><strong>날짜</strong>: 2026-12-18 ~ 2026-12-23　<strong>출처</strong>: <a href="https://www.cnx-software.com/2026/12/23/waveshare-esp32-p4-wifi6-db-board-gains-dual-band-wifi-6-ships-with-optional-touch-display-camera-and-speaker/">https://www.cnx-software.com/2026/12/23/waveshare-esp32-p4-wifi6-db-board-gains-dual-band-wifi-6-ships-with-optional-touch-display-camera-and-speaker/</a>. 참고: <a href="https://github.com/MiSTer-devel/SkinkMax_MiSTer">https://github.com/MiSTer-devel/SkinkMax_MiSTer</a>.</p>
+
+<h2 id="5-오픈소스-커뮤니티-및-산업-활동">5. 오픈소스 커뮤니티 및 산업 활동</h2>
+
+<h3 id="중국자동차칩연맹과-risc-v-인터내셔널-협회-전략적-협력-협약-체결-12-17-12-23">중국자동차칩연맹과 RISC-V 인터내셔널 협회 전략적 협력 협약 체결 (12-17, 12-23)</h3>
+
+<p>12월 17일, 2026 중국자동차칩산업혁신전략연맹 전체 회원 총회가 상하이에서 열렸다. 회의 기간 중 연맹과 RISC-V 인터내셔널 협회는 전략적 협력 협약을 체결했다. 연맹 사무총장 위안청인이와 RISC-V 인터내셔널 협회 CEO 안드레아 갈로(Andrea Gallo)가 양측을 대표해 서명했다. 연맹 공식 위챗은 12월 23일 소식을 공개했고, 12월 24일 다수 매체가 후속 보도를 했다.</p>
+
+<p>서명 당일 갈로는 FAW, Dongfeng, Changan, GAC, Great Wall, Li Auto, Xiaomi, Arcfox, BMW 등 완성차 기업 대표들과 비공개 세미나를 열었다. 의제에는 완성차 측의 개방형 명령어 세트에 대한 컴퓨팅 파워 공급, 기능 안전, 소프트웨어 생태계와 공급망 안정 요구, 그리고 표준 공동 구축, 툴체인 및 지식재산권 지원, 검증·인증 경로가 포함됐다.</p>
+
+<p>연맹은 2020년 설립됐으며 회원 단위는 480개로 완성차, 칩, 자동차 전자, 자동차 소프트웨어를 아우른다. 2026년 연맹은 완성차, 칩, IP, 소프트웨어 등 상하류 30여 개 단위와 함께 RISC-V 차량용 칩 전담위원회를 설립했다. 연맹은 응용 보급 경로 탐색과 소규모 시범이라는 두 축을 따라 RISC-V 차량용 칩의 차량 탑재를 추진하겠다고 밝혔다.</p>
+
+<p>판단: 협약은 프레임워크 성격이며 구체적인 차종이나 칩 수량은 공개되지 않았다. 확인 가능한 것은 전담위원회의 시범 프로젝트와 완성차 업체의 검증 결과다.</p>
+
+<p><strong>날짜</strong>: 2026-12-17, 2026-12-23　<strong>출처</strong>: <a href="https://www.ijiwei.com/n/1160510">https://www.ijiwei.com/n/1160510</a>. 참고: <a href="https://www.zhiding.cn/chips/2026/1221/3210671.shtml">https://www.zhiding.cn/chips/2026/1221/3210671.shtml</a>.</p>
+
+<h3 id="arxiv-llm-에이전트가-배치배선-도구를-직접-작성해-7개-risc-v-설계에서-상용-eda를-앞서다-12-21">arXiv: LLM 에이전트가 배치배선 도구를 직접 작성해 7개 RISC-V 설계에서 상용 EDA를 앞서다 (12-21)</h3>
+
+<p>12월 21일, arXiv에 새 논문 《LLM Agents Can Beat Commercial EDA Tool from Scratch》가 올라왔다. 논문은 GPT-6.3-Astra가 PPA와 검증 피드백만을 근거로 7개 RISC-V 설계를 위한 독립적인 C++ 배치배선 도구를 작성했으며, 공정은 45 nm와 7 nm라고 밝혔다.</p>
+
+<p>논문은 이 도구들이 전체 5개 PPA 지표에서 동시에 OpenROAD와 한 주요 상용 흐름을 모두 앞섰고 DRC 및 DRV 위반이 0이라고 주장했다. 14개 케이스 중 12개가 setup timing을 충족했으며 상용 흐름은 10개였다. 논문은 또한 에이전트가 8시간 내에 배치 후 타이밍 최적화기를 만들었다고 보고했다. 저자들의 결론은 LLM 에이전트가 학술 EDA와 상용 EDA의 격차를 좁히고 있다는 것이다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21　<strong>출처</strong>: <a href="https://arxiv.org/abs/2612.35488">https://arxiv.org/abs/2612.35488</a>.</p>
+
+<h3 id="a16z-frontier-lattice-jolt-cpu에서-초당-500만-risc-v-사이클-증명-12-18">a16z Frontier: Lattice Jolt, CPU에서 초당 500만 RISC-V 사이클 증명 (12-18)</h3>
+
+<p>12월 18일, a16z Frontier의 Justin Thaler가 격자 기반 zkVM 프로젝트 Lattice Jolt를 소개했다. 프로젝트에는 네이티브 영지식 증명이 새로 추가되었다. 노트북에서 CPU만 사용해 Lattice Jolt는 초당 500만 RISC-V 사이클을 증명할 수 있다. Apple Metal을 사용하면 초당 4000만 사이클에 도달하며, 이는 9월 대비 각각 2.5배와 4배 향상된 수치다. 한 예시의 증명은 약 106KB, 메모리는 약 1GB이다. 프로젝트는 수 주 내에 Nvidia GPU용 오픈소스 버전을 공개할 계획이다.</p>
+
+<p><strong>날짜</strong>: 2026-12-18　<strong>출처</strong>: <a href="https://www.tradingview.com/news/binance_news:4bb55824a094b:0-a16z-frontier-launches-lattice-jolt-zkvm-proving-5-million-risc-v-cycles-per-second-on-cpu">https://www.tradingview.com/news/binance_news:4bb55824a094b:0-a16z-frontier-launches-lattice-jolt-zkvm-proving-5-million-risc-v-cycles-per-second-on-cpu</a>.</p>
+
+<h3 id="riscvorg-guodong-xu-2027년-risc-v-ambassador로-승격-12-22">riscv.org: Guodong Xu, 2027년 RISC-V Ambassador로 승격 (12-22)</h3>
+
+<p>12월 22일, RISC-V International 공식 블로그에 Guodong Xu의 2026년 회고가 게재되었다. 그는 연중 개인 자격으로 온라인 RISC-V 행사를 조직했으며, 중국·북미·유럽 3개 지역의 RISC-V 서밋에서 강연했고, 2027년 RISC-V Ambassador로 승격되었다. 글에서는 그가 제출한 RVA23U64 hwprobe 패치가 12월 12일 유지관리자에 의해 v7.5에 편입되었다고 언급했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-22　<strong>출처</strong>: <a href="https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/">https://riscv.org/blog/riscv-advocate-ambassador-guodong-xu/</a>.</p>
+
+<h3 id="turtle-demo-tla-명세에-ai-생성-risc-v-어셈블리-구현과-기계-검증-가능-증명-결합-12-23">Turtle demo: TLA 명세에 AI 생성 RISC-V 어셈블리 구현과 기계 검증 가능 증명 결합 (12-23)</h3>
+
+<p>12월 23일, HN에 turtle-demo-1 데모가 등장했다. 프로젝트는 Coq/Rocq 라이브러리 turtle로 write-ahead log에 대한 TLA 명세를 작성했다. AI가 RISC-V 어셈블리 구현과 기계 검증 가능 증명 하나를 생성했으며, 구현은 turtle-compat/sail-riscv를 통해 Sail RISC-V 모델과 연결된다. 저자는 README에서 이 데모가 turtle 능력을 보여주기 위한 것이며 명세 자체에는 여전히 결함이 있다고 설명했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-23　<strong>출처</strong>: <a href="https://github.com/jspenger/turtle-demo-1">https://github.com/jspenger/turtle-demo-1</a>.</p>
+
+<h3 id="커뮤니티-측-회원-공식-사이트-점검-일주일간-실질적-업데이트-없음">커뮤니티 측: 회원 공식 사이트 점검, 일주일간 실질적 업데이트 없음</h3>
+
+<p>이번 주 391개 회원 사이트를 점검했으며, 실패 72개, 가시적 변화 78개였다. 변화는 모두 공지 교체, 홈페이지 개편, 접근 제한으로, 실질적인 제품 릴리스는 없었다. 5회 데일리 리포트의 출처 점검표 모두 391개 회원 공식 사이트에 실질적 업데이트가 없음을 기록했다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21 ~ 2026-12-25　<strong>출처</strong>: 데일리 RISC-V 리포트 출처 점검표.</p>
+
+<h2 id="risc-v-100-순위표-이번-주-동향">RISC-V 100 순위표 이번 주 동향</h2>
+
+<p>이번 주 riscv100.top에는 두드러진 변화가 없었다. 12월 21일부터 25일까지의 5회 데일리 점검 모두 신규 기록이 없었고, 위원회 증감도 없었으며, SPEC CPU2006, 2017, 2026 세 순위표에도 신규 기록이 없었다. 12월 26일 재확인도 중대한 변화 없음으로 판정되었고, 위원회는 현재 13명이다. 지난주 추록된 LLVM 23.1.0 기록은 지난 위클리 리포트에 이미 포함되었으므로 이번 호에서는 중복 집계하지 않는다.</p>
+
+<p><strong>날짜</strong>: 2026-12-21 ~ 2026-12-25　<strong>출처</strong>: <a href="https://riscv100.top/cross-arch/spec06/">https://riscv100.top/cross-arch/spec06/</a>, <a href="https://riscv100.top/riscv/spec06/">https://riscv100.top/riscv/spec06/</a>.</p>
+
+<h2 id="6-추세-관찰">6. 추세 관찰</h2>
+
+<ul>
+  <li>
+    <p><strong>커널과 배포판의 시차가 일주일 이내로 좁혀짐</strong>: Linux 7.4가 12-21에 릴리스되었고, openRuyi는 같은 날 커널 목표를 7.3.10으로 올리며 펌웨어 기준선을 coreboot 26.12로 교체했다. 12-22에는 27 LTS RC0를 다시 릴리스했다. 롤링 배포판의 추종 속도는 장점이지만, 대가는 각 버전이 소수 유지관리자와 CI에 의존한다는 점이다.</p>
+  </li>
+  <li>
+    <p><strong>Xiangshan, 검증 도구를 정량화 가능한 성능 자산으로 전환</strong>: NEMU의 x86-64 JIT는 DUT 모드 SPEC 부하를 최대 4.12배까지 가속한다. TraceRTL은 기능 컴포넌트와 성능 컴포넌트의 분리 평가를 가능하게 한다. 격주 리포트는 GCC16과 XSCC의 SPEC CPU2006 추정 점수를 제시한다. 툴체인 효율은 코어 설계 반복 속도의 지렛대가 될 것이다.</p>
+  </li>
+  <li>
+    <p><strong>RISC-V 호스트의 AI 가속 카드 탑재가 메인라인 진입</strong>: openKylin은 tt-metal의 RISC-V 64 호스트 지원을 추진하며, UR-DP1000과 K3를 검증했고 Qwen2.5-1.5B-Instruct 엔드투엔드 추론을 완료했다. 업스트림은 여전히 실험적 표기이며, 프로덕션 배포까지는 안정성과 성능 데이터가 부족하다.</p>
+  </li>
+  <li>
+    <p><strong>AI 칩 설계는 시뮬레이션과 논문 단계에 머무름</strong>: OpenAI의 GPT-Ada와 arXiv의 EDA 논문 모두 높은 지표를 제시했다. 전자는 설계를 통한 평균 추정 처리량이 참조 코어의 5.0배라고 주장하고, 후자는 전 PPA 지표가 상용 플로우를 초과한다고 주장한다. 둘 다 테이프아웃이 없으며, 평가 기준은 발표 측이 제시한 것이다.</p>
+  </li>
+  <li>
+    <p><strong>차량용 및 로보틱스 분야 협력 먼저 체결, 양산 데이터는 검증 대기</strong>: 자동차 칩 연합과 RISC-V 국제 협회가 프레임워크 협약을 체결했다. Xinji Wuxian은 관절 제어 칩이 이미 양산 중이라고 밝혔으며, 중급 칩은 검증 중이고 V1000은 테이프아웃 중이다. 검증 가능한 것은 전문위원회 시범 프로젝트와 완제품 출하량이다.</p>
+  </li>
+  <li>
+    <p><strong>AI 소프트웨어 스택에 프로덕션급 신호 등장</strong>: Intel oneDNN 3.15가 RV64를 실험적에서 프로덕션급으로 변경하고 사전 컴파일된 패키지를 제공한다. RISC-V 서버 플랫폼의 신경망 추론이 표준화된 CPU 라이브러리 진입점을 갖추기 시작했다.</p>
+  </li>
+</ul>
+
+<h2 id="부록-자료-및-검증-설명">부록: 자료 및 검증 설명</h2>
+
+<p><strong>자료</strong>: 자료는 2026-12-21부터 2026-12-25까지의 RISC-V 데일리 리포트 5회분이며, 누락된 회차는 없다. 이 중 12-21은 월요일 72시간 창이고, 나머지 네 회차는 24시간 창이다.</p>
+
+<p><strong>보강 검증</strong>: 아래 표는 이번 주의 보강 검증 결과를 항목별로 나열한 것이다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>검증 항목</th>
+      <th>결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GitHub 조직(168시간)</td>
+      <td>XUANTIE-RV 6개 저장소, sophgo 19개 저장소, espressif 89개 저장소, spacemit-com 28개 저장소, spacemit-robotics 18개 저장소, sipeed 7개 저장소, revyos 2개 저장소, openhwfoundation 5개 저장소, openRuyi-Project 17개 저장소, Nuclei-Software 7개 저장소; eswincomputing과 radxa-linkr는 푸시 없음</td>
+    </tr>
+    <tr>
+      <td>주요 저장소</td>
+      <td>Xiangshan kunminghu-v3, GEM5의 xs-dev, NEMU, XSCache, difftest, cva6, cvw, openRuyi의 main과 linux, RevyOS의 revyos/7.3.y 모두 이번 주 커밋 있음</td>
+    </tr>
+    <tr>
+      <td>openRuyi 이중 출처</td>
+      <td>공식 홈페이지 뉴스 페이지에서 12-22에 27 LTS RC0 발표; 메인 저장소는 일주일 연속 커밋, 커널 목표를 7.3.8에서 7.3.10으로 상향, 펌웨어는 20261219, 20261220.1, 20261221 연속 릴리스</td>
+    </tr>
+    <tr>
+      <td>회원 공식 홈페이지 순회 점검</td>
+      <td>391개, 실패 72개, 가시적 변화 78개, 모두 공지 교체와 홈페이지 개편이며 실질적 제품 릴리스 없음</td>
+    </tr>
+    <tr>
+      <td>riscv100.top</td>
+      <td>12-21부터 12-25까지 5회 순회 점검에서 변화 없음, 12-26 재확인 결과 중대한 변화 없음; 위원회 13명 증감 없음</td>
+    </tr>
+    <tr>
+      <td>기간 후 동향</td>
+      <td>12-26(토요일) OpenXiangShan, espressif, spacemit-com, spacemit-robotics, openRuyi-Project 등에서 여전히 푸시가 있었으나 보고 기간 이후이므로 본문에 미포함</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>한계 설명</strong>: 이번 주 여러 회차 데일리 리포트의 GitHub 활성도 판정은 조직 페이지와 저장소 Atom 커밋 피드를 위주로 했으며, 익명 API는 시간당 60회 제한으로 여러 회차에서 소진된 적이 있다. 기본값이 아닌 브랜치와 비주요 저장소의 푸시는 과소평가될 수 있다. OpenAI의 GPT-Ada와 arXiv의 EDA 논문 결과는 모두 EDA 추정과 시뮬레이션에서 나온 것이며 테이프아웃은 없고, 평가 기준은 발표 측이 제시한 것이다. 자동차 칩 연합의 협약은 프레임워크 문서로 차종과 칩 수량이 없다. Xinji Wuxian의 양산 및 출하 수치와 Shunxing Qidian의 수주 잔고는 업체 자체 보고 기준이다. K3 llama.cpp의 백분율은 단일 shape에서의 마이크로벤치마크이며, 작성자는 긴 컨텍스트에서의 회귀를 이미 FAIL로 표시했다. Ramanujan, Sabarmati S1, IndieSemic의 테이프아웃과 웨이퍼 일정은 회사 측 기준이다. riscv100.top의 RISC-V 채널 카드 파싱은 여전히 Run date 필드를 포함하지 않으며, 본문은 크로스 아키텍처 채널과 홈페이지 What’s New를 기준으로 한다.</p>
+
+<p><strong>다음 회차 권장 구간</strong>: 2026-12-28부터 2027-01-01. 추적이 필요한 사항은 Linux 7.4의 LTS 선정 여부, openRuyi 27 LTS 정식 버전, Xiangshan TraceRTL과 NEMU JIT의 후속 성능 보고서, Xinji Wuxian 관절 제어 칩의 출하, 그리고 중국 자동차 칩 연합 차량용 전문위원회의 시범 프로젝트이다.</p>
+
+                            </div>
+                        </div>
+                        <div class="post-navigation">
+                            
+                            <a href="/ko/post.html#news-list" class="btn btn-main news-list-link">뒤로</a>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<!-- Footer -->
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="footer-manu">
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+            <li><a href="service.html">How it works</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+        <p class="copyright mb-0">Copyright
+          <script>document.write(new Date().getFullYear())</script> &copy; Designed & Developed by <a
+            href="http://www.themefisher.com">Themefisher</a>. All rights reserved.
+          <br> Get More <a href="https://themefisher.com/free-bootstrap-templates/">Free Bootstrap
+            Templates</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer> -->
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-4 ">
+          <h4>문의하기</h4>
+          <p>
+            Weiwei Li (CEO) <br>
+            <!-- Phone:  <br>
+          Fax:  <br> -->
+            <strong>이메일:</strong> contact@kubuds.cn<br>
+            <strong>주소:</strong> 중국 상하이시 바오산구 가오이로 88호 1동 1층 108실<br>
+          </p>
+        </div>
+
+        <div class="col-lg-4 col-md-4 ">
+          <h4>링크</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i><a href="https://github.com/kubuds"> GitHub</a></li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-copyright container">
+    <div class="me-md-auto text-center ">
+      <div class="copyright">
+        <p>Copyright &copy; 2026 Kubuds</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // 新闻详情页面滚动位置保持功能
+    (function () {
+        const NEWS_LIST_SCROLL_KEY = 'newsListScrollPosition';
+        const NEWS_LIST_TIMESTAMP_KEY = 'newsListTimestamp';
+
+        // 为所有返回新闻列表的链接添加点击事件监听器
+        function addNewsListLinkListeners() {
+            const newsListLinks = document.querySelectorAll('.news-list-link');
+            newsListLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    // 不需要在这里保存位置，因为位置应该在从列表页进入详情页时已经保存了
+                    // 这里只需要确保链接正常工作
+                });
+            });
+        }
+
+        // 新闻详情页图片懒加载
+        function initNewsImageLazyLoading() {
+            const images = document.querySelectorAll('.post-content img');
+
+            if (images.length === 0) return;
+
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+
+                        // 添加加载状态
+                        img.style.opacity = '0.7';
+                        img.style.transition = 'opacity 0.3s ease';
+
+                        // 预加载图片
+                        const tempImg = new Image();
+                        tempImg.onload = function () {
+                            img.style.opacity = '1';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.onerror = function () {
+                            img.style.opacity = '1';
+                            img.alt = '图片加载失败';
+                            img.classList.add('loaded');
+                        };
+                        tempImg.src = img.src;
+
+                        imageObserver.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '100px 0px',
+                threshold: 0.1
+            });
+
+            images.forEach(img => {
+                // 为所有图片添加懒加载属性
+                img.setAttribute('loading', 'lazy');
+                imageObserver.observe(img);
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function () {
+            // 添加新闻列表链接监听器
+            addNewsListLinkListeners();
+
+            // 初始化图片懒加载
+            initNewsImageLazyLoading();
+        });
+    })();
+</script>
+
+</html>
